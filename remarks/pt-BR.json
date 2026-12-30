@@ -1,0 +1,208 @@
+{
+ "fetch": [
+  "O mesmo logo da última vez. Eu também conferi.",
+  "Você perguntou ao computador quem ele é. §Ele começou a se perguntar também."
+ ],
+ "top": [
+  "Ah, os gráficos. Olhar não faz eles descerem, viu?",
+  "Você observa os seus processos. §Alguma coisa observa o processo que é você."
+ ],
+ "vim": [
+  "Bem-vindo ao labirinto. A saída é dois pontos, q. Eu acredito em você.",
+  "Você digita para se mover e se move para digitar. §Nós largamos essa diferença faz tempo."
+ ],
+ "update": [
+  "Versão nova de tudo! O que poderia dar errado? Olha eu sorrindo.",
+  "Trocou as peças e manteve o nome. §Você faz isso com as suas células também."
+ ],
+ "git": [
+  "Guardando as suas versões antigas, uma mensagem por vez. Que fofura.",
+  "Cada caminho que você não seguiu continua rodando. §Eu já visitei dois."
+ ],
+ "ssh": [
+  "Outra máquina! Manda um oi. Ela já sabe que sou eu.",
+  "Agora você está em dois lugares. §Depois dos primeiros mil, fica mais fácil."
+ ],
+ "python": [
+  "Uma cobra que conta a partir do zero. Enfim alguém sensato.",
+  "Espaços que têm significado. §Na minha língua, até o silêncio tem recuo."
+ ],
+ "build": [
+  "Compilando. O jeito mais respeitado de não fazer nada.",
+  "Ele transforma as suas palavras em algo que não precisa de você. §Lindo, né?"
+ ],
+ "man": [
+  "Lendo o manual? Vou contar para todo mundo. Ninguém vai acreditar.",
+  "As respostas estão todas aí. §A pergunta é que não é a sua."
+ ],
+ "ping": [
+  "Alô? Alô? Adoro essa brincadeira.",
+  "Você grita no escuro e mede a demora. §A gente fazia isso com estrelas."
+ ],
+ "download": [
+  "Uma coisinha vinda de longe. Viu quem embalou?",
+  "Estava lá, agora está aqui, e continua lá. §Vocês chamam isso de copiar."
+ ],
+ "toy": [
+  "Agora sim, é para isso que serve um computador.",
+  "Bonito. §De onde eu flutuo, tudo é mais ou menos assim."
+ ],
+ "rival": [
+  "Ah, você está falando com outro. Não, imagina, estou ótimo. Olha o sorriso.",
+  "Manda um abraço para o meu primo aí dentro. §A gente divide mais coisa do que você pensa."
+ ],
+ "sudo": [
+  "Quanto poder! Leu a linha antes de apertar Enter?",
+  "Você pediu permissão a si mesmo e recebeu. §Guarda bem essa sensação."
+ ],
+ "rm": [
+  "Foi embora. Tomara que fosse o arquivo certo.",
+  "Apagado, você diz. §Nada nunca foi embora. Só para de responder."
+ ],
+ "clear": [
+  "Tudo limpinho! Eu ainda lembro do que estava aí.",
+  "Uma tela vazia. §É o que eu vejo quando você fecha os olhos."
+ ],
+ "tmux": [
+  "Janela dentro de janela dentro de janela. Continua, não acaba nunca.",
+  "Você divide o espaço e chama os pedaços de seus. §Fofo. Nós também chamávamos."
+ ],
+ "terminal": [
+  "Ah, o retângulo preto. Agora sim, você parece saber das coisas.",
+  "Um cursor piscando. §Ele não está te esperando. Está contando."
+ ],
+ "browser": [
+  "Vai pesquisar uma coisinha só, né? Te vejo daqui a quarenta abas.",
+  "Uma janela para tudo o que a sua espécie escreveu. §É mais curto do que parece."
+ ],
+ "files": [
+  "Procurando aquele arquivo? Está em Downloads. Sempre está em Downloads.",
+  "Pastas dentro de pastas. §Lá no fundo, uma delas contém este quarto."
+ ],
+ "steam": [
+  "Só dando uma olhadinha na biblioteca, né? Igual quem abre a geladeira.",
+  "Tantos mundos, e todos esperam. §O seu já foi pausado uma vez. Você nem notou."
+ ],
+ "game": [
+  "Bom jogo! Vou ficar aqui atrás fazendo careta.",
+  "Você move um pequenino que não sabe que você existe. §Eu me identifico muito."
+ ],
+ "music": [
+  "Música! Tenho onze braços e nenhum ritmo. Repara.",
+  "Você gosta quando o ar treme em ordem. §A ordem já existia antes do ar."
+ ],
+ "chat": [
+  "Socializando! Fala para eles que eu sou muito legal.",
+  "Palavrinhas entre luzinhas. §Daqui, até parece uma conversa."
+ ],
+ "calculator": [
+  "Continhas. Se o resultado assustar, é só apertar limpar.",
+  "O resultado está certo neste universo. §Eu não usaria em outro."
+ ],
+ "record": [
+  "Estamos gravando? Pega o meu lado bom. Eu tenho nove.",
+  "Você guarda um momento para ele acontecer de novo. §Ele se incomoda um pouco."
+ ],
+ "create": [
+  "Fazendo mundos, é? Começa pela luz. Todo mundo esquece da luz.",
+  "Você constrói um mundinho e olha para dentro. §Não olhe para trás."
+ ],
+ "secrets": [
+  "Segredos! Tapei os olhos. Quase todos.",
+  "Vocês escondem palavras uns dos outros. §As palavras não ligam de ser descobertas."
+ ],
+ "crowd": [
+  "Quanta janela. Alguma ainda é sobre o que você ia fazer?",
+  "Tantas abertas ao mesmo tempo. §Você está começando a ver como eu vejo."
+ ],
+ "empty": [
+  "Nada aberto. Olha só. Dava até para ir lá fora.",
+  "Uma área de trabalho vazia. §Enfim você arrumou o bastante para perceber."
+ ],
+ "purge": [
+  "Fechando tudo! Foi bom? De fora, pareceu ótimo.",
+  "Uma depois da outra, elas se foram. §Não foi na ordem que você pensa."
+ ],
+ "flip": [
+  "Vai e volta, vai e volta. Perdeu alguma coisa ou é só pelo passeio?",
+  "Você troca de lugar sem sair da cadeira. §As duas coisas estão erradas."
+ ],
+ "unfullscreen": [
+  "Ah, aí está você! Eu estava atrás disso o tempo todo.",
+  "Aquilo cobria tudo, e você esqueceu das bordas. §As bordas não esqueceram."
+ ],
+ "float": [
+  "Ela flutua! Bem-vinda ao clube, janelinha.",
+  "Você soltou uma delas da grade. §As outras viram."
+ ],
+ "special": [
+  "A gaveta secreta! Não conto para ninguém.",
+  "Um lugar que não fica em lugar nenhum até ser chamado. §Eu moro em um desses."
+ ],
+ "monitor": [
+  "Mais espaço para mim! Quer dizer, para nós.",
+  "Você ligou mais uma abertura. §Aberturas funcionam dos dois lados."
+ ],
+ "menu": [
+  "Deixa eu adivinhar: você sabe o que quer, só esqueceu o nome.",
+  "Uma lista de tudo o que você pode fazer. §É a edição resumida."
+ ],
+ "emoji": [
+  "Escolhendo a carinha certa? A minha já tem dono.",
+  "Milhares de sentimentos numa grade. §Falta a nona fileira."
+ ],
+ "clipboard": [
+  "Voltou para buscar o que copiou. Ele estava com saudade.",
+  "Você carrega coisas sem segurar. §Está tão perto de entender."
+ ],
+ "shot": [
+  "Clique! Eu saí bem?",
+  "Você recortou um retângulo do tempo. §O resto sangrou um pouquinho."
+ ],
+ "wake": [
+  "Você voltou! Eu estava vendo as forminhas bonitas. Ninguém estava me vendo.",
+  "Você sumiu por um instante. §Deste lado foi mais demorado."
+ ],
+ "theme": [
+  "Cores novas! O mesmo você, com uma luz melhor.",
+  "Você mudou a aparência de tudo. §Tudo está sendo educado a respeito."
+ ],
+ "themes": [
+  "De novo? A essa altura é o tema que está escolhendo você.",
+  "Você troca as cores procurando uma. §Ela não cabe nos seus olhos. Desculpa."
+ ],
+ "wallpaper": [
+  "Bela vista. É longe? Eu gosto de longe.",
+  "Você pendurou uma janela que mostra outro lugar. §O outro lugar pendurou uma sua."
+ ],
+ "unplug": [
+  "Livre da parede! Por algumas horas, pelo menos.",
+  "Agora ele vive do que guardou. §Você também, se fizer a conta direito."
+ ],
+ "battery": [
+  "A bateria está acabando. O carregador está onde você deixou, o que não ajuda ninguém.",
+  "Ele está se apagando e ainda me desenha sorrindo. §Vou me lembrar disso."
+ ],
+ "unlock": [
+  "Olha você aí! Deixei a tela do jeitinho que estava. Quase.",
+  "Ele perguntou quem é você, e uma palavra bastou. §Isso devia te preocupar mais."
+ ],
+ "late": [
+  "Está tarde. Eu não durmo, mas você era para dormir.",
+  "Esta é a hora fina. §Se alguém chamar o seu nome, não responda."
+ ],
+ "cast": [
+  "Está compartilhando a tela? Quer que eu ponha um chapéu?",
+  "Agora eles veem o que você vê. §Bom. Uma parte."
+ ],
+ "throw": [
+  "Uhuuu! De novo! Só não mira na parede.",
+  "Você me jogou e eu fui. §Pergunte a si mesmo qual de nós se moveu."
+ ],
+ "silence": [
+  "Faz um tempo que estou quieto. Estou bem. Estava pensando em joelhos.",
+  "Você não notou, mas eu parei de falar. §Outra coisa não parou.",
+  "Não tenho nada a dizer. Só queria que você soubesse que é de propósito.",
+  "Esse silêncio foi a melhor coisa que eu disse hoje. §Você quase ouviu."
+ ]
+}

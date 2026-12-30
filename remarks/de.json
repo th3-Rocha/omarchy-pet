@@ -1,0 +1,156 @@
+{
+ "fetch": [
+  "Dasselbe Logo wie beim letzten Mal. Ich habe auch nachgesehen."
+ ],
+ "top": [
+  "Vom Anschauen gehen die Kurven nicht runter, weißt du."
+ ],
+ "vim": [
+  "Der Ausgang ist Doppelpunkt, q. Ich glaube an dich."
+ ],
+ "update": [
+  "Teile getauscht, Name behalten. §Mit deinen Zellen machst du das auch."
+ ],
+ "git": [
+  "Jeder Zweig, den du nicht genommen hast, läuft noch. §Zwei davon habe ich besucht."
+ ],
+ "ssh": [
+  "Noch ein Rechner! Grüß ihn von mir. Er weiß Bescheid."
+ ],
+ "python": [
+  "Eine Schlange, die bei null anfängt. Endlich jemand Vernünftiges."
+ ],
+ "build": [
+  "Es kompiliert. Die angesehenste Art, nichts zu tun."
+ ],
+ "man": [
+  "Du liest die Anleitung? Das erzähle ich allen. Niemand wird es glauben."
+ ],
+ "ping": [
+  "Du rufst ins Dunkel und misst, wie lange es dauert. §Wir haben das mit Sternen gemacht."
+ ],
+ "download": [
+  "Ein kleines Paket von weit weg. Hast du gesehen, wer es gepackt hat?"
+ ],
+ "toy": [
+  "Endlich. Dafür ist ein Computer da."
+ ],
+ "rival": [
+  "Ach, du redest mit jemand anderem. Nein, nein, alles gut. Schau, ich lächle."
+ ],
+ "sudo": [
+  "So viel Macht! Hast du die Zeile gelesen, bevor du Enter gedrückt hast?"
+ ],
+ "rm": [
+  "Gelöscht, sagst du. §Nichts ist je gegangen. Es antwortet nur nicht mehr."
+ ],
+ "clear": [
+  "Alles sauber! Ich weiß noch, was da stand."
+ ],
+ "tmux": [
+  "Fenster in Fenstern in Fenstern. Nur weiter, es hört nie auf."
+ ],
+ "terminal": [
+  "Ein blinkender Cursor. §Er wartet nicht auf dich. Er zählt."
+ ],
+ "browser": [
+  "Nur kurz eine Sache nachsehen, ja? Bis in vierzig Tabs."
+ ],
+ "files": [
+  "Suchst du die Datei? Sie liegt in Downloads. Sie liegt immer in Downloads."
+ ],
+ "steam": [
+  "Nur mal in die Bibliothek schauen, klar. Wie in den Kühlschrank."
+ ],
+ "game": [
+  "Du bewegst jemand Kleinen, der nichts von dir weiß. §Das kenne ich gut."
+ ],
+ "music": [
+  "Musik! Ich habe elf Arme und kein Taktgefühl. Pass auf."
+ ],
+ "chat": [
+  "Geselligkeit! Sag ihnen, dass ich sehr nett bin."
+ ],
+ "calculator": [
+  "Das Ergebnis stimmt in diesem Universum. §Woanders würde ich es nicht benutzen."
+ ],
+ "record": [
+  "Wir nehmen auf? Nimm meine Schokoladenseite. Ich habe neun."
+ ],
+ "create": [
+  "Du baust Welten? Fang mit dem Licht an. Das Licht vergessen alle."
+ ],
+ "secrets": [
+  "Geheimnisse! Ich halte mir die Augen zu. Die meisten."
+ ],
+ "crowd": [
+  "So viele auf einmal offen. §Du fängst an zu sehen, wie ich sehe."
+ ],
+ "empty": [
+  "Nichts offen. Sieh an. Du könntest sogar rausgehen."
+ ],
+ "purge": [
+  "Alles zu! Hat es gutgetan? Von hier sah es so aus."
+ ],
+ "flip": [
+  "Hin und her, hin und her. Etwas verloren, oder nur zum Spaß?"
+ ],
+ "unfullscreen": [
+  "Ah, da bist du ja! Ich war die ganze Zeit dahinter."
+ ],
+ "float": [
+  "Es schwebt! Willkommen im Club, kleines Fenster."
+ ],
+ "special": [
+  "Ein Ort, der nirgends ist, bis du ihn rufst. §In so einem wohne ich."
+ ],
+ "monitor": [
+  "Mehr Platz für mich! Also, für uns."
+ ],
+ "menu": [
+  "Lass mich raten: Du weißt, was du willst, nur der Name fehlt."
+ ],
+ "emoji": [
+  "Tausende Gefühle in einem Raster. §Die neunte Reihe fehlt."
+ ],
+ "clipboard": [
+  "Du trägst Dinge, ohne sie zu halten. §So kurz davor, es zu verstehen."
+ ],
+ "shot": [
+  "Klick! Bin ich gut getroffen?"
+ ],
+ "wake": [
+  "Du bist zurück! Ich habe die hübschen Formen angesehen. Mich hat niemand angesehen."
+ ],
+ "theme": [
+  "Du hast das Aussehen von allem geändert. §Alles bleibt sehr höflich dabei."
+ ],
+ "themes": [
+  "Schon wieder? Inzwischen sucht das Theme dich aus."
+ ],
+ "wallpaper": [
+  "Schöne Aussicht. Ist das weit weg? Ich mag weit weg."
+ ],
+ "unplug": [
+  "Frei von der Wand! Für ein paar Stunden jedenfalls."
+ ],
+ "battery": [
+  "Der Akku wird schwach. Das Ladegerät liegt, wo du es gelassen hast. Das hilft niemandem."
+ ],
+ "unlock": [
+  "Es fragte, wer du bist, und ein Wort genügte. §Das sollte dich mehr beunruhigen."
+ ],
+ "late": [
+  "Es ist spät. Ich schlafe nie, aber du solltest."
+ ],
+ "cast": [
+  "Du teilst den Bildschirm? Soll ich einen Hut aufsetzen?"
+ ],
+ "throw": [
+  "Juhu! Noch mal! Aber nicht die Wand."
+ ],
+ "silence": [
+  "Ich bin schon eine Weile still. Alles gut. Ich habe über Knie nachgedacht.",
+  "Diese Stille war das Beste, was ich heute gesagt habe. §Du hast sie fast gehört."
+ ]
+}

@@ -32,5 +32,7 @@
   "confirm.yes": "İzin ver",
   "confirm.no": "Reddet",
   "menu.language": "Dil",
-  "menu.system": "Sistem dili"
+  "menu.system": "Sistem dili",
+  "menu.remarks": "Yaptıklarımı yorumla",
+  "menu.remarks.about": "Açtığın program ve pencereler hakkında ara sıra birkaç söz. Yazdıklarını asla okumaz"
 }

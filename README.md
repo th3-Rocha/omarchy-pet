@@ -46,7 +46,7 @@ stays in its read-only sandbox.
 visible: not when the session is locked, the monitor is off or a window is fullscreen. The picture never leaves
 the computer and never touches the disk. It does two things:
 
-- Every 6 to 18 minutes the pet makes a remark. It takes the names and titles of the windows on its monitor and
+- Every 12 to 37 minutes the pet may make a remark; it stays quiet when it has nothing good. It takes the names and titles of the windows on its monitor and
   reads the screen with Tesseract, here. The assistant gets only the topic: app names, titles without numbers or
   addresses, and up to twelve plain words that appear more than once. Meanwhile the screen has a colored border and
   the bubble says so; clicking the pet stops it. Windows that match `lookSkip` (password managers, private
@@ -62,7 +62,7 @@ argument and prints the words. What you say then goes to the assistant you chose
 
 `~/.config/omarchy-pet/config.json`, all optional: `name`, `language`, `animation` (`fluid` or `frames`), `roam`,
 `size`, `agent`, `model`, `folder` (where the assistant runs), `voice` (a Piper `.onnx`), `speed`, `effect` (`strange` or `none`), `eyes`, `eyesSeconds`,
-`mic`, `instructions`, `command`, `hear`, `travel`, `look`, `lookMinutes`, `lookSkip` (regular expressions).
+`mic`, `instructions`, `command`, `hear`, `travel`, `remarks`, `remarkMinutes`, `look`, `lookMinutes`, `lookSkip` (regular expressions).
 
 ## Body and eyes
 
@@ -77,6 +77,17 @@ changes how often.
 The pet flies from one monitor to the next by itself, and you can drag or throw it across. Halfway through, each
 monitor shows its half. It bounces only off the outer edge of the desktop, never rests over a seam, and doesn't go to a
 monitor covered by a fullscreen window. `"travel": false` keeps it from changing monitors on its own.
+
+## Remarks
+
+The pet notices about fifty things people do on Omarchy and sometimes has a word to say. Finding out which is half the
+fun, so they aren't listed here; `remarks/en.json` spoils them. It speaks little: at least twelve minutes
+(`remarkMinutes`) between two remarks, common things are mostly let go, a line that was said rests for a month, and when nothing is left
+it stays quiet. While a program is recording from the microphone it uses only the bubble.
+
+`bin/notice.py` learns the names of programs started in a terminal, the kinds of windows and menus that open, and
+facts such as the battery level. It never sees what you type, a program's arguments or window titles, and
+nothing about it leaves the computer. The settings turn it off (`"remarks": false`). It works only while the pet is out.
 
 ## Languages
 

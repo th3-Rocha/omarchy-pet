@@ -32,5 +32,7 @@
   "confirm.yes": "Consenti",
   "confirm.no": "Nega",
   "menu.language": "Lingua",
-  "menu.system": "Di sistema"
+  "menu.system": "Di sistema",
+  "menu.remarks": "Commenta quello che faccio",
+  "menu.remarks.about": "Poche parole, ogni tanto, su programmi e finestre che apri. Non legge mai quello che scrivi"
 }

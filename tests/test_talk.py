@@ -85,6 +85,14 @@ class Turn(unittest.TestCase):
         self.assertEqual(self.last(events), "Bonita essa tela.")
         self.assertIn("remark", json.loads(pathlib.Path(self.tmp.name, "omarchy-pet/sessions.json").read_text()))
 
+    def test_remark_is_said_once(self):
+        lines = json.loads(pathlib.Path(HERE, "../remarks/pt-BR.json").read_text())
+        said = []
+        for _ in range(3):
+            said += [e["text"] for e in self.run_turn("remark", "vim", PET_LANGUAGE="pt-BR") if e["e"] == "text"]
+        self.assertEqual(sorted(said), sorted(talk.speakable(l) for l in lines["vim"]))
+        self.assertEqual([e["e"] for e in self.run_turn("remark", "nonsense")], ["done"])
+
     def test_only_the_topic_leaves(self):
         seen = self.tmp.name + "/seen"
         self.run_turn("glance", "DP-1", FAKE_SEEN=seen, FAKE_TITLE="Fatura 123.456.789-00 ana@casa.com - Unity")

@@ -32,5 +32,7 @@
   "confirm.yes": "Autoriser",
   "confirm.no": "Refuser",
   "menu.language": "Langue",
-  "menu.system": "Du système"
+  "menu.system": "Du système",
+  "menu.remarks": "Commenter ce que je fais",
+  "menu.remarks.about": "Quelques mots, de temps en temps, sur les programmes et fenêtres ouverts. Ne lit jamais ce que tu tapes"
 }

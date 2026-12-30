@@ -136,6 +136,13 @@ BarWidget {
         checked: !!root.pet && root.pet.look
         onClicked: root.pet.set("look", !root.pet.look)
       }
+      Toggle {
+        width: parent.width
+        label: strings.t("menu.remarks")
+        description: strings.t("menu.remarks.about")
+        checked: !!root.pet && root.pet.remarks
+        onClicked: root.pet.set("remarks", !root.pet.remarks)
+      }
       Button {
         text: strings.t("menu.forget")
         bordered: true

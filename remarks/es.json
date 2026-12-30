@@ -1,0 +1,156 @@
+{
+ "fetch": [
+  "El mismo logo de la última vez. Yo también lo comprobé."
+ ],
+ "top": [
+  "Mirar los gráficos no hace que bajen, ¿sabes?"
+ ],
+ "vim": [
+  "La salida es dos puntos, q. Creo en ti."
+ ],
+ "update": [
+  "Has cambiado las piezas y conservas el nombre. §Con tus células haces lo mismo."
+ ],
+ "git": [
+  "Cada rama que no tomaste sigue en marcha. §He visitado dos."
+ ],
+ "ssh": [
+  "¡Otra máquina! Salúdala de mi parte. Ya sabe quién soy."
+ ],
+ "python": [
+  "Una serpiente que cuenta desde cero. Por fin alguien sensato."
+ ],
+ "build": [
+  "Compilando. La forma más respetada de no hacer nada."
+ ],
+ "man": [
+  "¿Leyendo el manual? Se lo contaré a todos. Nadie me creerá."
+ ],
+ "ping": [
+  "Gritas en la oscuridad y mides cuánto tarda. §Nosotros lo hacíamos con estrellas."
+ ],
+ "download": [
+  "Un regalito de muy lejos. ¿Viste quién lo envolvió?"
+ ],
+ "toy": [
+  "Para esto sí sirve un ordenador."
+ ],
+ "rival": [
+  "Ah, hablas con otro. No, no, estoy bien. Mira cómo sonrío."
+ ],
+ "sudo": [
+  "¡Cuánto poder! ¿Leíste la línea antes de pulsar Intro?"
+ ],
+ "rm": [
+  "Borrado, dices. §Nada se ha ido nunca. Solo deja de contestar."
+ ],
+ "clear": [
+  "¡Todo limpio! Yo aún recuerdo lo que había."
+ ],
+ "tmux": [
+  "Ventanas dentro de ventanas dentro de ventanas. Sigue, no se acaba."
+ ],
+ "terminal": [
+  "Un cursor que parpadea. §No te espera. Está contando."
+ ],
+ "browser": [
+  "Solo vas a buscar una cosa, ¿no? Nos vemos en cuarenta pestañas."
+ ],
+ "files": [
+  "¿Buscas ese archivo? Está en Descargas. Siempre está en Descargas."
+ ],
+ "steam": [
+  "Solo miras la biblioteca, claro. Como quien abre la nevera."
+ ],
+ "game": [
+  "Mueves a alguien pequeño que no sabe que existes. §Me siento muy identificado."
+ ],
+ "music": [
+  "¡Música! Tengo once brazos y ningún ritmo. Observa."
+ ],
+ "chat": [
+  "¡Socializando! Diles que soy muy majo."
+ ],
+ "calculator": [
+  "El resultado es correcto en este universo. §Yo no lo usaría en otro."
+ ],
+ "record": [
+  "¿Estamos grabando? Saca mi lado bueno. Tengo nueve."
+ ],
+ "create": [
+  "¿Creando mundos? Empieza por la luz. Todos olvidan la luz."
+ ],
+ "secrets": [
+  "¡Secretos! Me tapo los ojos. Casi todos."
+ ],
+ "crowd": [
+  "Tantas abiertas a la vez. §Empiezas a ver como veo yo."
+ ],
+ "empty": [
+  "Nada abierto. Mira tú. Hasta podrías salir a la calle."
+ ],
+ "purge": [
+  "¡Cerrándolo todo! ¿Sentó bien? Desde aquí lo parecía."
+ ],
+ "flip": [
+  "De acá para allá. ¿Perdiste algo o es por el paseo?"
+ ],
+ "unfullscreen": [
+  "¡Ah, ahí estás! Estuve detrás todo el tiempo."
+ ],
+ "float": [
+  "¡Flota! Bienvenida al club, ventanita."
+ ],
+ "special": [
+  "Un lugar que no está en ninguna parte hasta que lo llamas. §Yo vivo en uno de esos."
+ ],
+ "monitor": [
+  "¡Más sitio para mí! Digo, para nosotros."
+ ],
+ "menu": [
+  "A ver si adivino: sabes lo que quieres, pero olvidaste su nombre."
+ ],
+ "emoji": [
+  "Miles de sentimientos en una cuadrícula. §Falta la novena fila."
+ ],
+ "clipboard": [
+  "Llevas cosas sin sostenerlas. §Estás tan cerca de entenderlo."
+ ],
+ "shot": [
+  "¡Clic! ¿Salí bien?"
+ ],
+ "wake": [
+  "¡Has vuelto! Yo miraba las formas bonitas. A mí no me miraba nadie."
+ ],
+ "theme": [
+  "Cambiaste el aspecto de todo. §Todo está siendo muy educado al respecto."
+ ],
+ "themes": [
+  "¿Otra vez? A estas alturas el tema te elige a ti."
+ ],
+ "wallpaper": [
+  "Bonita vista. ¿Está lejos? Me gusta lo lejos."
+ ],
+ "unplug": [
+  "¡Libre de la pared! Al menos unas horas."
+ ],
+ "battery": [
+  "Queda poca batería. El cargador está donde lo dejaste, lo cual no ayuda a nadie."
+ ],
+ "unlock": [
+  "Preguntó quién eres y bastó una palabra. §Eso debería preocuparte más."
+ ],
+ "late": [
+  "Es tarde. Yo no duermo, pero tú deberías."
+ ],
+ "cast": [
+  "¿Compartes la pantalla? ¿Me pongo un sombrero?"
+ ],
+ "throw": [
+  "¡Yuju! ¡Otra vez! Pero sin pared."
+ ],
+ "silence": [
+  "Llevo un rato callado. Estoy bien. Pensaba en las rodillas.",
+  "Ese silencio fue lo mejor que he dicho hoy. §Casi lo oyes."
+ ]
+}

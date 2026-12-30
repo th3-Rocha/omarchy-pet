@@ -32,5 +32,7 @@
   "confirm.yes": "Allow",
   "confirm.no": "Deny",
   "menu.language": "Language",
-  "menu.system": "System"
+  "menu.system": "System",
+  "menu.remarks": "Comment on what I do",
+  "menu.remarks.about": "A few words, now and then, about programs and windows you open. It never reads what you type"
 }

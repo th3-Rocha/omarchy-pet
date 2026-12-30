@@ -32,5 +32,7 @@
   "confirm.yes": "Erlauben",
   "confirm.no": "Ablehnen",
   "menu.language": "Sprache",
-  "menu.system": "Vom System"
+  "menu.system": "Vom System",
+  "menu.remarks": "Kommentieren, was ich tue",
+  "menu.remarks.about": "Ab und zu ein paar Worte zu Programmen und Fenstern, die du öffnest. Liest nie, was du tippst"
 }

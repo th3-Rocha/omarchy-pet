@@ -18,6 +18,7 @@ Item {
   property real petWidth: 260
   readonly property real petHeight: petWidth * 1270 / 1420
   signal gone()
+  signal thrown()
 
   // Room around the center: to rest, and less to bounce.
   readonly property var room: ({ side: petWidth * 0.55, top: petHeight * 0.6 + 30, bottom: petHeight * 0.55 + 20 })
@@ -145,6 +146,7 @@ Item {
     settled = true
     goTo(px, py)
     loose = vx * vx + vy * vy > 200 * 200
+    if (vx * vx + vy * vy > 1500 * 1500) thrown()
   }
 
   Component.onCompleted: { lastX = px; lastY = py; place() }

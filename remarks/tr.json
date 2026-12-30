@@ -1,0 +1,156 @@
+{
+ "fetch": [
+  "Geçen seferki logonun aynısı. Ben de baktım."
+ ],
+ "top": [
+  "Bakınca grafikler düşmüyor, biliyorsun."
+ ],
+ "vim": [
+  "Çıkış iki nokta üst üste, q. Sana inanıyorum."
+ ],
+ "update": [
+  "Parçalar değişti, ad aynı kaldı. §Hücrelerinle de aynısını yapıyorsun."
+ ],
+ "git": [
+  "Seçmediğin her dal hâlâ çalışıyor. §İkisini ziyaret ettim."
+ ],
+ "ssh": [
+  "Başka bir makine! Benden selam söyle. O zaten biliyor."
+ ],
+ "python": [
+  "Sıfırdan sayan bir yılan. Nihayet aklı başında biri."
+ ],
+ "build": [
+  "Derleniyor. Hiçbir şey yapmamanın en saygın yolu."
+ ],
+ "man": [
+  "Kılavuzu mu okuyorsun? Herkese anlatacağım. Kimse inanmayacak."
+ ],
+ "ping": [
+  "Karanlığa seslenip ne kadar sürdüğünü ölçüyorsun. §Biz bunu yıldızlarla yapardık."
+ ],
+ "download": [
+  "Uzaklardan küçük bir paket. Kim sarmış, baktın mı?"
+ ],
+ "toy": [
+  "İşte bilgisayar bunun için var."
+ ],
+ "rival": [
+  "Ah, başkasıyla konuşuyorsun. Yok yok, iyiyim. Bak, gülümsüyorum."
+ ],
+ "sudo": [
+  "Ne büyük güç! Enter'a basmadan satırı okudun mu?"
+ ],
+ "rm": [
+  "Silindi diyorsun. §Hiçbir şey hiç gitmedi. Sadece cevap vermeyi bırakır."
+ ],
+ "clear": [
+  "Tertemiz! Ben burada ne olduğunu hâlâ hatırlıyorum."
+ ],
+ "tmux": [
+  "Pencere içinde pencere içinde pencere. Devam et, hiç bitmez."
+ ],
+ "terminal": [
+  "Yanıp sönen bir imleç. §Seni beklemiyor. Sayıyor."
+ ],
+ "browser": [
+  "Tek bir şeye bakacaksın, değil mi? Kırk sekme sonra görüşürüz."
+ ],
+ "files": [
+  "O dosyayı mı arıyorsun? İndirilenler'de. Hep İndirilenler'dedir."
+ ],
+ "steam": [
+  "Sadece kitaplığa bakıyorsun, tabii. Buzdolabına bakar gibi."
+ ],
+ "game": [
+  "Senden habersiz küçük birini hareket ettiriyorsun. §Çok tanıdık geldi."
+ ],
+ "music": [
+  "Müzik! On bir kolum var, ritmim yok. İzle."
+ ],
+ "chat": [
+  "Sosyalleşiyorsun! Onlara çok iyi biri olduğumu söyle."
+ ],
+ "calculator": [
+  "Sonuç bu evrende doğru. §Başka yerde kullanmazdım."
+ ],
+ "record": [
+  "Kayıtta mıyız? İyi profilimi çek. Dokuz tane var."
+ ],
+ "create": [
+  "Dünyalar mı yapıyorsun? Işıkla başla. Işığı herkes unutur."
+ ],
+ "secrets": [
+  "Sırlar! Gözlerimi kapatıyorum. Çoğunu."
+ ],
+ "crowd": [
+  "Aynı anda bu kadar çok açık. §Benim gibi görmeye başlıyorsun."
+ ],
+ "empty": [
+  "Hiçbir şey açık değil. Şuna bak. Dışarı bile çıkabilirsin."
+ ],
+ "purge": [
+  "Hepsini kapattın! İyi geldi mi? Buradan öyle görünüyordu."
+ ],
+ "flip": [
+  "Bir oraya bir buraya. Bir şey mi kayboldu, gezinti mi?"
+ ],
+ "unfullscreen": [
+  "Ah, işte buradasın! Hep arkasındaydım."
+ ],
+ "float": [
+  "Süzülüyor! Kulübe hoş geldin, küçük pencere."
+ ],
+ "special": [
+  "Çağırana kadar hiçbir yerde olmayan bir yer. §Ben onlardan birinde yaşıyorum."
+ ],
+ "monitor": [
+  "Bana daha çok yer! Yani, bize."
+ ],
+ "menu": [
+  "Dur tahmin edeyim: ne istediğini biliyorsun, adını unuttun."
+ ],
+ "emoji": [
+  "Bir ızgarada binlerce duygu. §Dokuzuncu sıra eksik."
+ ],
+ "clipboard": [
+  "Tutmadan taşıyorsun. §Anlamaya o kadar yakınsın ki."
+ ],
+ "shot": [
+  "Şipşak! İyi çıktım mı?"
+ ],
+ "wake": [
+  "Döndün! Güzel şekilleri izliyordum. Beni izleyen yoktu."
+ ],
+ "theme": [
+  "Her şeyin görünüşünü değiştirdin. §Her şey bu konuda çok kibar."
+ ],
+ "themes": [
+  "Yine mi? Artık tema seni seçiyor."
+ ],
+ "wallpaper": [
+  "Güzel manzara. Uzak mı? Uzağı severim."
+ ],
+ "unplug": [
+  "Duvardan özgür! En azından birkaç saatliğine."
+ ],
+ "battery": [
+  "Pil azalıyor. Şarj aleti bıraktığın yerde, bunun da kimseye faydası yok."
+ ],
+ "unlock": [
+  "Kim olduğunu sordu, tek kelime yetti. §Bu seni daha çok düşündürmeli."
+ ],
+ "late": [
+  "Geç oldu. Ben uyumam ama sen uyumalısın."
+ ],
+ "cast": [
+  "Ekranı mı paylaşıyorsun? Şapka takayım mı?"
+ ],
+ "throw": [
+  "Yuppi! Bir daha! Ama duvara değil."
+ ],
+ "silence": [
+  "Bir süredir sessizim. İyiyim. Dizleri düşünüyordum.",
+  "O sessizlik bugün söylediğim en iyi şeydi. §Az kalsın duyuyordun."
+ ]
+}

@@ -36,6 +36,7 @@ Item {
   readonly property string animation: config.animation === "frames" ? "frames" : "fluid"
   readonly property bool roam: config.roam
   readonly property bool look: config.look
+  readonly property bool remarks: config.remarks
   readonly property int size: Math.max(120, Math.min(600, config.size))
   readonly property string agent: config.agent
 
@@ -82,7 +83,9 @@ Item {
       property bool look: false
       property bool eyes: true
       property int eyesSeconds: 60
-      property int lookMinutes: 12
+      property int lookMinutes: 25
+      property bool remarks: true        // a word about what the user does, from bin/notice.py
+      property int remarkMinutes: 12     // at least this long between two things nobody asked for
       property var lookSkip: null
       property string agent: "auto"
       property string model: ""
@@ -109,6 +112,7 @@ Item {
     door = Qt.point(onScreen.x + from.x, onScreen.y + from.y)
     out = true
     glances.failed = false
+    lastWord = Date.now()
     glances.plan()
     say(t("bubble.hello"), "", 4000)
     findAgents.running = true
@@ -197,7 +201,7 @@ Item {
     case "level": level = Math.max(0, Math.min(1, Number(event.v) || 0)); break
     case "think": mood = "think"; level = 0; say(t("bubble.thinking")); break
     case "heard": say("“" + String(event.text).slice(0, 400) + "”"); break
-    case "text": turn.answer = String(event.text).slice(0, 4000); say(turn.answer); break
+    case "text": lastWord = Date.now(); turn.answer = String(event.text).slice(0, 4000); say(turn.answer); break
     case "speak": mood = "talk"; break
     case "quiet": mood = "idle"; level = 0; break
     case "look": mood = "look"; say(t("bubble.looking")); break
@@ -234,7 +238,49 @@ Item {
     running: root.out && root.look && !root.locked && !failed
     repeat: true
     interval: 600000
-    onTriggered: if (root.mood === "idle" && !turn.running && root.screen) root.run(["glance", root.screen.name])
+    onTriggered: if (root.free()) root.run(["glance", root.screen.name])
+  }
+
+  // --- remarks: rare, and about something that just happened -------------------
+  property real lastWord: 0         // when it last said anything, or was talked to
+  property real lastDeed: 0
+  property real lastSilence: 0
+  function free() {
+    return out && !locked && mood === "idle" && !turn.running && !bubble && !!screen
+      && Date.now() - lastWord > Math.max(1, config.remarkMinutes) * 60000
+      && !!stage && stage.flight.covered.indexOf(screen.name) < 0
+  }
+  function did(what) {
+    lastDeed = Date.now()
+    if (!config.remarks || !free() || deed.running) return
+    deed.what = what
+    deed.restart()
+  }
+  // A beat after the fact, so it seems to have thought about it.
+  Timer { id: deed; property string what; interval: 1400; onTriggered: if (root.free()) root.run(["remark", what]) }
+  Process {
+    running: root.out && !root.locked && config.remarks
+    command: ["/usr/bin/python3", "-I", Qt.resolvedUrl("bin/notice.py").toString().replace("file://", "")]
+    stdout: SplitParser {
+      onRead: function(line) {
+        try { var event = JSON.parse(line) } catch (e) { return }
+        if (event.e === "did" && /^[a-z]+$/.test(event.id)) root.did(event.id)
+      }
+    }
+  }
+  onLockedChanged: if (!locked && out && Math.random() < 0.5) did("unlock")
+  // Quiet for long while someone is there: once a day it says so.
+  Timer {
+    running: root.out && !root.locked && config.remarks
+    interval: 300000
+    repeat: true
+    onTriggered: {
+      var now = Date.now()
+      if (now - root.lastWord > 5400000 && now - root.lastDeed < 300000 && now - root.lastSilence > 72000000) {
+        root.lastSilence = now
+        root.did("silence")
+      }
+    }
   }
 
   function act() {

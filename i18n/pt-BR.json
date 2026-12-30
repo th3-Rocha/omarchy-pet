@@ -32,5 +32,7 @@
   "confirm.yes": "Permitir",
   "confirm.no": "Negar",
   "menu.language": "Idioma",
-  "menu.system": "Do sistema"
+  "menu.system": "Do sistema",
+  "menu.remarks": "Comentar o que eu faço",
+  "menu.remarks.about": "Poucas palavras, de vez em quando, sobre programas e janelas que você abre. Nunca lê o que você digita"
 }

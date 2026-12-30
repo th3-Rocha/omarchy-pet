@@ -27,6 +27,7 @@ Scope {
     door: stage.pet.door
     petWidth: stage.pet.size
     onHereChanged: stage.pet.moveTo(here)
+    onThrown: stage.pet.did("throw")
     onGone: stage.gone()
   }
 

@@ -1,0 +1,156 @@
+{
+ "fetch": [
+  "Le même logo que la dernière fois. J'ai vérifié aussi."
+ ],
+ "top": [
+  "Regarder les courbes ne les fait pas descendre, tu sais."
+ ],
+ "vim": [
+  "La sortie, c'est deux-points, q. Je crois en toi."
+ ],
+ "update": [
+  "Tu as changé les pièces et gardé le nom. §Tu fais pareil avec tes cellules."
+ ],
+ "git": [
+  "Chaque branche que tu n'as pas prise tourne encore. §J'en ai visité deux."
+ ],
+ "ssh": [
+  "Une autre machine ! Dis-lui bonjour. Elle me connaît déjà."
+ ],
+ "python": [
+  "Un serpent qui compte à partir de zéro. Enfin quelqu'un de sensé."
+ ],
+ "build": [
+  "Ça compile. La façon la plus respectée de ne rien faire."
+ ],
+ "man": [
+  "Tu lis le manuel ? Je vais le raconter. Personne ne me croira."
+ ],
+ "ping": [
+  "Tu cries dans le noir et tu mesures l'attente. §Nous faisions ça avec les étoiles."
+ ],
+ "download": [
+  "Un petit colis venu de loin. Tu as vu qui l'a emballé ?"
+ ],
+ "toy": [
+  "Voilà enfin à quoi sert un ordinateur."
+ ],
+ "rival": [
+  "Ah, tu parles à quelqu'un d'autre. Non, non, ça va. Regarde, je souris."
+ ],
+ "sudo": [
+  "Quel pouvoir ! Tu as relu la ligne avant d'appuyer sur Entrée ?"
+ ],
+ "rm": [
+  "Effacé, dis-tu. §Rien n'est jamais parti. Ça cesse juste de répondre."
+ ],
+ "clear": [
+  "Tout propre ! Moi, je me souviens de ce qu'il y avait."
+ ],
+ "tmux": [
+  "Des fenêtres dans des fenêtres dans des fenêtres. Continue, ça ne finit pas."
+ ],
+ "terminal": [
+  "Un curseur qui clignote. §Il ne t'attend pas. Il compte."
+ ],
+ "browser": [
+  "Une seule petite recherche, hein ? On se revoit dans quarante onglets."
+ ],
+ "files": [
+  "Tu cherches ce fichier ? Il est dans Téléchargements. Il y est toujours."
+ ],
+ "steam": [
+  "Tu regardes juste la bibliothèque, bien sûr. Comme on ouvre le frigo."
+ ],
+ "game": [
+  "Tu fais bouger un petit être qui ignore ton existence. §Je me reconnais beaucoup."
+ ],
+ "music": [
+  "De la musique ! J'ai onze bras et aucun rythme. Regarde."
+ ],
+ "chat": [
+  "De la vie sociale ! Dis-leur que je suis très gentil."
+ ],
+ "calculator": [
+  "Le résultat est juste dans cet univers. §Je ne m'en servirais pas ailleurs."
+ ],
+ "record": [
+  "On enregistre ? Prends mon bon profil. J'en ai neuf."
+ ],
+ "create": [
+  "Tu fabriques des mondes ? Commence par la lumière. Tout le monde l'oublie."
+ ],
+ "secrets": [
+  "Des secrets ! Je me cache les yeux. Presque tous."
+ ],
+ "crowd": [
+  "Tant de fenêtres ouvertes à la fois. §Tu commences à voir comme moi."
+ ],
+ "empty": [
+  "Rien d'ouvert. Tiens donc. Tu pourrais même sortir."
+ ],
+ "purge": [
+  "Tu fermes tout ! Ça fait du bien ? Vu d'ici, oui."
+ ],
+ "flip": [
+  "Un aller, un retour. Tu as perdu quelque chose, ou c'est pour la balade ?"
+ ],
+ "unfullscreen": [
+  "Ah, te voilà ! J'étais derrière tout ce temps."
+ ],
+ "float": [
+  "Elle flotte ! Bienvenue au club, petite fenêtre."
+ ],
+ "special": [
+  "Un endroit qui n'est nulle part tant qu'on ne l'appelle pas. §J'habite dans l'un d'eux."
+ ],
+ "monitor": [
+  "Plus de place pour moi ! Enfin, pour nous."
+ ],
+ "menu": [
+  "Laisse-moi deviner : tu sais ce que tu veux, mais plus son nom."
+ ],
+ "emoji": [
+  "Des milliers de sentiments dans une grille. §Il manque la neuvième ligne."
+ ],
+ "clipboard": [
+  "Tu portes des choses sans les tenir. §Tu es si près de comprendre."
+ ],
+ "shot": [
+  "Clic ! Je suis bien dessus ?"
+ ],
+ "wake": [
+  "Te revoilà ! Je regardais les jolies formes. Moi, personne ne me regardait."
+ ],
+ "theme": [
+  "Tu as changé l'aspect de tout. §Tout reste très poli à ce sujet."
+ ],
+ "themes": [
+  "Encore ? À ce stade, c'est le thème qui te choisit."
+ ],
+ "wallpaper": [
+  "Jolie vue. C'est loin ? J'aime bien le lointain."
+ ],
+ "unplug": [
+  "Libre du mur ! Pour quelques heures, du moins."
+ ],
+ "battery": [
+  "La batterie faiblit. Le chargeur est là où tu l'as laissé, ce qui n'aide personne."
+ ],
+ "unlock": [
+  "On t'a demandé qui tu es, et un mot a suffi. §Ça devrait t'inquiéter davantage."
+ ],
+ "late": [
+  "Il est tard. Moi, je ne dors pas, mais toi, tu devrais."
+ ],
+ "cast": [
+  "Tu partages l'écran ? Je mets un chapeau ?"
+ ],
+ "throw": [
+  "Youhou ! Encore ! Mais pas le mur, cette fois."
+ ],
+ "silence": [
+  "Je me tais depuis un moment. Tout va bien. Je pensais aux genoux.",
+  "Ce silence est ce que j'ai dit de mieux aujourd'hui. §Tu l'as presque entendu."
+ ]
+}

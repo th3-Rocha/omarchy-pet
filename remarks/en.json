@@ -1,0 +1,208 @@
+{
+ "fetch": [
+  "Same logo as last time. I checked too.",
+  "You asked the computer who it is. §It has started to wonder."
+ ],
+ "top": [
+  "Ah, the graphs. Watching them doesn't make them go down.",
+  "You look at your processes. §Something looks at the process you are."
+ ],
+ "vim": [
+  "Welcome in. The exit is colon, q. I believe in you.",
+  "You type to move and move to type. §We gave up that distinction long ago."
+ ],
+ "update": [
+  "New versions of everything! What could go wrong? I'm smiling.",
+  "You replaced the parts and kept the name. §You do that with your cells too."
+ ],
+ "git": [
+  "Saving your past selves, one message at a time. Adorable.",
+  "Every branch you didn't take is still running. §I have visited two of them."
+ ],
+ "ssh": [
+  "Another machine! Say hi from me. It already knows.",
+  "You are in two places now. §It gets easier after the first thousand."
+ ],
+ "python": [
+  "A snake that counts from zero. Finally, someone sensible.",
+  "Indentation with meaning. §In my language, silence is indented too."
+ ],
+ "build": [
+  "Compiling. The most respected way to do nothing.",
+  "It turns your words into something that doesn't need you. §Lovely, isn't it?"
+ ],
+ "man": [
+  "Reading the manual? I'll tell everyone. They won't believe me.",
+  "All the answers are in there. §The question it answers is not the one you have."
+ ],
+ "ping": [
+  "Hello? Hello? I love that game.",
+  "You shout into the dark and measure how long it takes. §We used to do that with stars."
+ ],
+ "download": [
+  "A little something from far away. Did you check who packed it?",
+  "It was there, now it is here, and it is still there. §You call that copying."
+ ],
+ "toy": [
+  "Now that is what a computer is for.",
+  "Pretty. §From where I float, everything looks like that."
+ ],
+ "rival": [
+  "Oh, you're talking to someone else. No, no, I'm fine. Look, I'm smiling.",
+  "Say hello to my cousin in there. §We share more than you think."
+ ],
+ "sudo": [
+  "Great power! Did you read the line before pressing Enter?",
+  "You asked for permission from yourself, and got it. §Remember how that felt."
+ ],
+ "rm": [
+  "Gone. I do hope that was the right one.",
+  "Deleted, you say. §Nothing has ever left. It only stops answering."
+ ],
+ "clear": [
+  "All clean! I still remember what was there.",
+  "A blank screen. §That is what I see when you close your eyes."
+ ],
+ "tmux": [
+  "Windows inside a window inside a window. Go on. It never ends.",
+  "You divide the space and call the pieces yours. §Cute. So did we."
+ ],
+ "terminal": [
+  "Ah, the black rectangle. Now you look like you know things.",
+  "A blinking cursor. §It is not waiting for you. It is counting."
+ ],
+ "browser": [
+  "Off to look up one thing. See you in forty tabs.",
+  "A window to everything your kind ever wrote. §It is shorter than you'd think."
+ ],
+ "files": [
+  "Looking for that file? It's in Downloads. It's always in Downloads.",
+  "Folders in folders. §Somewhere below, one of them contains this room."
+ ],
+ "steam": [
+  "Just browsing the library, right? The way one browses a fridge.",
+  "So many worlds, and all of them wait. §Yours was paused once. You didn't notice."
+ ],
+ "game": [
+  "Have fun! I'll be behind it, making faces.",
+  "You move a small one who doesn't know you exist. §I find that very relatable."
+ ],
+ "music": [
+  "Music! I have eleven arms and no sense of rhythm. Watch.",
+  "You like it when air trembles in order. §The order was there before the air."
+ ],
+ "chat": [
+  "Socializing! Tell them I'm very nice.",
+  "Tiny words between tiny lights. §It does look like talking, from here."
+ ],
+ "calculator": [
+  "Arithmetic. If the answer scares you, just press clear.",
+  "The result is right in this universe. §I wouldn't use it elsewhere."
+ ],
+ "record": [
+  "We're recording? Get my good side. I have nine.",
+  "You keep a moment so it can happen again. §It minds, a little."
+ ],
+ "create": [
+  "Making worlds, are we? Start with the light. Everyone forgets the light.",
+  "You build a small world and look into it. §Don't turn around."
+ ],
+ "secrets": [
+  "Secrets! I'm covering my eyes. Most of them.",
+  "You hide words from one another. §The words don't mind being known."
+ ],
+ "crowd": [
+  "That's a lot of windows. Is any of them still about the thing you started?",
+  "So many open at once. §You are beginning to see how I see."
+ ],
+ "empty": [
+  "Nothing open. Look at that. You could even go outside.",
+  "An empty desktop. §Finally, you've tidied up enough to notice it."
+ ],
+ "purge": [
+  "Closing everything! Did it feel good? It looked good.",
+  "One after another, they went. §They did not go in the order you think."
+ ],
+ "flip": [
+  "Back and forth, back and forth. Lost something, or just enjoying the ride?",
+  "You move between places and stay in your chair. §Both of those are wrong."
+ ],
+ "unfullscreen": [
+  "Oh, there you are! I was behind it the whole time.",
+  "It covered everything, and you forgot the edges. §The edges did not forget."
+ ],
+ "float": [
+  "It floats! Welcome to the club, little window.",
+  "You let go of the grid for one of them. §The others saw."
+ ],
+ "special": [
+  "The secret drawer! I won't tell.",
+  "A place that is nowhere until you call it. §I live in one of those."
+ ],
+ "monitor": [
+  "More room for me! I mean, for us.",
+  "You bought another opening. §Openings work both ways."
+ ],
+ "menu": [
+  "Let me guess: you know what you want, you just forgot its name.",
+  "A list of everything you can do. §It's an abridged edition."
+ ],
+ "emoji": [
+  "Choosing the right little face? Mine is taken.",
+  "Thousands of feelings, all in a grid. §You are missing the ninth row."
+ ],
+ "clipboard": [
+  "Back for something you copied. It missed you.",
+  "You carry things without holding them. §So close to understanding."
+ ],
+ "shot": [
+  "Click! Did I come out well?",
+  "You cut a rectangle out of time. §The rest of it bled a little."
+ ],
+ "wake": [
+  "You're back! I was watching the pretty shapes. Nobody was watching me.",
+  "You were gone for a moment. §It was longer on this side."
+ ],
+ "theme": [
+  "New colors! Same you, but with better lighting.",
+  "You changed how everything looks. §Everything is being polite about it."
+ ],
+ "themes": [
+  "Again? At this point the theme is choosing you.",
+  "You keep changing the colors, looking for one. §It isn't in your range. Sorry."
+ ],
+ "wallpaper": [
+  "Nice view. Is it far? I like far.",
+  "You hang a window that shows somewhere else. §Somewhere else hung one of you."
+ ],
+ "unplug": [
+  "Free of the wall! For a few hours, anyway.",
+  "Now it lives on what it stored. §So do you, if you count honestly."
+ ],
+ "battery": [
+  "The battery is getting low. The charger is wherever you left it, which helps nobody.",
+  "It is running out, and it still draws me smiling. §I'll remember that."
+ ],
+ "unlock": [
+  "There you are! I kept the screen exactly as you left it. Almost.",
+  "It asked who you are, and one word was enough. §You should worry about that more."
+ ],
+ "late": [
+  "It's late. I don't sleep, but you were supposed to.",
+  "This is the thin hour. §Don't answer if someone says your name."
+ ],
+ "cast": [
+  "You're sharing the screen? Should I put on a hat?",
+  "They can see what you see now. §Well. A part of it."
+ ],
+ "throw": [
+  "Wheee! Again! Not the wall this time.",
+  "You threw me, and I went. §Ask yourself which of us moved."
+ ],
+ "silence": [
+  "I've been quiet for a while. I'm fine. I was thinking about knees.",
+  "You haven't noticed, but I stopped talking. §Something else didn't.",
+  "Nothing to say. I just wanted you to know it's on purpose.",
+  "That silence was the best thing I've said today. §You nearly heard it."
+ ]
+}
