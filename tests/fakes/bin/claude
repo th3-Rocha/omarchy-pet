@@ -1,0 +1,12 @@
+#!/usr/bin/python3
+import json, os, sys, time
+text = sys.stdin.read()
+mode = os.environ.get("FAKE_CLAUDE", "")
+if mode == "login":
+    print(json.dumps({"type": "result", "is_error": True, "result": "Not logged in · Please run /login"})); sys.exit(1)
+if mode == "lost" and "--resume" in sys.argv:
+    print("No conversation found with session ID", file=sys.stderr); sys.exit(1)
+for piece in ["Oi! Eu sou o bicho", " da barra. **Voo** por aqui", " e converso com você. <img src=x>"]:
+    print(json.dumps({"type": "stream_event", "event": {"type": "content_block_delta", "delta": {"type": "text_delta", "text": piece}}}), flush=True)
+    time.sleep(0.2)
+print(json.dumps({"type": "result", "is_error": False, "result": "x", "session_id": "s-1"}))

@@ -1,0 +1,4 @@
+#!/usr/bin/python3
+import json, sys
+if sys.argv[1] == "transcribe": print(json.dumps({"session_id": 5}))
+else: print(json.dumps({"last": {"session_id": 5, "text": "oi, quem é você?"}}))

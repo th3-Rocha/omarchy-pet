@@ -1,0 +1,202 @@
+import QtQuick
+import Quickshell
+import Quickshell.Hyprland
+import Quickshell.Io
+import qs.Commons as Commons
+
+// One pet for the whole desktop, whichever bar called it. Holds the settings and
+// runs bin/talk.py for each turn of the conversation; PetWindow draws the result.
+Item {
+  id: root
+
+  property var shell: null
+  property var manifest: null
+
+  readonly property string talk: Qt.resolvedUrl("bin/talk.py").toString().replace("file://", "")
+  readonly property string voiceInstaller: Qt.resolvedUrl("bin/install-voice.sh").toString().replace("file://", "")
+
+  property bool out: false          // called, and not sent home
+  property var screen: null
+  property point door: Qt.point(0, 0) // the smiley it comes from, on that screen
+
+  property string mood: "idle"      // idle, listen, think, talk
+  property real level: 0
+  property string bubble: ""
+  property string action: ""        // login-claude, login-codex or voice: the bubble's button
+  property var agents: []
+
+  readonly property string petName: config.name
+  readonly property string animation: config.animation === "frames" ? "frames" : "fluid"
+  readonly property bool roam: config.roam
+  readonly property int size: Math.max(120, Math.min(600, config.size))
+  readonly property string agent: config.agent
+
+  Commons.Translations { id: strings; directory: Qt.resolvedUrl("i18n") }
+  function t(key) { return strings.t(key) }
+
+  FileView {
+    id: file
+    path: (Quickshell.env("XDG_CONFIG_HOME") || Quickshell.env("HOME") + "/.config") + "/omarchy-pet/config.json"
+    watchChanges: true
+    onFileChanged: reload()
+    printErrors: false
+    // bin/talk.py reads the same file; it documents the fields the pet itself ignores.
+    adapter: JsonAdapter {
+      id: config
+      property string name: "Shoggy"
+      property string animation: "fluid"
+      property bool roam: true
+      property int size: 250
+      property string agent: "auto"
+      property string model: ""
+      property var command: []
+      property string folder: ""
+      property string voice: ""
+      property real speed: 1.0
+      property string mic: ""
+      property string instructions: ""
+    }
+  }
+
+  function set(key, value) {
+    config[key] = value
+    Quickshell.execDetached(["mkdir", "-p", file.path.replace(/\/[^\/]*$/, "")])
+    saving.restart()
+  }
+  Timer { id: saving; interval: 80; onTriggered: file.writeAdapter() }
+
+  function call(onScreen, from) {
+    screen = onScreen
+    door = from
+    out = true
+    say(t("bubble.hello"), "", 4000)
+    findAgents.running = true
+  }
+  function leave() {
+    hush()
+    bubble = ""
+    out = false
+  }
+  function toggle(onScreen, from) { out ? leave() : call(onScreen, from) }
+
+  function say(text, button, ms) {
+    bubble = text
+    action = button || ""
+    fade.stop()
+    if (ms) { fade.interval = ms; fade.restart() }
+  }
+  Timer { id: fade; onTriggered: { root.bubble = ""; root.action = "" } }
+
+  // The click on the pet: talk, send what was said, or cut it off.
+  function poke() {
+    if (!out) return
+    if (mood === "listen") turn.write("stop\n")
+    else if (mood === "think") hush()
+    else {
+      var interrupted = mood === "talk"
+      hush()
+      if (interrupted) again.restart()
+      else start()
+    }
+  }
+  Timer { id: again; interval: 120; onTriggered: root.start() }
+
+  function start() {
+    if (turn.running) { again.restart(); return }
+    turn.failed = false
+    turn.answer = ""
+    turn.hint = ""
+    turn.running = true
+  }
+  function hush() {
+    again.stop()
+    if (turn.running) turn.running = false
+    mood = "idle"
+    level = 0
+    if (!fade.running) bubble = ""
+  }
+
+  Process {
+    id: turn
+    property bool failed: false
+    property string answer: ""
+    property string hint: ""
+    command: ["/usr/bin/python3", "-I", root.talk, "turn"]
+    stdinEnabled: true
+    stdout: SplitParser {
+      onRead: function(line) {
+        var event
+        try { event = JSON.parse(line) } catch (e) { return }
+        if (turn.running && root.out) root.handle(event)
+      }
+    }
+    onExited: {
+      root.level = 0
+      root.mood = "idle"
+      if (turn.hint) root.say(turn.answer || root.t("error.unknown"), turn.hint, 20000)
+      else if (!turn.failed && turn.answer) root.say(turn.answer, "", 6000)
+    }
+  }
+
+  function handle(event) {
+    switch (event.e) {
+    case "listen": mood = "listen"; say(t("bubble.listening")); break
+    case "level": level = Math.max(0, Math.min(1, Number(event.v) || 0)); break
+    case "think": mood = "think"; level = 0; say(t("bubble.thinking")); break
+    case "heard": say("“" + String(event.text).slice(0, 400) + "”"); break
+    case "text": turn.answer = String(event.text).slice(0, 4000); say(turn.answer); break
+    case "speak": mood = "talk"; break
+    case "quiet": mood = "idle"; level = 0; break
+    case "error":
+      if (event.code === "no-voice") { turn.hint = "voice"; break }
+      turn.failed = true
+      level = 0
+      mood = "idle"
+      var known = "error." + String(event.code), text = t(known)
+      say(text === known ? t("error.unknown") : text, String(event.code).indexOf("login-") === 0 ? event.code : "", 9000)
+    }
+  }
+
+  function act() {
+    var command = action === "voice" ? "bash " + Commons.Util.shellQuote(voiceInstaller)
+      : action === "login-claude" ? "python3 -I " + Commons.Util.shellQuote(talk) + " login claude"
+      : action === "login-codex" ? "python3 -I " + Commons.Util.shellQuote(talk) + " login codex" : ""
+    if (command) Quickshell.execDetached(["omarchy-launch-floating-terminal-with-presentation", command])
+    say("", "")
+  }
+
+  function forget() { Quickshell.execDetached(["/usr/bin/python3", "-I", talk, "forget"]) }
+
+  Process {
+    id: findAgents
+    command: ["/usr/bin/python3", "-I", root.talk, "agents"]
+    stdout: StdioCollector {
+      onStreamFinished: { try { root.agents = JSON.parse(text) } catch (e) { root.agents = [] } }
+    }
+  }
+  function refreshAgents() { findAgents.running = true }
+
+  // omarchy-shell rocha.pet toggle | talk, for a key binding.
+  IpcHandler {
+    target: "rocha.pet"
+    function toggle(): void {
+      var monitor = Hyprland.focusedMonitor
+      var screens = Quickshell.screens.filter(function(s) { return monitor && s.name === monitor.name })
+      var on = screens[0] || Quickshell.screens[0]
+      root.toggle(on, Qt.point(on.width - 200, 12))
+    }
+    function talk(): void { if (!root.out) toggle(); root.poke() }
+    function mood(): string { return root.out ? root.mood : "home" }
+  }
+
+  LazyLoader {
+    active: root.out || lingering
+    property bool lingering: false
+    id: windowLoader
+    component: PetWindow {
+      pet: root
+      onReady: windowLoader.lingering = true
+      onGone: windowLoader.lingering = false
+    }
+  }
+}

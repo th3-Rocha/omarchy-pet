@@ -1,0 +1,8 @@
+#!/usr/bin/python3
+# A quiet room, a second and a half of "speech", then quiet again. FAKE_ROOM=silent never speaks.
+import math, os, random, struct, sys, time
+random.seed(1); quiet = os.environ.get("FAKE_ROOM") == "silent"
+for i in range(2000):
+    loud = 5000 if 10 <= i < 40 and not quiet else 40
+    sys.stdout.buffer.write(b"".join(struct.pack("<h", int(random.gauss(0, 1) * loud * 0.4)) for _ in range(800)))
+    sys.stdout.buffer.flush(); time.sleep(0.05 if os.environ.get("FAKE_SLOW") else 0.001)
