@@ -131,6 +131,7 @@ function sway(body, fx, fy, dt) {
 function pose() {
   return { phase: 0, energy: 1, perk: 0, breathe: 1, nod: 0, squash: 0, mouth: 0, joy: 0,
            blink: [0, 0, 0], wink: 0, lookX: 0, lookY: 0,
+           bare: false,             // without the smiley: an eye looks out where it was
            eyes: null, bend: null } // eyes: [x, y] for each of the three; bend: what limp() returned
 }
 
@@ -210,8 +211,17 @@ function paint(data, state, fill, shake) {
   function layer(color, name, paths) {
     fill(color, name, function(ctx) { for (var k = 0; k < paths.length; k++) trace(ctx, solved, paths[k], name, shake) })
   }
+  var bare = place(solved, FACE[0], FACE[1], [1])
+  // The snout the mask hides. Its ink lies under the body, so only the outer edge shows.
+  function snout(ctx, grow, name) {
+    trace(ctx, solved, data.face[0], name, shake, function(q) {
+      return [bare[0] + (q[0] - bare[0]) * grow, bare[1] + (q[1] - bare[1]) * grow]
+    })
+  }
   layer(data.ink, "outline", data.silhouette)
+  if (state.bare) fill(data.ink, "snoutline", function(ctx) { snout(ctx, 1.13, "outline") })
   layer(data.green, "body", data.greens)
+  if (state.bare) fill(data.green, "snout", function(ctx) { snout(ctx, 1.0, "body") })
   fill(data.ink, "spots", function(ctx) { for (var k = 0; k < data.spots.length; k++) trace(ctx, solved, data.spots[k].ring, "outline", shake) })
   fill(data.shine, "shine", function(ctx) {
     for (var k = 0; k < data.spots.length; k++)
@@ -243,6 +253,19 @@ function paint(data, state, fill, shake) {
       ellipse(ctx, e.c[0] + u * c - v * s, e.c[1] + u * s + v * c, 13.5, e.eye.pupil * e.open, e.tilt)
     })
   })
+
+  if (state.bare) {
+    var turn = place(solved, FACE[0] + 20, FACE[1], [1]), slope = Math.atan2(turn[1] - bare[1], turn[0] - bare[0]) - 0.12
+    var wide = 1 - 0.82 * clamp(state.wink, 0, 1), cos = Math.cos(slope), sin = Math.sin(slope)
+    var gx = (state.lookX * cos + state.lookY * sin) * 13, gy = (-state.lookX * sin + state.lookY * cos) * 6 * wide
+    fill(data.ink, "lid", function(ctx) { ellipse(ctx, bare[0] + 4, bare[1] - 8, 39, 28 * wide, slope) })
+    if (wide <= 0.3) return
+    fill(data.white, "white", function(ctx) { ellipse(ctx, bare[0] + 4, bare[1] - 8, 30, 19 * wide, slope) })
+    fill(data.ink, "pupil", function(ctx) {
+      ellipse(ctx, bare[0] + 4 + gx * cos - gy * sin, bare[1] - 8 + gx * sin + gy * cos, 12, 14 * wide, slope)
+    })
+    return
+  }
 
   // The face keeps an outline of its own, whatever the tentacles behind it do.
   var middle = place(solved, FACE[0], FACE[1], [1])

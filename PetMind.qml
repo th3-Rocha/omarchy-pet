@@ -28,6 +28,7 @@ Item {
     listen: { rate: 1.7, energy: 0.45, perk: 1, nod: -0.1, joy: 1 },
     think: { rate: 3.4, energy: 0.8, perk: -0.4, nod: 0.09, joy: 0 },
     look: { rate: 1.2, energy: 0.25, perk: 0.9, nod: -0.05, joy: 0 },
+    bare: { rate: 1.5, energy: 0.6, perk: -0.25, nod: 0.05, joy: 0 },
     talk: { rate: 3.0, energy: 0.9, perk: 0.15, nod: 0, joy: 0.6 }
   })
   property var pose: Rig.pose()
@@ -48,6 +49,11 @@ Item {
     var w = world, dice = Math.random(), things = w.things
     gaze.until = clock + 0.5 + Math.random() * 2.4
     gaze.kind = "drift"
+    if (w.bare) { // no more pretending: it looks at you, and now and then at what you took
+      gaze.kind = dice < 0.75 ? "you" : "mask"
+      gaze.until += 1.5
+      return
+    }
     if (mood === "listen" || mood === "look") { gaze.kind = "ahead"; return }
     if (w.mouseFresh && dice < 0.55) gaze.kind = "mouse"
     else if (things.length && dice < 0.88) {
@@ -70,16 +76,17 @@ Item {
       var gaze = gazes[i], w = world, x = gaze.x, y = gaze.y
       if (clock > gaze.until) choose(gaze)
       // A pointer that rushes by catches the eyes one after the other.
-      else if (w.mouseRush && gaze.kind !== "mouse" && gaze.kind !== "ahead" && Math.random() < dt * 7) {
+      else if (w.mouseRush && !w.bare && gaze.kind !== "mouse" && gaze.kind !== "ahead" && Math.random() < dt * 7) {
         gaze.kind = "mouse"
         gaze.until = clock + 1 + Math.random() * 1.5
       }
       if (gaze.kind === "ahead") { x = 0; y = 0 }
-      else if (gaze.kind === "mouse" || gaze.kind === "thing") {
+      else if (gaze.kind !== "drift") {
         var eye = i < 3 ? Data.PET.eyes[i] : { x: 174, y: 679 }
         var scale = w.petWidth / 1420
         var ex = w.px + w.facing * ((eye.x + 70) * scale - w.petWidth / 2), ey = w.py + (eye.y + 120) * scale - w.petHeight / 2
-        var dx = (gaze.kind === "mouse" ? w.mouse.x : gaze.spot.x) - ex, dy = (gaze.kind === "mouse" ? w.mouse.y : gaze.spot.y) - ey
+        var to = gaze.kind === "thing" ? gaze.spot : gaze.kind === "mask" ? { x: w.mx, y: w.my } : w.mouse
+        var dx = to.x - ex, dy = to.y - ey
         var d = Math.sqrt(dx * dx + dy * dy) + 1, reach = Math.min(1, d / 90)
         x = dx / d * reach * (w.facing < 0 ? -1 : 1)
         y = dy / d * reach
@@ -110,8 +117,9 @@ Item {
     // The eyes blink one by one, almost together.
     for (var i = 0; i < 3; i++) {
       p.blink[i] = lid(blinkAt[i])
-      if (clock > blinkAt[i] + 0.3) blinkAt[i] = clock + 1.8 + Math.random() * 4
+      if (clock > blinkAt[i] + 0.3) blinkAt[i] = clock + (world.bare ? 5 : 1.8) + Math.random() * 4
     }
+    p.bare = world.bare
     p.wink = lid(winkAt)
     if (clock > winkAt + 0.3) winkAt = clock + 2.5 + Math.random() * 4
     // The body speeds up one way and everything loose is thrown the other way.

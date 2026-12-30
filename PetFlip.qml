@@ -10,7 +10,7 @@ Item {
   property real speed: 0
   property bool calm: false
 
-  readonly property var counts: ({ idle: 8, blink: 8, listen: 6, think: 8, talk0: 6, talk1: 6, talk2: 6 })
+  readonly property var counts: ({ idle: 8, blink: 8, listen: 6, think: 8, bare: 8, talk0: 6, talk1: 6, talk2: 6 })
   readonly property string sheet: mood === "talk" ? (level > 0.55 ? "talk2" : level > 0.22 ? "talk1" : "talk0")
     : mood === "idle" && blinking > 0 ? "blink" : (mood === "look" ? "listen" : mood in counts ? mood : "idle")
   property int frame: 0

@@ -21,7 +21,7 @@ Needs Omarchy with its shell (made on 4.6). From a clone:
     ./install.sh                # plugin and smiley, no sudo
     bin/install-voice.sh en     # the voice, about 140 MB, runs on this computer; the pet offers it too
 
-Or, straight from its git address, `omarchy plugin add <address> --enable`.
+Or without a clone: `omarchy plugin add https://github.com/th3-Rocha/omarchy-pet --enable`.
 Remove with `omarchy plugin remove rocha.pet`.
 
 What it uses: Superwhisper (or your own program, see `hear`) to understand speech, one of the assistants below,
@@ -71,6 +71,11 @@ the eyes chooses for itself where to look: around, at the pointer, or at somethi
 "Look at my screen" on, `bin/eyes.py` finds those things once a minute by saliency detection (center-surround
 contrast) on a picture a tenth of the size, in memory only, with no AI. `"eyes": false` leaves that out, `eyesSeconds`
 changes how often.
+
+## The mask
+
+The smiley comes off. Grab it, pull, and let go: it falls, bounces and rolls, and the pet goes after it and puts it
+back on by itself. Without it the pet says nothing at all, not even in the bubble, and whatever it was doing stops. It only looks at you.
 
 ## Monitors
 

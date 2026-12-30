@@ -33,6 +33,8 @@ const moods = {
   listen: [0, 1, 2, 3, 4, 5].map(i => ({ phase: i * 1.047, energy: 0.45, perk: [.9, 1.05, 1.15, 1.1, .95, .85][i], joy: 1, nod: [-.1, -.12, -.13, -.12, -.1, -.09][i], lookX: -0.5 })),
   think: [0, 1, 2, 3, 4, 5, 6, 7].map(i => ({ phase: i * 0.785, energy: 0.85, perk: -0.5, nod: [.12, .13, .12, .1, .08, .07, .08, .1][i],
     lookX: [-1, -1, -.4, .5, 1, 1, .4, -.5][i], lookY: [-.6, -1, -1, -1, -.6, -.2, 0, -.2][i], blink: i == 3 ? [1, 0, 0] : i == 6 ? [0, 1, 0] : none })),
+  bare: beat.map((phase, i) => ({ phase, energy: 1.5, perk: -0.2, squash: flap[i], bare: true, nod: [0, .03, .06, .02, -.03, -.06, -.04, 0][i],
+    lookX: [-.6, -.6, -.7, -.6, -.5, -.6, -.6, -.7][i], lookY: 0.8 })),
   ...Object.fromEntries([0.12, 0.55, 1].map((mouth, m) => ["talk" + m, [0, 1, 2, 3, 4, 5].map(i => ({
     phase: i * 1.047, energy: 1.0 + mouth * 0.35, mouth, joy: 0.6, squash: [.03, 0, -.03, -.02, .01, .04][i] * (0.6 + mouth), nod: [-.05, .02, .06, .03, -.03, -.07][i] }))]))
 }

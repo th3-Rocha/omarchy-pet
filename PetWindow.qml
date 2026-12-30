@@ -25,6 +25,7 @@ PanelWindow {
   WlrLayershell.keyboardFocus: WlrKeyboardFocus.None
   mask: Region {
     Region { item: hit }
+    Region { item: smiley }
     Region { item: card.visible ? card : null }
   }
 
@@ -43,7 +44,12 @@ PanelWindow {
     return px > -margin && px < modelData.width + margin && py > -margin && py < modelData.height + margin
   }
   readonly property real speed: Math.abs(flight.vx) + Math.abs(flight.vy)
-  visible: mine || dragging.active || reaches(petWidth + 160 + speed * 0.5) || pet.lookingAt === modelData.name
+  visible: mine || dragging.active || pulling.active || masked(200 + Math.abs(flight.mvx) * 0.3) || reaches(petWidth + 160 + speed * 0.5) || pet.lookingAt === modelData.name
+  readonly property real mx: flight.mx - left
+  readonly property real my: flight.my - above
+  function masked(margin) {
+    return flight.bare && mx > -margin && mx < modelData.width + margin && my > -margin && my < modelData.height + margin
+  }
   readonly property bool drawn: reaches(petWidth)
 
   Item {
@@ -80,12 +86,13 @@ PanelWindow {
       cursorShape: Qt.PointingHandCursor
       onHoveredChanged: window.flight.hovered = hovered
     }
-    TapHandler { onTapped: { window.flight.bump(0.9); window.pet.poke() } }
+    TapHandler { enabled: !over.hovered; onTapped: { window.flight.bump(0.9); window.pet.poke() } }
     TapHandler { acceptedButtons: Qt.RightButton; onTapped: window.pet.leave() }
     // Beyond this window the pointer still reports here until the button goes up.
     DragHandler {
       id: dragging
       target: null
+      enabled: active || !over.hovered // on the smiley it is the mask that gives way
       property point grip
       onActiveChanged: {
         window.flight.dragged = active
@@ -96,6 +103,38 @@ PanelWindow {
         window.flight.px = centroid.scenePosition.x + grip.x + window.left
         window.flight.py = centroid.scenePosition.y + grip.y + window.above
       }
+    }
+  }
+
+  // The smiley: worn it is only a place to grab, and off it is a thing of its own.
+  Item {
+    id: smiley
+    readonly property bool off: window.flight.bare
+    width: window.pet.out ? window.flight.maskSize * 1.15 : 0
+    height: width
+    x: (off ? window.mx : window.flight.faceX - window.left) - width / 2
+    y: (off ? window.my : window.flight.faceY - window.above) - height / 2
+
+    Image {
+      anchors.centerIn: parent
+      visible: smiley.off && window.masked(window.flight.maskSize)
+      width: 164 * window.flight.unit
+      height: 176 * window.flight.unit
+      sourceSize: Qt.size(164, 176)
+      source: Qt.resolvedUrl("art/face.svg")
+      rotation: window.flight.maskTurn
+      smooth: true
+      mipmap: true
+    }
+
+    HoverHandler { id: over; cursorShape: smiley.off ? Qt.OpenHandCursor : Qt.PointingHandCursor }
+    TapHandler { enabled: !smiley.off; onTapped: { window.flight.bump(0.9); window.pet.poke() } }
+    TapHandler { acceptedButtons: Qt.RightButton; onTapped: window.pet.leave() }
+    DragHandler {
+      id: pulling
+      target: null
+      onActiveChanged: if (!active) window.flight.letGo()
+      onCentroidChanged: if (active) window.flight.pull(centroid.scenePosition.x + window.left, centroid.scenePosition.y + window.above)
     }
   }
 

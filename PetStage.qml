@@ -28,13 +28,14 @@ Scope {
     petWidth: stage.pet.size
     onHereChanged: stage.pet.moveTo(here)
     onThrown: stage.pet.did("throw")
+    onBareChanged: stage.pet.bare = bare
     onGone: stage.gone()
   }
 
   PetMind {
     id: nerves
     active: stage.pet.animation === "fluid"
-    mood: stage.pet.mood
+    mood: body.bare ? "bare" : stage.pet.mood
     level: stage.pet.level
     speed: body.flying
     calm: Style.reduceMotion
@@ -44,7 +45,7 @@ Scope {
   PetFlip {
     id: drawings
     active: stage.pet.animation === "frames"
-    mood: stage.pet.mood
+    mood: body.bare ? "bare" : stage.pet.mood
     level: stage.pet.level
     speed: body.flying
     calm: Style.reduceMotion

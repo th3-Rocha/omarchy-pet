@@ -30,6 +30,8 @@ Item {
   signal seen(var event)           // the pointer moved, or the screen was scanned
   readonly property var stage: windowLoader.item // the PetStage, while the pet is out
   property var question: null       // { tool, detail } while the assistant waits for a yes
+  property bool bare: false         // its mask is off, and then it says nothing at all
+  onBareChanged: if (bare) { hush(); fade.stop(); bubble = ""; action = "" }
   property bool locked: false       // the bar says when the session is locked
 
   readonly property string petName: config.name
@@ -126,10 +128,12 @@ Item {
     hush()
     bubble = ""
     out = false
+    bare = false
   }
   function toggle(onScreen, from) { out ? leave() : call(onScreen, from) }
 
   function say(text, button, ms) {
+    if (bare) return
     bubble = text
     action = button || ""
     fade.stop()
@@ -139,7 +143,7 @@ Item {
 
   // The click on the pet: talk, send what was said, or cut it off.
   function poke() {
-    if (!out || question) return
+    if (!out || question || bare) return
     if (mood === "listen") turn.write("stop\n")
     else if (mood === "think" || mood === "look") hush()
     else {
@@ -153,6 +157,7 @@ Item {
 
   function start() { run(["turn"]) }
   function run(args) {
+    if (bare) return
     if (args[0] === "glance") glancedAt = args[1]
     if (turn.running) { again.restart(); return }
     turn.glancing = args[0] === "glance"
@@ -183,7 +188,7 @@ Item {
       onRead: function(line) {
         var event
         try { event = JSON.parse(line) } catch (e) { return }
-        if (turn.running && root.out) root.handle(event)
+        if (turn.running && root.out && !root.bare) root.handle(event)
       }
     }
     onExited: {
@@ -247,7 +252,7 @@ Item {
   property real lastDeed: 0
   property real lastSilence: 0
   function free() {
-    return out && !locked && mood === "idle" && !turn.running && !bubble && !!screen
+    return out && !bare && !locked && mood === "idle" && !turn.running && !bubble && !!screen
       && Date.now() - lastWord > Math.max(1, config.remarkMinutes) * 60000
       && !!stage && stage.flight.covered.indexOf(screen.name) < 0
   }
