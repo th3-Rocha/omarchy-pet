@@ -152,15 +152,14 @@ Tests: `python3 -m unittest discover tests` and `node --test tests/*.mjs`.
 
 ## Credits
 
-The creature is the "shoggoth with a smiley face" meme. Its first known version, from December 30, 2022, is by
-**Tetraspace** ([@TetraspaceWest](https://x.com/TetraspaceWest)). The pet was traced from a colored version Tetraspace posted
-later; who colored it is not known here. This is a credit, not a sign of permission or endorsement. If the drawing is yours and you
-want something changed or taken down, please open an issue.
+The creature is the "shoggoth with a smiley face", drawn and colored by **Tetraspace**
+([@TetraspaceWest](https://x.com/TetraspaceWest)), who gave permission to use the drawing in this plugin and to list it in the
+Omarchy plugin directory. Thank you!
 
 ## License
 
-The code, the lettering, the texts and the trailer's music are [MIT](LICENSE). The creature's drawing is not this project's
-and is not covered (see Credits): `drawing/`, `art/PetData.js`, `art/face.svg`, `art/frames/`, `tools/shapes.json` and the pictures made from it.
+The code, the lettering, the texts and the trailer's music are [MIT](LICENSE). The creature's drawing belongs to
+Tetraspace and is not covered; the permission is for this plugin, so ask before using it elsewhere: `drawing/`, `art/PetData.js`, `art/face.svg`, `art/frames/`, `tools/shapes.json` and the pictures made from it.
 
 What it uses keeps its own license and is not included here: Piper (GPL-3.0) and its voices, downloaded when you install the
 voice; Superwhisper, Tesseract and the assistants, which you install yourself.
