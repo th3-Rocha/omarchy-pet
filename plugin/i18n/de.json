@@ -26,12 +26,11 @@
   "error.voice-failed": "Meine Stimme hat versagt.",
   "error.unknown": "Etwas ist schiefgelaufen.",
   "menu.look": "Meinen Bildschirm ansehen",
-  "menu.look.about": "Schickt ab und zu ein Bild dieses Monitors an den Assistenten",
+  "menu.look.about": "Liest diesen Monitor auf diesem Rechner und schickt nur das Thema an den Assistenten",
   "bubble.looking": "Ich schaue auf deinen Bildschirm…",
   "confirm.question": "Darf ich das tun?",
   "confirm.yes": "Erlauben",
   "confirm.no": "Ablehnen",
-  "error.no-look": "Dieser Assistent kann den Bildschirm nicht ansehen.",
   "menu.language": "Sprache",
   "menu.system": "Vom System"
 }

@@ -12,12 +12,12 @@ var CHAINS = [
   { name: "crest",  pts: [[470,400],[560,300],[530,190],[440,125],[342,93]],              amp: 0.55, wave: 0.55, speed: 1, phase: 0.0 },
   { name: "sail",   pts: [[650,470],[790,425],[930,415],[1035,330],[1015,190],[900,95],[788,57]], amp: 0.62, wave: 0.7, speed: 1, phase: 0.7 },
   { name: "arm",    pts: [[720,620],[800,645],[900,645],[1010,715],[1110,740],[1224,688]], amp: 0.60, wave: 0.8, speed: 1, phase: 1.7 },
-  { name: "low",    pts: [[650,670],[740,760],[830,850],[920,855],[1006,831]],             amp: 0.38, wave: 0.7, speed: 1, phase: 2.5 },
-  { name: "behind", pts: [[765,740],[840,755],[880,830],[940,910],[1057,966]],             amp: 0.42, wave: 0.7, speed: 1, phase: 2.8 },
-  { name: "leg",    pts: [[490,730],[560,815],[640,860],[700,930],[758,1012]],             amp: 0.40, wave: 0.6, speed: 1, phase: 3.6 },
-  { name: "stub",   pts: [[690,800],[712,870],[692,940],[674,1002]],                       amp: 0.34, wave: 0.6, speed: 1, phase: 3.6 },
-  { name: "shin",   pts: [[310,700],[332,800],[380,900],[432,982]],                        amp: 0.42, wave: 0.6, speed: 1, phase: 4.6 },
-  { name: "twig",   pts: [[455,775],[428,850],[432,945]],                                  amp: 0.34, wave: 0.5, speed: 1, phase: 4.4 },
+  { name: "low",    pts: [[650,670],[740,760],[830,850],[920,855],[1006,831]],             amp: 0.38, wave: 0.7, speed: 1, phase: 2.5, stiff: 1 },
+  { name: "behind", pts: [[765,740],[840,755],[880,830],[940,910],[1057,966]],             amp: 0.42, wave: 0.7, speed: 1, phase: 2.8, stiff: 1 },
+  { name: "leg",    pts: [[490,730],[560,815],[640,860],[700,930],[758,1012]],             amp: 0.40, wave: 0.6, speed: 1, phase: 3.6, stiff: 1 },
+  { name: "stub",   pts: [[690,800],[712,870],[692,940],[674,1002]],                       amp: 0.34, wave: 0.6, speed: 1, phase: 3.6, stiff: 1 },
+  { name: "shin",   pts: [[310,700],[332,800],[380,900],[432,982]],                        amp: 0.42, wave: 0.6, speed: 1, phase: 4.6, stiff: 1 },
+  { name: "twig",   pts: [[455,775],[428,850],[432,945]],                                  amp: 0.34, wave: 0.5, speed: 1, phase: 4.4, stiff: 1 },
   { name: "heel",   pts: [[290,775],[248,850],[236,988]],                                  amp: 0.45, wave: 0.6, speed: 1, phase: 5.2 },
   { name: "horn",   pts: [[112,648],[70,690],[74,740],[104,787]],                          amp: 0.50, wave: 0.5, speed: 1.5, phase: 0.4, head: 1 },
   { name: "chin",   pts: [[238,748],[220,785],[160,787]],                                  amp: 0.45, wave: 0.5, speed: 1.5, phase: 1.2, head: 1 }
@@ -97,10 +97,41 @@ function bind(p) {
   return out
 }
 
+// --- physics: every chain is a row of springs that lags behind the body --------
+var SPRING = 5200, DAMPING = 7, BENDY = 1.25 // BENDY: the most a tip turns, in radians
+
+function limp() {
+  return CHAINS.map(function() { return { turn: new Array(STEPS + 1).fill(0), speed: new Array(STEPS + 1).fill(0) } })
+}
+
+// Moves the springs on by dt seconds. (fx, fy) is the push felt by the tentacles, as the
+// drawing sees it: 1 is a hard shake. Each joint pulls towards the one before it, so a
+// jerk of the body runs down to the tip and comes back.
+function sway(body, fx, fy, dt) {
+  var steps = Math.max(1, Math.ceil(dt * 240)), h = dt / steps
+  for (var i = 0; i < CHAINS.length; i++) {
+    var rest = REST[i], turn = body[i].turn, speed = body[i].speed, give = SPRING * 0.016 / (CHAINS[i].head || CHAINS[i].stiff ? 2 : 1) // the legs cross each other, so they swing less
+    for (var n = 0; n < steps; n++) {
+      for (var j = 1; j <= STEPS; j++) {
+        var cos = Math.cos(turn[j]), sin = Math.sin(turn[j])
+        var dx = rest[j][0] - rest[j - 1][0], dy = rest[j][1] - rest[j - 1][1], len = Math.sqrt(dx * dx + dy * dy)
+        var x = (dx * cos - dy * sin) / len, y = (dx * sin + dy * cos) / len
+        var pull = turn[j - 1] - turn[j] + (j < STEPS ? turn[j + 1] - turn[j] : 0)
+        speed[j] += (SPRING * pull - 45 * turn[j] - DAMPING * speed[j] + give * (x * fy - y * fx)) * h
+      }
+      for (j = 1; j <= STEPS; j++) {
+        turn[j] += speed[j] * h
+        if (Math.abs(turn[j]) > 3) { turn[j] = 3 * Math.sign(turn[j]); speed[j] = 0 }
+      }
+    }
+  }
+}
+
 // A pose, everything at rest. phase is in radians and only ever grows.
 function pose() {
   return { phase: 0, energy: 1, perk: 0, breathe: 1, nod: 0, squash: 0, mouth: 0, joy: 0,
-           blink: [0, 0, 0], wink: 0, lookX: 0, lookY: 0 }
+           blink: [0, 0, 0], wink: 0, lookX: 0, lookY: 0,
+           eyes: null, bend: null } // eyes: [x, y] for each of the three; bend: what limp() returned
 }
 
 function solve(state) {
@@ -112,6 +143,7 @@ function solve(state) {
       var swing = Math.sin(state.phase * c.speed + c.phase - c.wave * 6.283 * s)
       var second = 0.28 * Math.sin(state.phase * c.speed * 2 + c.phase * 1.7 - c.wave * 9 * s)
       var angle = c.amp * grip * state.energy * (swing + second) + state.perk * grip * (i < 3 ? -0.32 : 0.2)
+      if (state.bend) angle += BENDY * Math.tanh(state.bend[i].turn[j] / BENDY)
       var dx = rest[j][0] - rest[j - 1][0], dy = rest[j][1] - rest[j - 1][1]
       var cos = Math.cos(angle), sin = Math.sin(angle)
       at.push([at[j - 1][0] + dx * cos - dy * sin, at[j - 1][1] + dx * sin + dy * cos])
@@ -203,9 +235,11 @@ function paint(data, state, fill, shake) {
     eyes.forEach(function(e) { if (e.open > 0.3) trace(ctx, solved, e.eye.ring, "body", shake, shut(e, e.eye.inner)) })
   })
   fill(data.ink, "pupils", function(ctx) {
-    eyes.forEach(function(e) {
+    eyes.forEach(function(e, n) {
       if (e.open <= 0.3) return
-      var c = Math.cos(e.tilt), s = Math.sin(e.tilt), u = state.lookX * e.eye.reach, v = state.lookY * 5 * e.open
+      var c = Math.cos(e.tilt), s = Math.sin(e.tilt), look = state.eyes ? state.eyes[n] : [state.lookX, state.lookY]
+      // The gaze is a direction on the page; a tilted eye slides its pupil along its own axes.
+      var u = (look[0] * c + look[1] * s) * e.eye.reach, v = (-look[0] * s + look[1] * c) * 5 * e.open
       ellipse(ctx, e.c[0] + u * c - v * s, e.c[1] + u * s + v * c, 13.5, e.eye.pupil * e.open, e.tilt)
     })
   })

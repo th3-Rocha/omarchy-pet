@@ -26,12 +26,11 @@
   "error.voice-failed": "Mijn stem liet het afweten.",
   "error.unknown": "Er ging iets mis.",
   "menu.look": "Naar mijn scherm kijken",
-  "menu.look.about": "Stuurt af en toe een beeld van deze monitor naar de assistent",
+  "menu.look.about": "Leest deze monitor op deze computer en stuurt alleen het onderwerp naar de assistent",
   "bubble.looking": "Ik kijk naar je scherm…",
   "confirm.question": "Mag ik dit doen?",
   "confirm.yes": "Toestaan",
   "confirm.no": "Weigeren",
-  "error.no-look": "Deze assistent kan het scherm niet bekijken.",
   "menu.language": "Taal",
   "menu.system": "Van het systeem"
 }

@@ -24,6 +24,7 @@ Item {
   property string bubble: ""
   property string action: ""        // login-claude, login-codex or voice: the bubble's button
   property var agents: []
+  signal seen(var event)           // the pointer moved, or the screen was scanned
   property var question: null       // { tool, detail } while the assistant waits for a yes
   property bool locked: false       // the bar says when the session is locked
 
@@ -70,8 +71,12 @@ Item {
       property string animation: "fluid"
       property bool roam: true
       property int size: 250
-      // Off until someone turns it on: a picture of the screen goes to the assistant.
+      // Off until someone turns it on. It covers everything that takes a picture of the screen,
+      // and works only while the pet is out: the eyes' search, and the remarks, whose topic
+      // (never the picture) goes to the assistant.
       property bool look: false
+      property bool eyes: true
+      property int eyesSeconds: 60
       property int lookMinutes: 12
       property var lookSkip: null
       property string agent: "auto"
@@ -80,6 +85,7 @@ Item {
       property string folder: ""
       property string voice: ""
       property real speed: 1.0
+      property string effect: "strange"  // or none
       property string mic: ""
       property string instructions: ""
     }
@@ -196,8 +202,8 @@ Item {
       if (turn.glancing) glances.failed = true
       level = 0
       mood = "idle"
-      var known = "error." + String(event.code), text = t(known)
-      say(text === known ? t("error.unknown") : text, String(event.code).indexOf("login-") === 0 ? event.code : "", 9000)
+      var name = "error." + String(event.code), text = t(name)
+      say(text === name ? t("error.unknown") : text, String(event.code).indexOf("login-") === 0 ? event.code : "", 9000)
     }
   }
 
@@ -226,6 +232,15 @@ Item {
       : action === "login-codex" ? "python3 -I " + Commons.Util.shellQuote(talk) + " login codex" : ""
     if (command) Quickshell.execDetached(["omarchy-launch-floating-terminal-with-presentation", command])
     say("", "")
+  }
+
+  Process {
+    running: root.out && !root.locked && !!root.screen && root.animation === "fluid"
+    command: ["/usr/bin/python3", "-I", Qt.resolvedUrl("bin/eyes.py").toString().replace("file://", ""),
+              root.screen ? root.screen.name : "", config.eyes && root.look ? String(config.eyesSeconds) : "never"]
+    stdout: SplitParser {
+      onRead: function(line) { try { root.seen(JSON.parse(line)) } catch (e) {} }
+    }
   }
 
   function forget() { Quickshell.execDetached(["/usr/bin/python3", "-I", talk, "forget"]) }

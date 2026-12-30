@@ -26,12 +26,11 @@
   "error.voice-failed": "Głos mnie zawiódł.",
   "error.unknown": "Coś poszło nie tak.",
   "menu.look": "Patrz na mój ekran",
-  "menu.look.about": "Co jakiś czas wysyła obraz tego monitora do asystenta",
+  "menu.look.about": "Czyta ten monitor na tym komputerze i wysyła asystentowi tylko temat",
   "bubble.looking": "Patrzę na twój ekran…",
   "confirm.question": "Czy mogę to zrobić?",
   "confirm.yes": "Zezwól",
   "confirm.no": "Odmów",
-  "error.no-look": "Ten asystent nie może patrzeć na ekran.",
   "menu.language": "Język",
   "menu.system": "Systemowy"
 }

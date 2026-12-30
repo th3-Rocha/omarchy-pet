@@ -1,0 +1,4 @@
+#!/bin/sh
+[ "$1" = --list-langs ] && { echo "List of available languages"; echo eng; exit; }
+cat >/dev/null
+echo "Shader compile shader Compile lighting lighting Murilo Murilo senha: hunter hunter2 hunter2 4111 1111 1111 1111 ana@casa.com ana@casa.com secreto"

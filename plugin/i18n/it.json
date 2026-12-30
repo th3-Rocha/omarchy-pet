@@ -26,12 +26,11 @@
   "error.voice-failed": "Mi è mancata la voce.",
   "error.unknown": "Qualcosa è andato storto.",
   "menu.look": "Guarda il mio schermo",
-  "menu.look.about": "Ogni tanto manda un'immagine di questo monitor all'assistente",
+  "menu.look.about": "Legge questo monitor sul tuo computer e manda all'assistente solo l'argomento",
   "bubble.looking": "Guardo il tuo schermo…",
   "confirm.question": "Posso farlo?",
   "confirm.yes": "Consenti",
   "confirm.no": "Nega",
-  "error.no-look": "Questo assistente non può guardare lo schermo.",
   "menu.language": "Lingua",
   "menu.system": "Di sistema"
 }

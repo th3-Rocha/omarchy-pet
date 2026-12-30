@@ -26,12 +26,11 @@
   "error.voice-failed": "Sesim çıkmadı.",
   "error.unknown": "Bir şeyler ters gitti.",
   "menu.look": "Ekranıma bak",
-  "menu.look.about": "Ara sıra bu monitörün görüntüsünü asistana gönderir",
+  "menu.look.about": "Bu monitörü bu bilgisayarda okur, asistana yalnızca konuyu gönderir",
   "bubble.looking": "Ekranına bakıyorum…",
   "confirm.question": "Bunu yapabilir miyim?",
   "confirm.yes": "İzin ver",
   "confirm.no": "Reddet",
-  "error.no-look": "Bu asistan ekrana bakamıyor.",
   "menu.language": "Dil",
   "menu.system": "Sistem dili"
 }

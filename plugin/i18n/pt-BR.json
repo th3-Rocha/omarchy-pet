@@ -26,12 +26,11 @@
   "error.voice-failed": "Minha voz falhou.",
   "error.unknown": "Alguma coisa deu errado.",
   "menu.look": "Olhar minha tela",
-  "menu.look.about": "De vez em quando manda uma foto deste monitor para o assistente",
+  "menu.look.about": "Lê este monitor aqui no PC e manda só o assunto para o assistente",
   "bubble.looking": "Olhando sua tela…",
   "confirm.question": "Posso fazer isso?",
   "confirm.yes": "Permitir",
   "confirm.no": "Negar",
-  "error.no-look": "Este assistente não consegue olhar a tela.",
   "menu.language": "Idioma",
   "menu.system": "Do sistema"
 }

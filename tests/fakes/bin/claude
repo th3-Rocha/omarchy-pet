@@ -18,10 +18,10 @@ if "--permission-prompt-tool" in sys.argv and mode == "act":
     verdict = json.loads(json.loads(out[2])["result"]["content"][0]["text"])
     print(json.dumps({"type": "result", "is_error": False, "result": verdict["behavior"] + ".", "session_id": "s-1"})); sys.exit()
 if "--no-session-persistence" in sys.argv:
-    asked = json.loads(text)["message"]["content"]
-    assert asked[0]["source"]["data"] and sys.argv[sys.argv.index("--tools") + 1] == ""
+    assert sys.argv[sys.argv.index("--tools") + 1] == ""
+    if os.environ.get("FAKE_SEEN"): open(os.environ["FAKE_SEEN"], "w").write(text)
     print(json.dumps({"type": "result", "is_error": False, "result": "PASS" if mode == "pass" else "Bonita essa tela."})); sys.exit()
-for piece in ["Oi! Eu sou o bicho", " da barra. **Voo** por aqui", " e converso com você. <img src=x>"]:
+for piece in ["Oi! Eu sou o bicho", " da barra. **Voo** por aqui", " e converso com você. §Vocês contam o tempo de fora. <img src=x>"]:
     print(json.dumps({"type": "stream_event", "event": {"type": "content_block_delta", "delta": {"type": "text_delta", "text": piece}}}), flush=True)
     time.sleep(0.2)
 print(json.dumps({"type": "result", "is_error": False, "result": "x", "session_id": "s-1"}))

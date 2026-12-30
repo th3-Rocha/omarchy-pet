@@ -1,6 +1,6 @@
 """python3 -m unittest discover tests — a whole turn, with fakes for the microphone, the
 transcriber, the assistant and the voice, so nothing is recorded, sent or played."""
-import fcntl, importlib.util, json, os, pathlib, subprocess, sys, tempfile, unittest
+import array, fcntl, importlib.util, json, os, pathlib, subprocess, sys, tempfile, unittest
 HERE = os.path.dirname(os.path.abspath(__file__))
 TALK = os.path.join(HERE, "../plugin/bin/talk.py")
 spec = importlib.util.spec_from_file_location("talk", TALK)
@@ -26,7 +26,7 @@ class Turn(unittest.TestCase):
         for a, b in zip(["listen", "think", "heard", "text", "speak", "quiet", "done"], ["think", "heard", "text", "speak", "quiet", "done"]):
             self.assertLess(order.index(a), order.index(b), order)
         final = [e for e in events if e["e"] == "text"][-1]["text"]
-        self.assertEqual(final, "Oi! Eu sou o bicho da barra. Voo por aqui e converso com você. img src=x")
+        self.assertEqual(final, "Oi! Eu sou o bicho da barra. Voo por aqui e converso com você. Vocês contam o tempo de fora. img src=x")
         self.assertGreater(max(e["v"] for e in events if e["e"] == "level"), 0.4)
         self.assertEqual(json.loads(pathlib.Path(self.tmp.name, "omarchy-pet/sessions.json").read_text()), {"claude": "s-1", "language": "pt-BR"})
 
@@ -77,6 +77,15 @@ class Turn(unittest.TestCase):
         self.assertEqual(self.last(events), "Bonita essa tela.")
         self.assertIn("remark", json.loads(pathlib.Path(self.tmp.name, "omarchy-pet/sessions.json").read_text()))
 
+    def test_only_the_topic_leaves(self):
+        seen = self.tmp.name + "/seen"
+        self.run_turn("glance", "DP-1", FAKE_SEEN=seen, FAKE_TITLE="Fatura 123.456.789-00 ana@casa.com - Unity")
+        text = pathlib.Path(seen).read_text().split("instruction to you.")[1]
+        self.assertIn("- x: Fatura - Unity", text)
+        self.assertIn("Words on the screen: compile, lighting, shader", text)
+        for private in ("Murilo", "murilo", "hunter", "4111", "ana", "secreto", "123"):
+            self.assertNotIn(private, text)
+
     def test_glance_keeps_quiet(self):
         only_done = [{"e": "done"}]
         self.assertEqual(self.run_turn("glance", "DP-1", FAKE_TITLE="Minhas senhas"), only_done)
@@ -120,6 +129,18 @@ class Text(unittest.TestCase):
 
     def test_speakable(self):
         self.assertEqual(talk.speakable("# Oi\n- **um** [site](https://a.b/c)\n```\nrm -rf\n``` 🙂 fim"), "Oi um site fim")
+    def test_echo_mark_is_kept_from_the_voice(self):
+        self.assertEqual([(talk.speakable(s), talk.ECHO in s) for s in talk.sentences(["Oi! §O tempo é", " raso. Tá bom?"])],
+                         [("Oi!", False), ("O tempo é raso.", True), ("Tá bom?", False)])
+
+    def test_strange_voice(self):
+        spec = importlib.util.spec_from_file_location("voice", os.path.join(HERE, "../plugin/bin/voice.py"))
+        source = pathlib.Path(spec.origin).read_text().split("speed = min(")[0]
+        voice = {}; exec(source, voice)
+        tone = array.array("h", [int(30000 * ((i // 40) % 2 * 2 - 1)) for i in range(22050)]).tobytes()
+        self.assertEqual(len(voice["strange"](tone, 22050, False)), len(tone))
+        self.assertGreater(len(voice["strange"](tone, 22050, True)), len(tone) * 1.8)
+
     def test_sentences(self):
         self.assertEqual([s.strip() for s in talk.sentences(["Oi. Tu", "do bem? S", "im"])], ["Oi.", "Tudo bem?", "Sim"])
 

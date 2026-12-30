@@ -2,7 +2,7 @@
 import test from "node:test"
 import assert from "node:assert/strict"
 import { load } from "../tools/lib.mjs"
-const rig = load("PetRig.js", ["paint", "pose", "solve", "place"]), { PET } = load("PetData.js", ["PET"])
+const rig = load("PetRig.js", ["paint", "pose", "solve", "place", "limp", "sway"]), { PET } = load("PetData.js", ["PET"])
 const points = PET.silhouette.concat(PET.greens).flatMap(s => s.b.map((b, i) => [s.p[2 * i], s.p[2 * i + 1], b]))
 test("at rest every point stays where it was traced", () => {
   const still = rig.solve({ ...rig.pose(), energy: 0, breathe: 0 })
@@ -21,4 +21,17 @@ test("through a whole cycle neighbours stay together and inside the page", () =>
       })
     }
   }
+})
+test("a hard shake bends the tentacles, tears nothing and dies out", () => {
+  const body = rig.limp(), tip = () => Math.max(...body.map(c => Math.abs(c.turn.at(-1))))
+  let most = 0
+  for (let t = 0; t < 1; t += 1 / 60) {
+    rig.sway(body, 2.5 * Math.sin(t * 9), 2.5 * Math.cos(t * 7), 1 / 60)
+    most = Math.max(most, tip())
+    const s = rig.solve({ ...rig.pose(), bend: body })
+    for (const [x, y, b] of points) { const q = rig.place(s, x, y, b); assert.ok(Number.isFinite(q[0] + q[1])) }
+  }
+  assert.ok(most > 0.4 && most <= 3, `tip turned ${most}`)
+  for (let t = 0; t < 4; t += 1 / 60) rig.sway(body, 0, 0, 1 / 60)
+  assert.ok(tip() < 0.05, `still ${tip()} after four seconds`)
 })

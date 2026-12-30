@@ -29,12 +29,16 @@ appears in the pet's bubble, in full, with Allow and Deny buttons. Only a click 
 misheard. No click in a minute means no. Your own allow rules in Claude Code's settings still apply. Codex
 stays in its read-only sandbox.
 
-**Looking at the screen** is off until you turn it on in the settings. Then, every 6 to 18 minutes while the
-pet is out, it takes a picture of the monitor it is on and says something about it. While it looks, the
-screen gets a colored border and the bubble says so; clicking the pet stops it. The picture is never
-written to disk here, but it does go to the assistant (Claude Code or Ollama). It doesn't look when the
-session is locked, a window is fullscreen, or a window on that monitor matches `lookSkip` (password
-managers, private windows, banks). That list goes by window title, so it can miss things.
+**Looking at the screen** is off until you turn it on in the settings, and works only while the pet is out and
+visible: not when the session is locked, the monitor is off or a window is fullscreen. The picture never leaves
+the computer and never touches the disk. It does two things:
+
+- Every 6 to 18 minutes the pet makes a remark. It takes the names and titles of the windows on its monitor and
+  reads the screen with Tesseract, here. The assistant gets only the topic: app names, titles without numbers or
+  addresses, and up to twelve plain words that appear more than once. Meanwhile the screen has a colored border and
+  the bubble says so; clicking the pet stops it. Windows that match `lookSkip` (password managers, private
+  windows, banks) stop the whole glance. Titles can still say more than you'd like, so turn it off for private work.
+- Once a minute the eyes look for things that stand out (see Body and eyes).
 
 Speech becomes text with
 [Superwhisper](https://superwhisper.com), in whichever mode it is set to (its cloud mode sends the audio
@@ -43,8 +47,16 @@ to them). What you say then goes to the assistant you chose. The voice is Piper,
 ## Settings
 
 `~/.config/omarchy-pet/config.json`, all optional: `name`, `language`, `animation` (`fluid` or `frames`), `roam`,
-`size`, `agent`, `model`, `folder` (where the assistant runs), `voice` (a Piper `.onnx`), `speed`,
+`size`, `agent`, `model`, `folder` (where the assistant runs), `voice` (a Piper `.onnx`), `speed`, `effect` (`strange` or `none`), `eyes`, `eyesSeconds`,
 `mic`, `instructions`, `command`, `look`, `lookMinutes`, `lookSkip` (regular expressions).
+
+## Body and eyes
+
+In the fluid animation the tentacles hang on springs: drag the pet, throw it, bounce it off the edges. Each of
+the eyes chooses for itself where to look: around, at the pointer, or at something on the screen. With
+"Look at my screen" on, `plugin/bin/eyes.py` finds those things once a minute by saliency detection (center-surround
+contrast) on a picture a tenth of the size, in memory only, with no AI. `"eyes": false` leaves that out, `eyesSeconds`
+changes how often.
 
 ## Languages
 

@@ -26,12 +26,11 @@
   "error.voice-failed": "Ma voix a lâché.",
   "error.unknown": "Quelque chose s'est mal passé.",
   "menu.look": "Regarder mon écran",
-  "menu.look.about": "Envoie de temps en temps une image de ce moniteur à l'assistant",
+  "menu.look.about": "Lit ce moniteur sur cet ordinateur et n'envoie que le sujet à l'assistant",
   "bubble.looking": "Je regarde ton écran…",
   "confirm.question": "Je peux faire ça ?",
   "confirm.yes": "Autoriser",
   "confirm.no": "Refuser",
-  "error.no-look": "Cet assistant ne peut pas regarder l'écran.",
   "menu.language": "Langue",
   "menu.system": "Du système"
 }
