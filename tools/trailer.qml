@@ -13,18 +13,19 @@ Window {
   readonly property real dt: 1 / 30
   property int n: 0
   readonly property real t: n * dt
-  readonly property var lengths: ({ appear: 7, eyes: 7, throwing: 6.5, monitors: 8, mask: 10, end: 6 })
-  readonly property var titles: ({ appear: "He was always there.", eyes: "Every eye has a mind of its own.", throwing: "Throw him. He bends.",
+  readonly property var lengths: ({ appear: 7, talk: 8.4, eyes: 7, throwing: 6.5, monitors: 8, mask: 10, end: 6 })
+  readonly property var titles: ({ appear: "He was always there.", talk: "Ten languages. No two balloons alike.", eyes: "Every eye has a mind of its own.", throwing: "Throw him. He bends.",
     monitors: "He lives on all of your monitors.", mask: "Don't take off the mask.", end: "" })
   readonly property bool wide: scene === "monitors"
   readonly property var monitors: wide
     ? [{ name: "a", x: 0, y: 0, width: 1920, height: 1080 }, { name: "b", x: 1920, y: 0, width: 1920, height: 1080 }]
     : [{ name: "a", x: 0, y: 0, width: 1920, height: 1080 }]
-  readonly property real zoom: wide ? 0.47 : scene === "eyes" ? 1.55 : 1
+  readonly property real zoom: wide ? 0.47 : scene === "eyes" ? 1.55 : scene === "talk" ? 1.25 : 1
 
   // --- the pointer: [time, x, y], eased between ---
   readonly property var paths: ({
     appear: [[0, 1300, 300], [2, 1240, 380], [7, 1240, 380]],
+    talk: [[0, 1500, 800], [8.4, 1500, 800]],
     eyes: [[0, 420, 270], [1.2, 420, 270], [2, 1500, 280], [2.8, 1500, 280], [3.6, 1450, 800], [4.3, 1450, 800], [5.2, 420, 780], [6, 420, 780], [7, 900, 230]],
     throwing: [[0, 1300, 900], [0.9, 760, 560], [1.3, 760, 560], [1.9, 560, 640], [2.25, 1050, 400], [7, 1200, 420]],
     monitors: [[0, 900, 900], [8, 900, 900]],
@@ -43,6 +44,7 @@ Window {
     cx = a[0] + (b[0] - a[0]) * f
     cy = a[1] + (b[1] - a[1]) * f
   }
+  readonly property var hellos: ["Click me and talk.", "Clica em mim e fala.", "Haz clic en mí y habla.", "Нажми на меня и говори.", "Klick mich an und sprich.", "Bana tıkla ve konuş."]
   property bool was: false
   property var start: null
   property var grip: null
@@ -142,6 +144,18 @@ Window {
       Pet.PetFluid { id: fluid; anchors.fill: parent; mind: mind; renderTarget: Canvas.Image; renderStrategy: Canvas.Immediate
         transform: Scale { origin.x: fluid.width / 2; xScale: Math.abs(flight.facing) < 0.06 ? 0.06 : flight.facing } }
     }
+    // What it says when it comes out, straight from the translations.
+    Pet.PetBalloon {
+      id: balloon
+      readonly property int turn: Math.min(film.hellos.length - 1, Math.floor((film.t - 0.5) / 1.25))
+      visible: film.scene === "talk" && film.t > 0.5
+      words: film.hellos[Math.max(0, turn)]
+      onTurnChanged: seed = [5, 21, 34, 8, 55, 13][Math.max(0, turn)]
+      size: 34; widest: 520
+      language: turn === 5 ? "tr" : ""
+      x: flight.faceX - width + flight.petWidth * 0.1; y: flight.faceY - flight.petHeight * 0.24 - height
+      tip: Qt.point(flight.faceX - x, flight.faceY - y - flight.petHeight * 0.09)
+    }
     Image {
       visible: flight.bare; source: "../art/face.svg"; sourceSize: Qt.size(328, 352)
       width: 164 * flight.unit; height: 176 * flight.unit; x: flight.mx - width / 2; y: flight.my - height / 2; rotation: flight.maskTurn; mipmap: true
@@ -177,7 +191,7 @@ Window {
   function begin() {
     var warm = scene === "appear" ? 0 : 90
     flight.step(dt)
-    var spots = { appear: [760, 560], eyes: [930, 560], throwing: [760, 560], monitors: [900, 560], mask: [820, 560], end: [820, 560] }
+    var spots = { appear: [760, 560], talk: [1050, 640], eyes: [930, 560], throwing: [760, 560], monitors: [900, 560], mask: [820, 560], end: [820, 560] }
     flight.px = flight.lastX = spots[scene][0]
     flight.py = flight.lastY = spots[scene][1]
     flight.grown = 0

@@ -4,7 +4,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 out=${1:-drawing/trailer.mp4} work=$(mktemp -d)
 trap 'rm -r "$work"' EXIT
-scenes=(appear eyes throwing monitors mask end)
+scenes=(appear talk eyes throwing monitors mask end)
 export QT_FORCE_STDERR_LOGGING=1 QT_QPA_PLATFORM=offscreen QT_QUICK_BACKEND=software
 for scene in "${scenes[@]}"; do qml6 tools/trailer.qml -- "$scene" "$work" 2>"$work/$scene.log" & done
 wait

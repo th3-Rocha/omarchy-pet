@@ -149,74 +149,62 @@ PanelWindow {
     Behavior on opacity { NumberAnimation { duration: Style.duration(180); easing.type: Easing.OutCubic } }
   }
 
-  Rectangle {
+  // Beside the face, on the side it looks to, with the tail reaching for the smile.
+  PetBalloon {
     id: card
     readonly property bool asking: window.pet.question !== null
     readonly property bool wanted: window.mine && window.pet.out && window.pet.bubble !== ""
     // Kept while it fades out.
     property string shown: ""
-    readonly property bool over: window.py - window.petHeight * 0.55 - height > 40
     Connections {
       target: window.pet
       function onBubbleChanged() { if (window.pet.bubble) card.shown = window.pet.bubble }
     }
     Component.onCompleted: shown = window.pet.bubble
 
-    width: Math.min(Style.space(asking ? 480 : 320), Math.max(asking || window.pet.action !== "" ? Style.space(270) : 0, words.implicitWidth + Style.space(28)))
-    height: inside.implicitHeight + Style.space(20)
-    x: Math.max(12, Math.min(window.width - width - 12, window.px - width / 2))
-    y: over ? window.py - window.petHeight * 0.55 - height : window.py + window.petHeight * 0.55
-    radius: Math.max(Style.cornerRadius, Style.space(10))
-    color: Commons.Color.popups.background
-    border.color: Commons.Color.popups.border
-    border.width: Math.max(1, Style.space(1))
+    readonly property real fx: window.flight.faceX - window.left
+    readonly property real fy: window.flight.faceY - window.above + body.bob
+    readonly property bool over: fy - window.petHeight * 0.24 - height > 34
+    words: shown
+    size: Style.font.body * 1.45
+    widest: Style.space(asking ? 440 : 340)
+    narrowest: asking || window.pet.action !== "" ? Style.space(230) : 0
+    lines: asking ? 60 : 12 // what is being allowed is never cut
+    // A command is shown letter by letter as it is, not in capitals.
+    face: asking ? Style.font.family : ""
+    language: window.pet.language
+    x: Math.max(12, Math.min(window.width - width - 12, fx - width / 2 - window.flight.facing * (width / 2 - window.petWidth * 0.1)))
+    y: Math.max(38, Math.min(window.height - height - 12, over ? fy - window.petHeight * 0.24 - height : fy + window.petHeight * 0.2))
+    tip: Qt.point(fx - x - window.flight.facing * window.petWidth * 0.02, fy - y + window.petHeight * (over ? -0.09 : 0.09))
     visible: opacity > 0
     opacity: wanted ? 1 : 0
     scale: wanted ? 1 : 0.97
     Behavior on opacity { NumberAnimation { duration: Style.duration(card.wanted ? 180 : 120); easing.type: Easing.OutCubic } }
     Behavior on scale { NumberAnimation { duration: Style.duration(180); easing.type: Easing.OutCubic } }
 
-    Column {
-      id: inside
-      anchors.centerIn: parent
-      width: parent.width - Style.space(28)
-      spacing: Style.space(8)
-      Text {
-        id: words
-        width: Math.min(implicitWidth, inside.width)
-        // Whatever the assistant sends is shown as plain text, never as markup.
-        textFormat: Text.PlainText
-        text: card.shown
-        wrapMode: Text.Wrap
-        maximumLineCount: card.asking ? 60 : 12 // what is being allowed is never cut
-        elide: Text.ElideRight
-        color: Commons.Color.popups.text
-        font.family: Style.font.family
-        font.pixelSize: Style.font.body
-      }
-      Button {
-        visible: window.pet.action !== "" && window.pet.action !== "confirm"
-        bordered: true
-        text: window.pet.t(window.pet.action === "voice" ? "action.voice" : "action.login")
-        onClicked: window.pet.act()
-      }
-      Text {
-        visible: card.asking
-        width: inside.width
-        textFormat: Text.PlainText
-        text: window.pet.t("confirm.question")
-        wrapMode: Text.Wrap
-        color: Commons.Color.popups.text
-        font.family: Style.font.family
-        font.pixelSize: Style.font.body
-        font.bold: true
-      }
-      Row {
-        visible: card.asking
-        spacing: Style.space(8)
-        Button { bordered: true; text: window.pet.t("confirm.no"); onClicked: window.pet.answer(false) }
-        Button { bordered: true; text: window.pet.t("confirm.yes"); onClicked: window.pet.answer(true) }
-      }
+    PetButton {
+      visible: window.pet.action !== "" && window.pet.action !== "confirm"
+      anchors.horizontalCenter: parent.horizontalCenter
+      lettering: card.lettering
+      size: card.size
+      text: window.pet.t(window.pet.action === "voice" ? "action.voice" : "action.login")
+      onClicked: window.pet.act()
+    }
+    Text {
+      visible: card.asking
+      width: parent.width
+      textFormat: Text.PlainText
+      text: window.pet.t("confirm.question")
+      wrapMode: Text.Wrap
+      color: "#111111"
+      font.family: card.lettering
+      font.pixelSize: card.size
+    }
+    Row {
+      visible: card.asking
+      spacing: Style.space(10)
+      PetButton { lettering: card.lettering; size: card.size; text: window.pet.t("confirm.no"); onClicked: window.pet.answer(false) }
+      PetButton { lettering: card.lettering; size: card.size; text: window.pet.t("confirm.yes"); onClicked: window.pet.answer(true) }
     }
   }
 }
