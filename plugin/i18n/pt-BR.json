@@ -13,7 +13,7 @@
   "bubble.listening": "Ouvindo…",
   "bubble.thinking": "Pensando…",
   "action.login": "Entrar na conta",
-  "action.voice": "Instalar a voz (140 MB)",
+  "action.voice": "Instalar a voz",
   "error.mic-busy": "O botão do Copilot está usando o microfone. Tenta de novo quando ele terminar.",
   "error.mic-missing": "Não consegui usar o microfone.",
   "error.silence": "Não ouvi nada.",
@@ -31,5 +31,7 @@
   "confirm.question": "Posso fazer isso?",
   "confirm.yes": "Permitir",
   "confirm.no": "Negar",
-  "error.no-look": "Este assistente não consegue olhar a tela."
+  "error.no-look": "Este assistente não consegue olhar a tela.",
+  "menu.language": "Idioma",
+  "menu.system": "Do sistema"
 }

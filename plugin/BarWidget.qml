@@ -19,7 +19,7 @@ BarWidget {
   readonly property bool locked: !!bar && bar.sessionLocked === true
   onLockedChanged: if (pet) pet.locked = locked
 
-  Commons.Translations { id: strings; directory: Qt.resolvedUrl("i18n") }
+  QtObject { id: strings; function t(key) { return root.pet ? root.pet.t(key) : "" } }
 
   WidgetButton {
     id: button
@@ -87,6 +87,22 @@ BarWidget {
         options: [{ value: "fluid", label: strings.t("menu.fluid") }, { value: "frames", label: strings.t("menu.frames") }]
         value: root.pet ? root.pet.animation : ""
         onChanged: function(value) { root.pet.set("animation", value) }
+      }
+
+      Label { text: strings.t("menu.language"); opacity: 0.7 }
+      Flow {
+        width: parent.width
+        spacing: Style.space(6)
+        Repeater {
+          model: root.pet ? [{ id: "auto", name: strings.t("menu.system") }].concat(root.pet.languages) : []
+          Button {
+            required property var modelData
+            text: modelData.name
+            bordered: true
+            selected: root.pet.languageChoice === modelData.id
+            onClicked: root.pet.set("language", modelData.id)
+          }
+        }
       }
 
       Label { text: strings.t("menu.assistant"); opacity: 0.7 }

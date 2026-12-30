@@ -13,7 +13,7 @@
   "bubble.listening": "Listening…",
   "bubble.thinking": "Thinking…",
   "action.login": "Sign in",
-  "action.voice": "Install the voice (140 MB)",
+  "action.voice": "Install the voice",
   "error.mic-busy": "The Copilot key is using the microphone. Try again when it's done.",
   "error.mic-missing": "I can't reach the microphone.",
   "error.silence": "I didn't hear anything.",
@@ -31,5 +31,7 @@
   "confirm.question": "May I do this?",
   "confirm.yes": "Allow",
   "confirm.no": "Deny",
-  "error.no-look": "This assistant can't look at the screen."
+  "error.no-look": "This assistant can't look at the screen.",
+  "menu.language": "Language",
+  "menu.system": "System"
 }

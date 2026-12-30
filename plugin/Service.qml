@@ -34,8 +34,27 @@ Item {
   readonly property int size: Math.max(120, Math.min(600, config.size))
   readonly property string agent: config.agent
 
-  Commons.Translations { id: strings; directory: Qt.resolvedUrl("i18n") }
-  function t(key) { return strings.t(key) }
+  // The ten languages, in their own names. English comes first and fills any gap.
+  readonly property var languages: [
+    { id: "en", name: "English" }, { id: "pt-BR", name: "Português" }, { id: "es", name: "Español" },
+    { id: "fr", name: "Français" }, { id: "de", name: "Deutsch" }, { id: "it", name: "Italiano" },
+    { id: "nl", name: "Nederlands" }, { id: "pl", name: "Polski" }, { id: "ru", name: "Русский" }, { id: "tr", name: "Türkçe" }]
+  readonly property string languageChoice: config.language
+  // Omarchy's own language unless one was picked, and English when it isn't among the ten.
+  readonly property string language: known(config.language) || known(Commons.I18n.language) || "en"
+  property string voiceLanguage: "en"
+  function known(code) {
+    var base = String(code).split("-")[0]
+    for (var i = 0; i < languages.length; i++)
+      if (languages[i].id === code || languages[i].id.split("-")[0] === base) return languages[i].id
+    return ""
+  }
+
+  Commons.WatchedFile { id: english; path: Qt.resolvedUrl("i18n/en.json").toString().replace("file://", "") }
+  Commons.WatchedFile { id: chosen; path: Qt.resolvedUrl("i18n/" + root.language + ".json").toString().replace("file://", "") }
+  function catalog(text) { try { return JSON.parse(text || "{}") } catch (e) { return ({}) } }
+  readonly property var strings: Object.assign({}, catalog(english.text), catalog(chosen.text))
+  function t(key) { return strings[key] || key }
 
   FileView {
     id: file
@@ -47,6 +66,7 @@ Item {
     adapter: JsonAdapter {
       id: config
       property string name: "Shoggy"
+      property string language: "auto"
       property string animation: "fluid"
       property bool roam: true
       property int size: 250
@@ -136,6 +156,7 @@ Item {
     property string hint: ""
     property bool glancing: false
     stdinEnabled: true
+    environment: ({ PET_LANGUAGE: root.language })
     stdout: SplitParser {
       onRead: function(line) {
         var event
@@ -166,7 +187,11 @@ Item {
     case "confirm": question = { tool: String(event.tool), detail: String(event.detail) }; say(question.tool + "\n" + question.detail, "confirm"); break
     case "confirmed": question = null; say(t("bubble.thinking")); break
     case "error":
-      if (event.code === "no-voice") { turn.hint = "voice"; break }
+      if (event.code === "no-voice") {
+        turn.hint = "voice"
+        voiceLanguage = known(event.lang) || language
+        break
+      }
       turn.failed = true
       if (turn.glancing) glances.failed = true
       level = 0
@@ -196,7 +221,7 @@ Item {
   }
 
   function act() {
-    var command = action === "voice" ? "bash " + Commons.Util.shellQuote(voiceInstaller)
+    var command = action === "voice" ? "bash " + Commons.Util.shellQuote(voiceInstaller) + " " + voiceLanguage
       : action === "login-claude" ? "python3 -I " + Commons.Util.shellQuote(talk) + " login claude"
       : action === "login-codex" ? "python3 -I " + Commons.Util.shellQuote(talk) + " login codex" : ""
     if (command) Quickshell.execDetached(["omarchy-launch-floating-terminal-with-presentation", command])

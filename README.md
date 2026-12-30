@@ -11,7 +11,7 @@ creature and talk, and it answers out loud through the assistant you already hav
 ## Install
 
     ./install.sh                      # plugin and smiley, no sudo
-    plugin/bin/install-voice.sh       # the voice, about 140 MB, runs on this computer
+    plugin/bin/install-voice.sh en    # the voice, about 140 MB, runs on this computer
 
 Remove with `omarchy plugin remove rocha.pet`.
 
@@ -42,9 +42,20 @@ to them). What you say then goes to the assistant you chose. The voice is Piper,
 
 ## Settings
 
-`~/.config/omarchy-pet/config.json`, all optional: `name`, `animation` (`fluid` or `frames`), `roam`,
+`~/.config/omarchy-pet/config.json`, all optional: `name`, `language`, `animation` (`fluid` or `frames`), `roam`,
 `size`, `agent`, `model`, `folder` (where the assistant runs), `voice` (a Piper `.onnx`), `speed`,
 `mic`, `instructions`, `command`, `look`, `lookMinutes`, `lookSkip` (regular expressions).
+
+## Languages
+
+English, Português (Brasil), Español, Français, Deutsch, Italiano, Nederlands, Polski, Русский and Türkçe.
+The pet follows Omarchy's language when it is one of these and speaks English otherwise; `language` or the
+settings pick another. It answers in the language it was spoken to, with that language's voice:
+
+    plugin/bin/install-voice.sh en pt-BR     # one or more of: en pt-BR es fr de it nl pl ru tr
+
+Speech is understood in the language Superwhisper is set to; for several, set it to Automatic.
+Tests cover the ten catalogs and telling the languages apart.
 
 ## The two animations
 

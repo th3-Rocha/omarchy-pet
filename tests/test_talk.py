@@ -28,7 +28,7 @@ class Turn(unittest.TestCase):
         final = [e for e in events if e["e"] == "text"][-1]["text"]
         self.assertEqual(final, "Oi! Eu sou o bicho da barra. Voo por aqui e converso com você. img src=x")
         self.assertGreater(max(e["v"] for e in events if e["e"] == "level"), 0.4)
-        self.assertEqual(json.loads(pathlib.Path(self.tmp.name, "omarchy-pet/sessions.json").read_text()), {"claude": "s-1"})
+        self.assertEqual(json.loads(pathlib.Path(self.tmp.name, "omarchy-pet/sessions.json").read_text()), {"claude": "s-1", "language": "pt-BR"})
 
     def codes(self, events):
         return [e["code"] for e in events if e["e"] == "error"]
@@ -84,6 +84,10 @@ class Turn(unittest.TestCase):
         self.assertEqual(self.run_turn("glance", "DP-9"), only_done)
         self.assertEqual(self.run_turn("glance", "DP-1", FAKE_CLAUDE="pass"), [{"e": "look"}, {"e": "done"}])
 
+    def test_missing_voice_names_the_language(self):
+        events = self.run_turn("say", "hello, how are you?", FAKE_CLAUDE="act", FAKE_LONG="1", PET_LANGUAGE="de")
+        self.assertEqual([e.get("lang") for e in events if e["e"] == "error"], ["en"])
+
     def test_copilot_key_has_priority(self):
         os.makedirs(self.tmp.name + "/copilot-ptt")
         with open(self.tmp.name + "/copilot-ptt/lock", "w") as lock:
@@ -94,6 +98,26 @@ class Turn(unittest.TestCase):
 
 
 class Text(unittest.TestCase):
+    def test_languages(self):
+        for language, text in {"en": "How do I turn this thing off?", "pt-BR": "Você não vai entender isso, mas tudo bem.",
+                               "es": "Hola, ¿cómo está el sistema? Pero muy bien.", "fr": "Bonjour, je ne sais pas, c'est pour toi.",
+                               "de": "Ich weiß nicht, was das ist.", "it": "Ciao, come sta il sistema? Non è di questo.",
+                               "nl": "Ik weet het niet, maar dat is voor jou.", "pl": "Cześć, jak to jest? Nie wiem, co się dzieje.",
+                               "ru": "Привет, как дела?", "tr": "Merhaba, bu nasıl bir şey? Çok güzel."}.items():
+            for fallback in ("en", "tr", "pt-BR"):
+                self.assertEqual(talk.language_of(text, fallback), language, text)
+        self.assertEqual(talk.language_of("Ok!", "nl"), "nl")
+        self.assertEqual([talk.known_language(c) for c in ("pt_BR.UTF-8", "es-MX", "ja", None)], ["pt-BR", "es", "", ""])
+
+    def test_catalogs_match(self):
+        folder = pathlib.Path(HERE, "../plugin/i18n")
+        english = json.loads((folder / "en.json").read_text())
+        self.assertEqual({p.stem for p in folder.glob("*.json")}, set(talk.LANGUAGES))
+        for path in folder.glob("*.json"):
+            mine = json.loads(path.read_text())
+            self.assertEqual(set(mine), set(english), path)
+            for key in english: self.assertEqual("%1" in mine[key], "%1" in english[key], (path, key))
+
     def test_speakable(self):
         self.assertEqual(talk.speakable("# Oi\n- **um** [site](https://a.b/c)\n```\nrm -rf\n``` 🙂 fim"), "Oi um site fim")
     def test_sentences(self):
