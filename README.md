@@ -16,6 +16,22 @@ Early. The only assistant it has been tried with is **Claude Code**, and so far 
 conversation on a real microphone. Codex, Ollama and `command` are written from their documentation and have
 not been run against the real programs. If you use one, an issue saying whether it worked helps a lot.
 
+## It uses tokens
+
+With Claude Code or Codex the pet spends your own plan or API credit, **also when nobody is talking to it**, for as long as it
+is out. Sent away, it spends nothing. Rough numbers for Claude Code:
+
+| | Tokens |
+|---|---|
+| Remarks on its own | about 2,000 each, at most 5 an hour: **up to 10,000 an hour** |
+| Talking to it | about 15,000 for each question, so **10 questions an hour are about 150,000**, most of it re-read from the cache, which is cheaper |
+
+These are estimates from the size of what is sent (Claude Code 2.1, a clean setup), not from a bill. A long conversation, your
+own plugins and MCP servers, and every step it takes to fix something on the computer add to them.
+
+To spend less: raise `remarkMinutes`, set `remarksBy` to `book` (ready lines, no tokens), turn off `remarks` and `look`, or pick a
+smaller `model`. Ollama runs on your computer and costs no tokens.
+
 ## Install
 
 Needs Omarchy with its shell (made on 4.6). From a clone:

@@ -162,6 +162,7 @@ Item {
     if (bare) return
     if (args[0] === "glance") glancedAt = args[1]
     if (turn.running) { again.restart(); return }
+    if (args[0] !== "turn") lastAsk = Date.now()
     turn.glancing = args[0] === "glance"
     turn.command = ["/usr/bin/python3", "-I", talk].concat(args)
     turn.failed = false
@@ -251,11 +252,12 @@ Item {
 
   // --- remarks: rare, and about something that just happened -------------------
   property real lastWord: 0         // when it last said anything, or was talked to
+  property real lastAsk: 0          // when the assistant was last asked for a remark: a "pass" costs tokens too
   property real lastDeed: 0
   property real lastSilence: 0
   function free() {
     return out && !bare && !locked && mood === "idle" && !turn.running && !bubble && !!screen
-      && Date.now() - lastWord > Math.max(1, config.remarkMinutes) * 60000
+      && Date.now() - Math.max(lastWord, lastAsk) > Math.max(1, config.remarkMinutes) * 60000
       && !!stage && stage.flight.covered.indexOf(screen.name) < 0
   }
   function did(what) {
