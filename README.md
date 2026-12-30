@@ -10,7 +10,9 @@ creature and talk, and it answers out loud through the assistant you already hav
 - **Bar**: click calls it or sends it away, right click opens the settings.
 - **Balloon**: what it understood stays over the answer, so you can tell when it misheard.
 - **Pet**: click to talk (it notices when you stop; another click sends right away), click
-  while it talks to interrupt, drag to park it, right click to send it away.
+  while it talks to interrupt, drag or throw it, right click to send it away.
+- **Strolls**: it flies somewhere else every few seconds, to the other monitors too, keeping off the pointer. After being dragged or
+  thrown it stays for some 20 seconds. To keep it in one place, turn off "Fly around the screen" in the settings.
 - **Keys**: `omarchy-shell rocha.pet talk` and `omarchy-shell rocha.pet toggle` can be bound.
 
 ![The balloon, the eyes, two monitors, the mask](drawing/prints.png)

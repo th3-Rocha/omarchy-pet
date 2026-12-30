@@ -62,7 +62,7 @@ Window {
       } else if (flight.dragged) { flight.dragged = false; flight.vx = 2700; flight.vy = -1500; flight.drop() }
     }
     if (scene === "monitors") {
-      if (n === 12) { flight.settled = true; flight.goTo(2900, 420) }
+      if (n === 12) { flight.goTo(2900, 420) }
       if (n === 130) flight.goTo(1000, 640)
     }
     if (scene === "mask") {

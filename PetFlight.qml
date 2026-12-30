@@ -43,7 +43,6 @@ Item {
   property real turning: 0        // how far this turn is, 0 to 1
   property bool started: false
   property bool dragged: false
-  property bool settled: false    // put somewhere by hand: stays there
   readonly property real flying: Math.min(1, Math.sqrt(vx * vx + vy * vy) / 260)
 
   // What the body feels, for everything that hangs from it.
@@ -233,24 +232,27 @@ Item {
     var spot = Monitors.rest(screens, x, y, room)
     if (spot) way = Monitors.route(screens, px, py, spot.x, spot.y, room)
   }
+  // Off for a stroll: somewhere else on this monitor or on one next to it, away from the pointer.
   function wander() {
-    nextTrip = clock + 5 + Math.random() * 6
+    nextTrip = clock + 3 + Math.random() * 6
     var now = Monitors.at(screens, px, py)
-    if (!roam || settled || calm || !now) return
+    if (!roam || calm || !now) return
     // It doesn't go and hide behind a fullscreen window.
     var next = travel ? Monitors.neighbours(screens, now, room).filter(function(s) { return covered.indexOf(s.name) < 0 }) : []
-    if (next.length && Math.random() < 0.35) {
-      var to = next[Math.floor(Math.random() * next.length)]
-      goTo(to.x + to.width * (0.2 + 0.6 * Math.random()), to.y + to.height * (0.2 + 0.6 * Math.random()))
-      nextTrip += 4
-      return
+    var on = next.length && Math.random() < 0.35 ? next[Math.floor(Math.random() * next.length)] : now, best = null
+    for (var i = 0; i < 5; i++) {
+      var spot = Monitors.rest([on], on.x + on.width * Math.random(), on.y + on.height * Math.random(), room)
+      var clear = Math.min(1, Math.max(Math.abs(spot.x - mouse.x) / petWidth, Math.abs(spot.y - mouse.y) / petHeight))
+      var far = Math.min(1, (Math.abs(spot.x - px) + Math.abs(spot.y - py)) / 500)
+      spot.good = 2 * clear + far + 0.4 * Math.random()
+      if (!best || spot.good > best.good) best = spot
     }
-    var turn = Math.random() * 6.283, far = 220 + Math.random() * 420
-    var spot = Monitors.rest([now], px + Math.cos(turn) * far, py + Math.sin(turn) * far * 0.6, room)
-    way = [{ x: spot.x, y: spot.y }]
+    goTo(best.x, best.y)
+    if (on !== now) nextTrip += 3
   }
+  // Put somewhere by hand: it stays for a moment, then goes on.
   function drop() {
-    settled = true
+    nextTrip = clock + 15 + Math.random() * 10
     goTo(px, py)
     loose = vx * vx + vy * vy > 200 * 200
     if (vx * vx + vy * vy > 1500 * 1500) thrown()
