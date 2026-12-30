@@ -149,3 +149,11 @@ ink, and uses about a quarter of the processor time.
 Commands waiting for a yes are shown in the normal font, exactly as they are. `tools/trailer.sh` draws the trailer again (qml6, ffmpeg, numpy).
 
 Tests: `python3 -m unittest discover tests` and `node --test tests/*.mjs`.
+
+## License
+
+The code, the lettering, the texts and the trailer's music are [MIT](LICENSE). The creature's drawing is not this project's
+and is not covered: `drawing/`, `art/PetData.js`, `art/face.svg`, `art/frames/`, `tools/shapes.json` and the pictures made from it.
+
+What it uses keeps its own license and is not included here: Piper (GPL-3.0) and its voices, downloaded when you install the
+voice; Superwhisper, Tesseract and the assistants, which you install yourself.
