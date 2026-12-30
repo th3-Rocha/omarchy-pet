@@ -66,10 +66,10 @@ PanelWindow {
 
     Loader {
       anchors.fill: parent
-      transform: Scale { origin.x: body.width / 2; xScale: Math.abs(window.flight.facing) < 0.06 ? 0.06 : (window.flight.facing || 1) }
+      transform: Scale { origin.x: body.width / 2; xScale: window.pet.animation !== "frames" ? 1 : Math.abs(window.flight.facing) < 0.06 ? 0.06 : (window.flight.facing || 1) }
       sourceComponent: window.pet.animation === "frames" ? frames : fluid
     }
-    Component { id: fluid; PetFluid { mind: window.mind } }
+    Component { id: fluid; PetFluid { mind: window.mind; side: window.flight.side; turning: window.flight.turning } }
     Component { id: frames; PetFrames { flip: window.flip } }
   }
 

@@ -1,4 +1,5 @@
 import QtQuick
+import "art/Turn.js" as Turn
 import "art/Monitors.js" as Monitors
 
 // Where the pet is and how it moves, in Hyprland's global pixels: one body for the whole
@@ -37,7 +38,9 @@ Item {
   property real grown: 0          // 0 not there, 1 there
   readonly property real shown: grown * grown * (3 - 2 * grown)
   property real facing: 1         // 1 looks left, as drawn; -1 looks right
-  property int turned: 1
+  property int turned: 1          // the side it wants to look to
+  property int side: 1            // the side it looked to before this turn
+  property real turning: 0        // how far this turn is, 0 to 1
   property bool started: false
   property bool dragged: false
   property bool settled: false    // put somewhere by hand: stays there
@@ -304,7 +307,9 @@ Item {
     feel(dt)
     place()
     if (Math.abs(vx) > (loose ? 60 : 28)) turned = vx < 0 ? 1 : -1
-    facing += (turned - facing) * (1 - Math.exp(-9 * dt))
+    turning = Math.max(0, Math.min(1, turning + (turned === side ? -dt : dt) / Turn.SECONDS * (calm ? 4 : 1)))
+    if (turning === 1) { side = -side; turning = 0 }
+    facing = side * (1 - 2 * Turn.gone(turning))
   }
 
   FrameAnimation { running: flight.live; onTriggered: flight.step(Math.min(frameTime, 0.04)) }

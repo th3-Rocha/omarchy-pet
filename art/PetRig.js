@@ -219,9 +219,9 @@ function paint(data, state, fill, shake) {
     })
   }
   layer(data.ink, "outline", data.silhouette)
-  if (state.bare) fill(data.ink, "snoutline", function(ctx) { snout(ctx, 1.13, "outline") })
+  if (state.bare || state.under) fill(data.ink, "snoutline", function(ctx) { snout(ctx, 1.13, "outline") })
   layer(data.green, "body", data.greens)
-  if (state.bare) fill(data.green, "snout", function(ctx) { snout(ctx, 1.0, "body") })
+  if (state.bare || state.under) fill(data.green, "snout", function(ctx) { snout(ctx, 1.0, "body") })
   fill(data.ink, "spots", function(ctx) { for (var k = 0; k < data.spots.length; k++) trace(ctx, solved, data.spots[k].ring, "outline", shake) })
   fill(data.shine, "shine", function(ctx) {
     for (var k = 0; k < data.spots.length; k++)

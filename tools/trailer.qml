@@ -141,8 +141,7 @@ Window {
       y: flight.py - height / 2 + 7 * Math.sin(flight.clock * 1.9)
       opacity: film.scene === "appear" && film.t < 1.2 ? 0 : flight.shown
       rotation: flight.lean + 1.6 * Math.sin(flight.clock * 1.3)
-      Pet.PetFluid { id: fluid; anchors.fill: parent; mind: mind; renderTarget: Canvas.Image; renderStrategy: Canvas.Immediate
-        transform: Scale { origin.x: fluid.width / 2; xScale: Math.abs(flight.facing) < 0.06 ? 0.06 : flight.facing } }
+      Pet.PetFluid { id: fluid; anchors.fill: parent; mind: mind; side: flight.side; turning: flight.turning; renderTarget: Canvas.Image; renderStrategy: Canvas.Immediate }
     }
     // What it says when it comes out, straight from the translations.
     Pet.PetBalloon {
