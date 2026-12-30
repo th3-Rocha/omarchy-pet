@@ -62,7 +62,7 @@ argument and prints the words. What you say then goes to the assistant you chose
 
 `~/.config/omarchy-pet/config.json`, all optional: `name`, `language`, `animation` (`fluid` or `frames`), `roam`,
 `size`, `agent`, `model`, `folder` (where the assistant runs), `voice` (a Piper `.onnx`), `speed`, `effect` (`strange` or `none`), `eyes`, `eyesSeconds`,
-`mic`, `instructions`, `command`, `hear`, `travel`, `remarks`, `remarkMinutes`, `look`, `lookMinutes`, `lookSkip` (regular expressions).
+`mic`, `instructions`, `command`, `hear`, `travel`, `remarks`, `remarksBy`, `remarkMinutes`, `look`, `lookMinutes`, `lookSkip` (regular expressions).
 
 ## Body and eyes
 
@@ -82,12 +82,15 @@ monitor covered by a fullscreen window. `"travel": false` keeps it from changing
 
 The pet notices about fifty things people do on Omarchy and sometimes has a word to say. Finding out which is half the
 fun, so they aren't listed here; `remarks/en.json` spoils them. It speaks little: at least twelve minutes
-(`remarkMinutes`) between two remarks, common things are mostly let go, a line that was said rests for a month, and when nothing is left
-it stays quiet. While a program is recording from the microphone it uses only the bubble.
+(`remarkMinutes`) between two remarks, common things are mostly let go, and when nothing good comes to mind it stays quiet.
+The assistant writes each remark on the spot, knowing its last ten. The lines in `remarks/` give it the tone, and
+stand in when no assistant answers within 20 seconds; one of those rests for a month once said. While a program is recording from the microphone it uses only the bubble.
 
 `bin/notice.py` learns the names of programs started in a terminal, the kinds of windows and menus that open, and
 facts such as the battery level. It never sees what you type, a program's arguments or window titles, and
-nothing about it leaves the computer. The settings turn it off (`"remarks": false`). It works only while the pet is out.
+keeps none of it. For a remark, the assistant is told which of the fifty things happened, as a fixed sentence
+from `bin/deeds.json`, with the weekday and time. `"remarksBy": "book"` uses only the ready lines, and then nothing
+leaves the computer. The settings turn it off (`"remarks": false`). It works only while the pet is out.
 
 ## Languages
 

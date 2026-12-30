@@ -58,7 +58,7 @@ LANGUAGES = {"en": "English", "pt-BR": "Brazilian Portuguese", "es": "Spanish", 
              "it": "Italian", "nl": "Dutch", "pl": "Polish", "ru": "Russian", "tr": "Turkish"}
 
 DEFAULTS = {"name": "Shoggy", "language": "auto", "agent": "auto", "model": "", "command": [], "hear": [], "folder": HOME,
-            "voice": "", "speed": 1.0, "effect": "strange", "mic": "", "instructions": "",
+            "voice": "", "speed": 1.0, "effect": "strange", "remarksBy": "assistant", "mic": "", "instructions": "",
             # Never looked at: windows whose class or title matches one of these.
             "lookSkip": ["1password", "bitwarden", "keepass", "proton.?pass", "password", "senha", "incognito", "an[oô]nima",
                          "private browsing", "bank", "banco", "screensaver", "polkit"]}
@@ -600,6 +600,20 @@ def already_said():
     return "You have already said these, so don't repeat them or their jokes: " + json.dumps(said, ensure_ascii=False) if said else ""
 
 
+def quip(config, agent, prompt):
+    """One answer outside the conversation, from an assistant that can only speak."""
+    if agent == "claude":
+        # No tools and no saved session: it keeps nothing here.
+        command = [claude_path(), "-p", "--output-format", "stream-json", "--verbose", "--no-session-persistence", "--tools", "",
+                   "--strict-mcp-config", "--setting-sources", "", "--system-prompt", manner(config, hands=False)]
+        return "".join(run_claude(command, config, prompt, keep=False))
+    before = load_sessions().get(agent)
+    try:
+        return "".join(ASK[agent](config, prompt, None))
+    finally:
+        save_session(agent, before)
+
+
 def glance(config, output):
     # In the language of the last conversation, since that is the one the user speaks.
     language = known_language(load_sessions().get("language")) or config["language"]
@@ -620,15 +634,7 @@ def glance(config, output):
     if not seen:
         return
     prompt = GLANCE.replace("{language}", LANGUAGES[language]).replace("{said}", already_said()).replace("{topic}", seen)
-    if agent == "claude":
-        # No tools and no saved session: it can only speak, and keeps nothing here.
-        command = [claude_path(), "-p", "--output-format", "stream-json", "--verbose", "--no-session-persistence", "--tools", "",
-                   "--strict-mcp-config", "--setting-sources", "", "--system-prompt", manner(config, hands=False)]
-        said = "".join(run_claude(command, config, prompt, keep=False))
-    else:
-        before = load_sessions().get(agent)
-        said = "".join(ASK[agent](config, prompt, None))
-        save_session(agent, before)  # a glance is not part of the conversation
+    said = quip(config, agent, prompt)
     if re.match(r"\W*pass\b", said, re.I):
         return
     keep_said(said)
@@ -702,10 +708,50 @@ def line_for(what, language, now):
     return lines[pick]
 
 
+DEED = """This just happened on the user's computer: the user {deed}. It is {time}. You know nothing more about it, so don't invent details. Say one thing about it out loud, in {language}, one or two short sentences: fresh, playful and in your own voice, sometimes with one of your strange thoughts. Don't explain what happened, they know. These show the tone only; don't reuse them or their jokes: {examples} {said} If nothing good comes to mind, answer with only the word PASS."""
+PATIENCE = 20  # seconds; a remark that comes later has missed its moment
+
+
+def fresh_remark(config, what, language):
+    """What the assistant says about it, "" when it would rather not, or None when it can't be reached."""
+    have = [a["id"] for a in agents(config)]
+    agent = config["agent"] if config["agent"] != "auto" else next(iter(have), None)
+    if agent not in have:
+        return None
+    with open(os.path.join(HERE, "deeds.json")) as f:
+        deed = json.load(f)[what]
+    with open(os.path.join(HERE, "../remarks", language + ".json")) as f:
+        examples = json.load(f)[what]
+    prompt = DEED
+    for key, value in {"deed": deed, "time": time.strftime("%A, %H:%M"), "language": LANGUAGES[language], "said": already_said(),
+                       "examples": json.dumps(examples, ensure_ascii=False)}.items():
+        prompt = prompt.replace("{" + key + "}", value)
+    answers = queue.Queue()
+
+    def think():
+        try:
+            answers.put(quip(config, agent, prompt).strip() or None)
+        except (Problem, OSError, ValueError, KeyError):
+            answers.put(None)
+
+    threading.Thread(target=think, daemon=True).start()
+    try:
+        said = answers.get(timeout=PATIENCE)
+    except queue.Empty:
+        return None
+    return "" if said and re.match(r"\W*pass\b", said, re.I) else said
+
+
 def remark(config, what):
     language = known_language(load_sessions().get("language")) or config["language"]
-    if not ptt_busy() and (line := line_for(what, language, time.time())):
-        aloud(config, line, language)
+    if ptt_busy():
+        return
+    said = fresh_remark(config, what, language) if config["remarksBy"] != "book" else None
+    if said is None:  # nobody to ask: one of the ready lines
+        said = line_for(what, language, time.time())
+    if said:
+        keep_said(said)
+        aloud(config, said[:400], language)
 
 
 # --- voice --------------------------------------------------------------------
@@ -862,7 +908,7 @@ def main():
     elif command == "remark" and len(sys.argv) == 3:
         try:
             remark(config, sys.argv[2])
-        except (OSError, ValueError):
+        except (OSError, ValueError, KeyError):
             pass
         emit("done")
         quit_now()

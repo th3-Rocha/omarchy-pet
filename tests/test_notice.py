@@ -35,6 +35,7 @@ class Lines(unittest.TestCase):
         source = pathlib.Path(HERE, "../bin/notice.py").read_text()
         ids = set(json.loads(pathlib.Path(HERE, "../remarks/en.json").read_text()))
         self.assertEqual(len(ids - {"silence"}), 50)
+        self.assertEqual(set(json.loads(pathlib.Path(HERE, "../bin/deeds.json").read_text())), ids)
         for what in ids - {"silence", "throw", "unlock"}:
             self.assertRegex(source, f'["\\\']{what}["\\\']')
         files = list(pathlib.Path(HERE, "../remarks").glob("*.json"))

@@ -85,13 +85,22 @@ class Turn(unittest.TestCase):
         self.assertEqual(self.last(events), "Bonita essa tela.")
         self.assertIn("remark", json.loads(pathlib.Path(self.tmp.name, "omarchy-pet/sessions.json").read_text()))
 
-    def test_remark_is_said_once(self):
+    def test_remark_is_written_by_the_assistant(self):
+        seen = self.tmp.name + "/seen"
+        said = [e["text"] for e in self.run_turn("remark", "vim", FAKE_SEEN=seen) if e["e"] == "text"]
+        self.assertEqual(said, ["Bonita essa tela."])
+        self.assertIn("opened Vim", pathlib.Path(seen).read_text())
+        self.run_turn("remark", "git", FAKE_SEEN=seen)
+        self.assertIn("Bonita essa tela.", pathlib.Path(seen).read_text())  # so it won't say it again
+        self.assertEqual([e["e"] for e in self.run_turn("remark", "vim", FAKE_CLAUDE="pass")], ["done"])
+
+    def test_ready_line_is_said_once(self):
         lines = json.loads(pathlib.Path(HERE, "../remarks/pt-BR.json").read_text())
         said = []
         for _ in range(3):
-            said += [e["text"] for e in self.run_turn("remark", "vim", PET_LANGUAGE="pt-BR") if e["e"] == "text"]
+            said += [e["text"] for e in self.run_turn("remark", "vim", PET_LANGUAGE="pt-BR", FAKE_CLAUDE="login") if e["e"] == "text"]
         self.assertEqual(sorted(said), sorted(talk.speakable(l) for l in lines["vim"]))
-        self.assertEqual([e["e"] for e in self.run_turn("remark", "nonsense")], ["done"])
+        self.assertEqual([e["e"] for e in self.run_turn("remark", "nonsense", FAKE_CLAUDE="login")], ["done"])
 
     def test_only_the_topic_leaves(self):
         seen = self.tmp.name + "/seen"

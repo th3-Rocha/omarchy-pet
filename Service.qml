@@ -85,6 +85,7 @@ Item {
       property int eyesSeconds: 60
       property int lookMinutes: 25
       property bool remarks: true        // a word about what the user does, from bin/notice.py
+      property string remarksBy: "assistant" // or book: only the ready lines, nothing leaves the computer
       property int remarkMinutes: 12     // at least this long between two things nobody asked for
       property var lookSkip: null
       property string agent: "auto"
