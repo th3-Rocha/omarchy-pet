@@ -3,6 +3,8 @@
 A many-eyed creature for the Omarchy bar. Click the smiley and it fades in, as if it had always been there; click the
 creature and talk, and it answers out loud through the assistant you already have.
 
+[Watch the trailer](drawing/trailer.mp4) (44 s). It is drawn by the pet's own code on a made-up desktop, not filmed on a screen.
+
 - **Bar**: click calls it or sends it away, right click opens the settings.
 - **Pet**: click to talk (it notices when you stop; another click sends right away), click
   while it talks to interrupt, drag to park it, right click to send it away.
@@ -119,5 +121,7 @@ Both come from `drawing/original.png`.
 **Fluid** bends the traced outline along twelve tentacle chains and repaints it 60 times a second
 (`art/PetRig.js`). **Frame by frame** flips through drawings with held poses and wobbly
 ink, and uses about a quarter of the processor time.
+
+`tools/trailer.sh` draws the trailer again (qml6, ffmpeg, numpy).
 
 Tests: `python3 -m unittest discover tests` and `node --test tests/*.mjs`.
