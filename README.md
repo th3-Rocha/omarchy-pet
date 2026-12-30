@@ -17,8 +17,8 @@ creature and talk, and it answers out loud through the assistant you already hav
 
 ## Status
 
-Early. The only assistant it has been tried with is **Claude Code**, and so far not yet in a full spoken
-conversation on a real microphone. Codex, Ollama and `command` are written from their documentation and have
+Early. The only assistant it has been tried with is **Claude Code**, on one
+computer, its author's. Codex, Ollama and `command` are written from their documentation and have
 not been run against the real programs. If you use one, an issue saying whether it worked helps a lot.
 
 ## It uses tokens
