@@ -103,26 +103,49 @@ def known_language(code):
 
 # Everyday words that give a language away, to pick the voice for what was said.
 WORDS = {
-    "en": "the and is are you your what how this that it to of with for not my have do can i",
-    "pt-BR": "o os um uma e é eu você voce não nao que com para pra isso está ta tá meu minha seu sua do da no na mais oi obrigado como tudo bem",
-    "es": "el los un una y es yo tú usted que con para eso está mi su del la en más hola gracias cómo pero muy lo las",
-    "fr": "le les un une et est je tu vous que avec pour ça pas mon ton du la en plus bonjour merci comment mais des c'est",
-    "de": "der die das ein eine und ist ich du sie nicht mit für mein dein den dem im auf hallo danke wie aber was zu",
-    "it": "il gli un una e è io tu lei non che con per questo sta mio tuo del della nel più ciao grazie come ma sono di",
-    "nl": "de het een en is ik jij je niet met voor dat dit mijn jouw van op hallo bedankt hoe maar wat ook",
-    "pl": "i jest to nie się z na do ja ty co jak mój twój w że cześć dziękuję ale czy dla już",
-    "tr": "bir ve bu ben sen ne nasıl için ile değil çok var yok mi mı merhaba teşekkürler ama daha da de şey",
+    "en": "the and is are you your what how this that it to of with for not my have do can i i'm it's don't you're sure "
+          "done okay here there now yes hello hey just like so but at be was will would could me we they about right good "
+          "open opened thing off let's",
+    "pt-BR": "o os um uma e é eu você voce não nao que com para pra isso está ta tá meu minha seu sua do da no na mais oi "
+          "obrigado como tudo bem sou estou foi vai vou aqui agora também tem quer pode gente cara beleza claro pronto abri "
+          "feito hoje ainda nada ele ela mas já então só falar ajudar boa bom dia noite tarde né opa qual quando quem "
+          "porque depois tô são",
+    "es": "el los un una y es yo tú usted que con para eso está mi su del la en más hola gracias cómo pero muy lo las soy "
+          "estoy fue va aquí ahora también tiene quiere puede listo hoy todavía nada ya entonces sólo buenas buenos qué "
+          "abrí claro cuando quién porque después día son",
+    "fr": "le les un une et est je tu vous que avec pour ça pas mon ton du la en plus bonjour merci comment mais des c'est "
+          "suis j'ai oui non ici maintenant aussi peut voilà rien déjà alors très bien fait ouvert sur dans ne au ce t'ai",
+    "de": "der die das ein eine und ist ich du sie nicht mit für mein dein den dem im auf hallo danke wie aber was zu bin "
+          "habe hast ja nein hier jetzt auch kann schon dann sehr gut fertig noch es wo hab",
+    "it": "il gli un una e è io tu lei non che con per questo sta mio tuo del della nel più ciao grazie come ma sono di ho "
+          "hai sì qui adesso anche può fatto già allora molto bene ecco c'è cosa ti mi questa",
+    "nl": "de het een en is ik jij je niet met voor dat dit mijn jouw van op hallo bedankt hoe maar wat ook ben heb hebt ja "
+          "nee hier nu kan al dan goed klaar nog zo gaat alles",
+    "pl": "i jest to nie się z na do ja ty co jak mój twój w że cześć dziękuję ale czy dla już jestem mam masz tak tu teraz "
+          "też może gotowe tylko bardzo dobrze",
+    "tr": "bir ve bu ben sen ne nasıl için ile değil çok var yok mi mı merhaba teşekkürler ama daha da de şey evet hayır "
+          "burada şimdi tamam iyi hazır nasılsın bana sana",
 }
 WORDS = {language: set(words.split()) for language, words in WORDS.items()}
 
 
-def language_of(text, fallback):
+SHARED = {word: sum(word in words for words in WORDS.values()) for words in WORDS.values() for word in words}
+LETTERS = {"pt-BR": "ãõ", "es": "ñ¿¡", "de": "ß", "pl": "ąęłńśźż", "tr": "ğış"}  # found in one of the ten only
+
+
+def language_of(text, fallback, asked=""):
+    """The language of an answer. What was asked helps when the answer is short, and "fallback" is for when nothing tells."""
     if len(re.findall("[а-яё]", text, re.I)) > len(text) / 4:
         return "ru"
-    words = re.findall(r"[^\W\d_]+(?:'[^\W\d_]+)?", text.lower())
-    score = {language: sum(w in known for w in words) for language, known in WORDS.items()}
+    score = dict.fromkeys(WORDS, 0)
+    for part, weight in (text, 2), (asked, 1):
+        words = re.findall(r"[^\W\d_]+(?:'[^\W\d_]+)?", part.lower().replace("’", "'"))
+        for language, known in WORDS.items():
+            # A word that several languages have says less.
+            score[language] += weight * sum(1 / SHARED[w] for w in words if w in known)
+            score[language] += weight * len(re.findall(f"[{LETTERS[language]}]", part.lower())) if language in LETTERS else 0
     best = max(score, key=lambda l: (score[l], l == fallback))
-    return best if score[best] >= 2 and score[best] > score.get(fallback, 0) else fallback
+    return best if score[best] >= 1 and score[best] > score.get(fallback, 0) else fallback
 
 
 def settings():
@@ -870,7 +893,8 @@ def answer(config, text, mouth):
         plain = speakable(sentence)
         if plain:
             if not language:  # one voice for the whole answer
-                language = language_of(plain + " " + text, config["language"])
+                last = known_language(load_sessions().get("language")) or config["language"]
+                language = language_of(plain, last, text)
                 save_session("language", language)
             said += plain + " "
             emit("text", text=said.strip()[:4000])

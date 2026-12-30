@@ -49,6 +49,7 @@ Item {
     { id: "fr", name: "Français" }, { id: "de", name: "Deutsch" }, { id: "it", name: "Italiano" },
     { id: "nl", name: "Nederlands" }, { id: "pl", name: "Polski" }, { id: "ru", name: "Русский" }, { id: "tr", name: "Türkçe" }]
   readonly property string languageChoice: config.language
+  function languageName(id) { return languages.filter(function(l) { return l.id === id })[0]?.name || id }
   // Omarchy's own language unless one was picked, and English when it isn't among the ten.
   readonly property string language: known(config.language) || known(Commons.I18n.language) || "en"
   property string voiceLanguage: "en"

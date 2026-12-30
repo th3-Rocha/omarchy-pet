@@ -125,7 +125,8 @@ leaves the computer. The settings turn it off (`"remarks": false`). It works onl
 
 English, Português (Brasil), Español, Français, Deutsch, Italiano, Nederlands, Polski, Русский and Türkçe.
 The pet follows Omarchy's language when it is one of these and speaks English otherwise; `language` or the
-settings pick another. It answers in the language it was spoken to, with that language's voice:
+settings pick another. It answers in the language it was spoken to, with that language's voice. Each voice is a download of its own (63 MB); when the
+one it needs is missing, the answer stays in the balloon with a button to install it:
 
     bin/install-voice.sh en pt-BR     # one or more of: en pt-BR es fr de it nl pl ru tr
 

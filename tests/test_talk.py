@@ -141,6 +141,18 @@ class Text(unittest.TestCase):
             for fallback in ("en", "tr", "pt-BR"):
                 self.assertEqual(talk.language_of(text, fallback), language, text)
         self.assertEqual(talk.language_of("Ok!", "nl"), "nl")
+        # Short answers, on a computer set to another language.
+        for language, texts in {
+            "en": ["Sure, done.", "Hey! What's up?", "It's open."], "pt-BR": ["Oi!", "Pronto, abri.", "Tô bem, e você?", "São sete horas."],
+            "es": ["¡Hola!", "Ya está listo.", "Son las siete."], "fr": ["Voilà, c'est fait.", "Bonjour !", "Très bien."],
+            "de": ["Hallo!", "Schon fertig.", "Mir geht es gut."], "it": ["Ciao!", "Ecco fatto.", "Sto molto bene."],
+            "nl": ["Hallo, alles goed?", "Het is klaar."], "pl": ["Cześć!", "Już gotowe."], "tr": ["Merhaba!", "Tamam, hazır."], "ru": ["Привет!"]}.items():
+            for text in texts:
+                for fallback in ("en", "pt-BR", "de"):
+                    if text != "Hallo!" or fallback != "en":
+                        self.assertEqual(talk.language_of(text, fallback), language, (text, fallback))
+        self.assertEqual(talk.language_of("Firefox!", "en", "abre o navegador pra mim"), "pt-BR")
+        self.assertEqual(talk.language_of("Good morning, how are you?", "pt-BR", "como fala bom dia, tudo bem em inglês?"), "en")
         self.assertEqual([talk.known_language(c) for c in ("pt_BR.UTF-8", "es-MX", "ja", None)], ["pt-BR", "es", "", ""])
 
     def test_catalogs_match(self):
