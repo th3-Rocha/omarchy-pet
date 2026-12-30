@@ -14,6 +14,7 @@ Item {
   property bool busy: false
   property bool hovered: false
   property bool out: true
+  property bool live: true        // false: whoever made it calls step()
   property point door: Qt.point(0, 0)
   property real petWidth: 260
   readonly property real petHeight: petWidth * 1270 / 1420
@@ -33,8 +34,8 @@ Item {
   property string here: ""        // the monitor it is over
   property real clock: 0
   property real nextTrip: 6
-  property real leaving: 0        // seconds since it was sent home
-  property real grown: 0          // 0 on the bar, 1 out
+  property real grown: 0          // 0 not there, 1 there
+  readonly property real shown: grown * grown * (3 - 2 * grown)
   property real facing: 1         // 1 looks left, as drawn; -1 looks right
   property int turned: 1
   property bool started: false
@@ -107,7 +108,8 @@ Item {
     mask = "on"
     maskTurn = 0
     bump(1)
-    if (out) { if (spot) goTo(spot.x, spot.y); nextTrip = clock + 5 }
+    if (spot) goTo(spot.x, spot.y)
+    nextTrip = clock + 5
   }
 
   function fall(dt) {
@@ -127,6 +129,7 @@ Item {
 
   // The mask's own moment in each step, and the pet going after it.
   function mind(dt) {
+    if (!out) return // it fades with the pet, wherever it is
     maskClock += dt
     if (!Monitors.at(screens, mx, my) && mask !== "held") mask = "back"
     if (mask === "held") {
@@ -145,10 +148,9 @@ Item {
       mx += (faceX - mx) * pull
       my += (faceY - my) * pull
       maskTurn -= maskTurn * pull
-      if (Math.abs(mx - faceX) + Math.abs(my - faceY) < 8 || !out && grown < 0.4) maskOn()
+      if (Math.abs(mx - faceX) + Math.abs(my - faceY) < 8) maskOn()
       return
     }
-    if (!out) { mask = "back"; maskClock = 0; return }
     if (clock > seekAt && !loose && !(mask === "loose" && maskClock < 0.7)) {
       seekAt = clock + 0.2
       // It hovers close to the hand that has it, and right over it once it lies there.
@@ -251,10 +253,24 @@ Item {
     if (vx * vx + vy * vy > 1500 * 1500) thrown()
   }
 
-  Component.onCompleted: { lastX = px; lastY = py; place() }
   onBusyChanged: if (bare) return; else if (busy) { if (!loose) goTo(px, py) } else nextTrip = clock + 4
   // A monitor went away or moved: back to where there is one.
   onScreensChanged: if (started && !dragged) { loose = false; goTo(px, py) }
+
+  // Somewhere on the monitor that called it, away from the pointer.
+  function appear() {
+    var on = Monitors.at(screens, door.x, door.y) || screens[0], best = null
+    for (var i = 0; i < 6; i++) {
+      var spot = Monitors.rest([on], on.x + on.width * Math.random(), on.y + on.height * (0.25 + 0.6 * Math.random()), room)
+      spot.far = Math.abs(spot.x - mouse.x) + Math.abs(spot.y - mouse.y) + Math.abs(spot.x - door.x) * 0.3
+      if (!best || spot.far > best.far) best = spot
+    }
+    px = lastX = best.x
+    py = lastY = best.y
+    way = []
+    nextTrip = clock + 6
+    place()
+  }
 
   function place() {
     var s = Monitors.at(screens, px, py)
@@ -267,14 +283,10 @@ Item {
     if (!screens.length) return
     if (!started) {
       started = true
-      goTo(door.x - 60, door.y + petHeight * 1.1 + 90)
+      appear()
     }
-    var end = Monitors.at(screens, door.x, door.y) ? door : Monitors.rest(screens, door.x, door.y, room)
-    if (home && leaving === 0) { loose = false; way = Monitors.route(screens, px, py, end.x, end.y, room) }
-    leaving = home ? leaving + dt : 0
-    // Sent home from another monitor, it flies there before it shrinks into the smiley.
-    var close = Math.abs(end.x - px) + Math.abs(end.y - py) < 500 || leaving > 2.5
-    if (!home || close) grown = Math.max(0, Math.min(1, grown + (home ? -dt / 0.45 : dt / 0.5) * (calm ? 9 : 1)))
+    // It comes and goes where it is, slowly, as if it had been there all along.
+    grown = Math.max(0, Math.min(1, grown + (home ? -dt / 1.3 : dt / 2.2) * (calm ? 4 : 1)))
     if (home && grown === 0) { gone(); return }
     if (bare) mind(dt)
     if (dragged) { feel(dt); place(); return }
@@ -283,7 +295,7 @@ Item {
       if (!home && !busy && !hovered && !bare && clock > nextTrip) wander()
       while (way.length > 1 && Math.abs(way[0].x - px) + Math.abs(way[0].y - py) < 420) way = way.slice(1)
       var goal = way[0] || { x: px, y: py }
-      var pull = home ? (close ? 40 : 14) : clock < 1.5 ? 9 : bare ? 5 : 1.6, drag = 2 * Math.sqrt(pull)
+      var pull = bare ? 5 : 1.6, drag = 2 * Math.sqrt(pull)
       vx += ((goal.x - px) * pull - vx * drag) * dt
       vy += ((goal.y - py) * pull - vy * drag) * dt
       px += vx * dt
@@ -295,5 +307,5 @@ Item {
     facing += (turned - facing) * (1 - Math.exp(-9 * dt))
   }
 
-  FrameAnimation { running: true; onTriggered: flight.step(Math.min(frameTime, 0.04)) }
+  FrameAnimation { running: flight.live; onTriggered: flight.step(Math.min(frameTime, 0.04)) }
 }

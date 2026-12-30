@@ -117,9 +117,11 @@ Item {
     glances.failed = false
     lastWord = Date.now()
     glances.plan()
-    say(t("bubble.hello"), "", 4000)
+    hello.restart()
     findAgents.running = true
   }
+  // Only once it is all there.
+  Timer { id: hello; interval: 2400; onTriggered: if (root.mood === "idle" && !root.bubble) root.say(root.t("bubble.hello"), "", 4000) }
   function moveTo(name) {
     var on = Quickshell.screens.filter(function(s) { return s.name === name })[0]
     if (on) screen = on
@@ -128,7 +130,7 @@ Item {
     hush()
     bubble = ""
     out = false
-    bare = false
+    hello.stop()
   }
   function toggle(onScreen, from) { out ? leave() : call(onScreen, from) }
 
@@ -342,7 +344,7 @@ Item {
     component: PetStage {
       pet: root
       onReady: windowLoader.lingering = true
-      onGone: windowLoader.lingering = false
+      onGone: { windowLoader.lingering = false; root.bare = false }
     }
   }
 }

@@ -59,9 +59,8 @@ PanelWindow {
     height: window.petHeight
     x: window.px - width / 2
     y: window.py - height / 2 + bob
-    opacity: Math.min(1, window.flight.grown * 2.5)
+    opacity: window.flight.shown
     rotation: window.flight.lean + (Style.reduceMotion ? 0 : 1.6 * Math.sin(window.flight.clock * 1.3))
-    scale: 0.12 + 0.88 * window.flight.grown * (2 - window.flight.grown)
 
     visible: window.drawn
 
@@ -117,6 +116,7 @@ PanelWindow {
 
     Image {
       anchors.centerIn: parent
+      opacity: window.flight.shown
       visible: smiley.off && window.masked(window.flight.maskSize)
       width: 164 * window.flight.unit
       height: 176 * window.flight.unit

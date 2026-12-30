@@ -1,11 +1,11 @@
 # Omarchy Pet
 
-A many-eyed creature for the Omarchy bar. Click the smiley and it flies out; click the
+A many-eyed creature for the Omarchy bar. Click the smiley and it fades in, as if it had always been there; click the
 creature and talk, and it answers out loud through the assistant you already have.
 
-- **Bar**: click calls it or sends it home, right click opens the settings.
+- **Bar**: click calls it or sends it away, right click opens the settings.
 - **Pet**: click to talk (it notices when you stop; another click sends right away), click
-  while it talks to interrupt, drag to park it, right click to send it home.
+  while it talks to interrupt, drag to park it, right click to send it away.
 - **Keys**: `omarchy-shell rocha.pet talk` and `omarchy-shell rocha.pet toggle` can be bound.
 
 ## Status
