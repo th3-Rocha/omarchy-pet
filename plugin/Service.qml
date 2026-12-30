@@ -24,10 +24,13 @@ Item {
   property string bubble: ""
   property string action: ""        // login-claude, login-codex or voice: the bubble's button
   property var agents: []
+  property var question: null       // { tool, detail } while the assistant waits for a yes
+  property bool locked: false       // the bar says when the session is locked
 
   readonly property string petName: config.name
   readonly property string animation: config.animation === "frames" ? "frames" : "fluid"
   readonly property bool roam: config.roam
+  readonly property bool look: config.look
   readonly property int size: Math.max(120, Math.min(600, config.size))
   readonly property string agent: config.agent
 
@@ -47,6 +50,10 @@ Item {
       property string animation: "fluid"
       property bool roam: true
       property int size: 250
+      // Off until someone turns it on: a picture of the screen goes to the assistant.
+      property bool look: false
+      property int lookMinutes: 12
+      property var lookSkip: null
       property string agent: "auto"
       property string model: ""
       property var command: []
@@ -69,6 +76,8 @@ Item {
     screen = onScreen
     door = from
     out = true
+    glances.failed = false
+    glances.plan()
     say(t("bubble.hello"), "", 4000)
     findAgents.running = true
   }
@@ -89,9 +98,9 @@ Item {
 
   // The click on the pet: talk, send what was said, or cut it off.
   function poke() {
-    if (!out) return
+    if (!out || question) return
     if (mood === "listen") turn.write("stop\n")
-    else if (mood === "think") hush()
+    else if (mood === "think" || mood === "look") hush()
     else {
       var interrupted = mood === "talk"
       hush()
@@ -101,8 +110,11 @@ Item {
   }
   Timer { id: again; interval: 120; onTriggered: root.start() }
 
-  function start() {
+  function start() { run(["turn"]) }
+  function run(args) {
     if (turn.running) { again.restart(); return }
+    turn.glancing = args[0] === "glance"
+    turn.command = ["/usr/bin/python3", "-I", talk].concat(args)
     turn.failed = false
     turn.answer = ""
     turn.hint = ""
@@ -111,6 +123,7 @@ Item {
   function hush() {
     again.stop()
     if (turn.running) turn.running = false
+    question = null
     mood = "idle"
     level = 0
     if (!fade.running) bubble = ""
@@ -121,7 +134,7 @@ Item {
     property bool failed: false
     property string answer: ""
     property string hint: ""
-    command: ["/usr/bin/python3", "-I", root.talk, "turn"]
+    property bool glancing: false
     stdinEnabled: true
     stdout: SplitParser {
       onRead: function(line) {
@@ -133,6 +146,8 @@ Item {
     onExited: {
       root.level = 0
       root.mood = "idle"
+      root.question = null
+      glances.plan()
       if (turn.hint) root.say(turn.answer || root.t("error.unknown"), turn.hint, 20000)
       else if (!turn.failed && turn.answer) root.say(turn.answer, "", 6000)
     }
@@ -147,14 +162,37 @@ Item {
     case "text": turn.answer = String(event.text).slice(0, 4000); say(turn.answer); break
     case "speak": mood = "talk"; break
     case "quiet": mood = "idle"; level = 0; break
+    case "look": mood = "look"; say(t("bubble.looking")); break
+    case "confirm": question = { tool: String(event.tool), detail: String(event.detail) }; say(question.tool + "\n" + question.detail, "confirm"); break
+    case "confirmed": question = null; say(t("bubble.thinking")); break
     case "error":
       if (event.code === "no-voice") { turn.hint = "voice"; break }
       turn.failed = true
+      if (turn.glancing) glances.failed = true
       level = 0
       mood = "idle"
       var known = "error." + String(event.code), text = t(known)
       say(text === known ? t("error.unknown") : text, String(event.code).indexOf("login-") === 0 ? event.code : "", 9000)
     }
+  }
+
+  function answer(yes) {
+    if (question && turn.running) turn.write(yes ? "yes\n" : "no\n")
+    question = null
+  }
+
+  // Every now and then it looks at the monitor it is on and says what it thinks.
+  Timer {
+    id: glances
+    property bool failed: false  // no account or no way to look: wait for the next call
+    function plan() {
+      interval = Math.max(2, config.lookMinutes) * 60000 * (0.5 + Math.random())
+      if (running) restart()
+    }
+    running: root.out && root.look && !root.locked && !failed
+    repeat: true
+    interval: 600000
+    onTriggered: if (root.mood === "idle" && !turn.running && root.screen) root.run(["glance", root.screen.name])
   }
 
   function act() {
@@ -186,6 +224,7 @@ Item {
       root.toggle(on, Qt.point(on.width - 200, 12))
     }
     function talk(): void { if (!root.out) toggle(); root.poke() }
+    function glance(): void { if (root.out && root.look && !root.locked && root.mood === "idle") root.run(["glance", root.screen.name]) }
     function mood(): string { return root.out ? root.mood : "home" }
   }
 

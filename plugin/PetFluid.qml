@@ -15,6 +15,7 @@ Canvas {
     idle: { rate: 2.6, energy: 0.95, perk: 0, nod: 0, joy: 0 },
     listen: { rate: 1.7, energy: 0.45, perk: 1, nod: -0.1, joy: 1 },
     think: { rate: 3.4, energy: 0.8, perk: -0.4, nod: 0.09, joy: 0 },
+    look: { rate: 1.2, energy: 0.25, perk: 0.9, nod: -0.05, joy: 0 },
     talk: { rate: 3.0, energy: 0.9, perk: 0.15, nod: 0, joy: 0.6 }
   })
   property var pose: Rig.pose()
@@ -55,7 +56,7 @@ Canvas {
     if (clock > winkAt + 0.3) winkAt = clock + 2.5 + Math.random() * 4
     if (clock > glanceAt) {
       glanceAt = clock + (mood === "think" ? 0.5 : 1.2) + Math.random() * 1.6
-      var still = mood === "listen" || (mood === "talk" && Math.random() < 0.6)
+      var still = mood === "listen" || mood === "look" || (mood === "talk" && Math.random() < 0.6)
       glanceX = still ? -0.4 : Math.random() * 2 - 1
       glanceY = still ? 0 : mood === "think" ? -Math.random() : Math.random() * 1.4 - 0.7
     }

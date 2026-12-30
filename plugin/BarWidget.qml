@@ -16,6 +16,9 @@ BarWidget {
   property bool popupOpen: false
   function close() { popupOpen = false }
 
+  readonly property bool locked: !!bar && bar.sessionLocked === true
+  onLockedChanged: if (pet) pet.locked = locked
+
   Commons.Translations { id: strings; directory: Qt.resolvedUrl("i18n") }
 
   WidgetButton {
@@ -109,6 +112,13 @@ BarWidget {
         label: strings.t("menu.roam")
         checked: !!root.pet && root.pet.roam
         onClicked: root.pet.set("roam", !root.pet.roam)
+      }
+      Toggle {
+        width: parent.width
+        label: strings.t("menu.look")
+        description: strings.t("menu.look.about")
+        checked: !!root.pet && root.pet.look
+        onClicked: root.pet.set("look", !root.pet.look)
       }
       Button {
         text: strings.t("menu.forget")

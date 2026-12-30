@@ -1,0 +1,5 @@
+#!/usr/bin/python3
+import json, os, sys
+if sys.argv[1] == "monitors": print(json.dumps([{"name": "DP-1", "dpmsStatus": True, "activeWorkspace": {"id": 2}, "specialWorkspace": {"id": 0}}]))
+else: print(json.dumps([{"class": "x", "title": os.environ.get("FAKE_TITLE", "notas"), "workspace": {"id": 2}, "fullscreen": int(os.environ.get("FAKE_FULL", 0))},
+                        {"class": "Bitwarden", "title": "", "workspace": {"id": 5}, "fullscreen": 0}]))

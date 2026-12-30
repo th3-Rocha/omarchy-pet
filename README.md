@@ -24,8 +24,19 @@ Remove with `omarchy plugin remove rocha.pet`.
 | Ollama | a running Ollama with a model |
 | Anything else | `"command": ["program", "arg"]`: gets the prompt on stdin, prints the answer |
 
-Claude Code and Codex run without anyone to approve their tools: Codex in its read-only
-sandbox, Claude Code refusing whatever would ask for permission. Speech becomes text with
+**Fixing things on the computer** works through Claude Code. Whatever it would need permission for
+appears in the pet's bubble, in full, with Allow and Deny buttons. Only a click allows it: a voice can be
+misheard. No click in a minute means no. Your own allow rules in Claude Code's settings still apply. Codex
+stays in its read-only sandbox.
+
+**Looking at the screen** is off until you turn it on in the settings. Then, every 6 to 18 minutes while the
+pet is out, it takes a picture of the monitor it is on and says something about it. While it looks, the
+screen gets a colored border and the bubble says so; clicking the pet stops it. The picture is never
+written to disk here, but it does go to the assistant (Claude Code or Ollama). It doesn't look when the
+session is locked, a window is fullscreen, or a window on that monitor matches `lookSkip` (password
+managers, private windows, banks). That list goes by window title, so it can miss things.
+
+Speech becomes text with
 [Superwhisper](https://superwhisper.com), in whichever mode it is set to (its cloud mode sends the audio
 to them). What you say then goes to the assistant you chose. The voice is Piper, offline.
 
@@ -33,7 +44,7 @@ to them). What you say then goes to the assistant you chose. The voice is Piper,
 
 `~/.config/omarchy-pet/config.json`, all optional: `name`, `animation` (`fluid` or `frames`), `roam`,
 `size`, `agent`, `model`, `folder` (where the assistant runs), `voice` (a Piper `.onnx`), `speed`,
-`mic`, `instructions`, `command`.
+`mic`, `instructions`, `command`, `look`, `lookMinutes`, `lookSkip` (regular expressions).
 
 ## The two animations
 

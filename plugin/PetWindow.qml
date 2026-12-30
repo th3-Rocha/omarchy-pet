@@ -140,8 +140,20 @@ PanelWindow {
     }
   }
 
+  // While it looks at the screen, the whole screen says so.
+  Rectangle {
+    anchors.fill: parent
+    color: "transparent"
+    border.color: Commons.Color.accent
+    border.width: 4
+    opacity: window.pet.mood === "look" ? 1 : 0
+    visible: opacity > 0
+    Behavior on opacity { NumberAnimation { duration: Style.duration(180); easing.type: Easing.OutCubic } }
+  }
+
   Rectangle {
     id: card
+    readonly property bool asking: window.pet.question !== null
     readonly property bool wanted: window.pet.out && window.pet.bubble !== ""
     // Kept while it fades out.
     property string shown: ""
@@ -152,7 +164,7 @@ PanelWindow {
     }
     Component.onCompleted: shown = window.pet.bubble
 
-    width: Math.min(Style.space(320), words.implicitWidth + Style.space(28))
+    width: Math.min(Style.space(asking ? 480 : 320), Math.max(asking || window.pet.action !== "" ? Style.space(270) : 0, words.implicitWidth + Style.space(28)))
     height: inside.implicitHeight + Style.space(20)
     x: window.within(window.px - width / 2, 12, window.width - width - 12)
     y: above ? window.py - window.petHeight * 0.55 - height : window.py + window.petHeight * 0.55
@@ -178,17 +190,34 @@ PanelWindow {
         textFormat: Text.PlainText
         text: card.shown
         wrapMode: Text.Wrap
-        maximumLineCount: 12
+        maximumLineCount: card.asking ? 60 : 12 // what is being allowed is never cut
         elide: Text.ElideRight
         color: Commons.Color.popups.text
         font.family: Style.font.family
         font.pixelSize: Style.font.body
       }
       Button {
-        visible: window.pet.action !== ""
+        visible: window.pet.action !== "" && window.pet.action !== "confirm"
         bordered: true
         text: window.pet.t(window.pet.action === "voice" ? "action.voice" : "action.login")
         onClicked: window.pet.act()
+      }
+      Text {
+        visible: card.asking
+        width: inside.width
+        textFormat: Text.PlainText
+        text: window.pet.t("confirm.question")
+        wrapMode: Text.Wrap
+        color: Commons.Color.popups.text
+        font.family: Style.font.family
+        font.pixelSize: Style.font.body
+        font.bold: true
+      }
+      Row {
+        visible: card.asking
+        spacing: Style.space(8)
+        Button { bordered: true; text: window.pet.t("confirm.no"); onClicked: window.pet.answer(false) }
+        Button { bordered: true; text: window.pet.t("confirm.yes"); onClicked: window.pet.answer(true) }
       }
     }
   }

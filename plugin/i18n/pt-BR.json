@@ -24,5 +24,12 @@
   "error.login-codex": "O Codex está instalado, mas sem a conta do ChatGPT.",
   "error.agent-failed": "O assistente não respondeu. Tenta de novo.",
   "error.voice-failed": "Minha voz falhou.",
-  "error.unknown": "Alguma coisa deu errado."
+  "error.unknown": "Alguma coisa deu errado.",
+  "menu.look": "Olhar minha tela",
+  "menu.look.about": "De vez em quando manda uma foto deste monitor para o assistente",
+  "bubble.looking": "Olhando sua tela…",
+  "confirm.question": "Posso fazer isso?",
+  "confirm.yes": "Permitir",
+  "confirm.no": "Negar",
+  "error.no-look": "Este assistente não consegue olhar a tela."
 }

@@ -6,6 +6,21 @@ if mode == "login":
     print(json.dumps({"type": "result", "is_error": True, "result": "Not logged in · Please run /login"})); sys.exit(1)
 if mode == "lost" and "--resume" in sys.argv:
     print("No conversation found with session ID", file=sys.stderr); sys.exit(1)
+if "--permission-prompt-tool" in sys.argv and mode == "act":
+    import subprocess
+    server = json.loads(sys.argv[sys.argv.index("--mcp-config") + 1])["mcpServers"]["pet"]
+    long = os.environ.get("FAKE_LONG")
+    calls = [{"jsonrpc": "2.0", "id": 1, "method": "initialize", "params": {}}, {"jsonrpc": "2.0", "method": "notifications/initialized"},
+             {"jsonrpc": "2.0", "id": 2, "method": "tools/list"},
+             {"jsonrpc": "2.0", "id": 3, "method": "tools/call", "params": {"name": "approve", "arguments": {"tool_name": "Bash", "input": {"command": "rm nota.txt" + "x" * (700 if long else 0)}}}}]
+    out = subprocess.run([server["command"], *server["args"]], input="".join(json.dumps(c) + "\n" for c in calls), capture_output=True, text=True).stdout.splitlines()
+    assert json.loads(out[1])["result"]["tools"][0]["name"] == "approve"
+    verdict = json.loads(json.loads(out[2])["result"]["content"][0]["text"])
+    print(json.dumps({"type": "result", "is_error": False, "result": verdict["behavior"] + ".", "session_id": "s-1"})); sys.exit()
+if "--no-session-persistence" in sys.argv:
+    asked = json.loads(text)["message"]["content"]
+    assert asked[0]["source"]["data"] and sys.argv[sys.argv.index("--tools") + 1] == ""
+    print(json.dumps({"type": "result", "is_error": False, "result": "PASS" if mode == "pass" else "Bonita essa tela."})); sys.exit()
 for piece in ["Oi! Eu sou o bicho", " da barra. **Voo** por aqui", " e converso com você. <img src=x>"]:
     print(json.dumps({"type": "stream_event", "event": {"type": "content_block_delta", "delta": {"type": "text_delta", "text": piece}}}), flush=True)
     time.sleep(0.2)

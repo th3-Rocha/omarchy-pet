@@ -42,6 +42,48 @@ class Turn(unittest.TestCase):
         events = self.run_turn("say", "oi", FAKE_CLAUDE="lost")
         self.assertEqual(self.codes(events), [])
 
+    def answer(self, word, **env):
+        out = subprocess.run([sys.executable, "-I", TALK, "say", "apaga a nota"], env=dict(self.env, FAKE_CLAUDE="act", **env),
+                             input="", capture_output=True, text=True, timeout=30) if word is None else None
+        if out is None:
+            child = subprocess.Popen([sys.executable, "-I", TALK, "say", "apaga a nota"], env=dict(self.env, FAKE_CLAUDE="act", **env),
+                                     stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True)
+            lines = []
+            for line in child.stdout:
+                lines.append(json.loads(line))
+                if lines[-1]["e"] == "confirm":
+                    child.stdin.write(word + "\n"); child.stdin.flush()
+            child.stdin.close(); child.wait(); child.stdout.close()
+            return lines
+        return [json.loads(l) for l in out.stdout.splitlines()]
+
+    def last(self, events): return [e["text"] for e in events if e["e"] == "text"][-1]
+
+    def test_change_needs_a_click(self):
+        events = self.answer("yes")
+        self.assertEqual([e["detail"] for e in events if e["e"] == "confirm"], ["rm nota.txt"])
+        self.assertEqual(self.last(events), "allow.")
+        self.assertEqual(self.last(self.answer("no")), "deny.")
+        self.assertEqual(self.last(self.answer(None)), "deny.")
+
+    def test_unreadable_change_is_refused_unseen(self):
+        events = self.answer("yes", FAKE_LONG="1")
+        self.assertEqual([e for e in events if e["e"] == "confirm"], [])
+        self.assertEqual(self.last(events), "deny.")
+
+    def test_glance(self):
+        events = self.run_turn("glance", "DP-1")
+        self.assertEqual(events[0], {"e": "look"})
+        self.assertEqual(self.last(events), "Bonita essa tela.")
+        self.assertIn("remark", json.loads(pathlib.Path(self.tmp.name, "omarchy-pet/sessions.json").read_text()))
+
+    def test_glance_keeps_quiet(self):
+        only_done = [{"e": "done"}]
+        self.assertEqual(self.run_turn("glance", "DP-1", FAKE_TITLE="Minhas senhas"), only_done)
+        self.assertEqual(self.run_turn("glance", "DP-1", FAKE_FULL="2"), only_done)
+        self.assertEqual(self.run_turn("glance", "DP-9"), only_done)
+        self.assertEqual(self.run_turn("glance", "DP-1", FAKE_CLAUDE="pass"), [{"e": "look"}, {"e": "done"}])
+
     def test_copilot_key_has_priority(self):
         os.makedirs(self.tmp.name + "/copilot-ptt")
         with open(self.tmp.name + "/copilot-ptt/lock", "w") as lock:

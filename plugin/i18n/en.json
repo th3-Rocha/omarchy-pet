@@ -24,5 +24,12 @@
   "error.login-codex": "Codex is installed but not signed in to ChatGPT.",
   "error.agent-failed": "The assistant didn't answer. Try again.",
   "error.voice-failed": "My voice failed.",
-  "error.unknown": "Something went wrong."
+  "error.unknown": "Something went wrong.",
+  "menu.look": "Look at my screen",
+  "menu.look.about": "Now and then sends a picture of this monitor to the assistant",
+  "bubble.looking": "Looking at your screen…",
+  "confirm.question": "May I do this?",
+  "confirm.yes": "Allow",
+  "confirm.no": "Deny",
+  "error.no-look": "This assistant can't look at the screen."
 }
