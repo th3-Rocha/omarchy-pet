@@ -3,12 +3,17 @@
 A many-eyed creature for the Omarchy bar. Click the smiley and it fades in, as if it had always been there; click the
 creature and talk, and it answers out loud through the assistant you already have.
 
-[Watch the trailer](drawing/trailer.mp4) (53 s). It is drawn by the pet's own code on a made-up desktop, not filmed on a screen.
+![The pet fades in, talks in several languages, gets thrown and loses its mask](preview.gif)
+
+[Watch the trailer, with sound](drawing/trailer.mp4) (53 s). It is drawn by the pet's own code on a made-up desktop, not filmed on a screen.
 
 - **Bar**: click calls it or sends it away, right click opens the settings.
+- **Balloon**: what it understood stays over the answer, so you can tell when it misheard.
 - **Pet**: click to talk (it notices when you stop; another click sends right away), click
   while it talks to interrupt, drag to park it, right click to send it away.
 - **Keys**: `omarchy-shell rocha.pet talk` and `omarchy-shell rocha.pet toggle` can be bound.
+
+![The balloon, the eyes, two monitors, the mask](drawing/prints.png)
 
 ## Status
 
@@ -40,7 +45,8 @@ Needs Omarchy with its shell (made on 4.6). From a clone:
     bin/install-voice.sh en     # the voice, about 140 MB, runs on this computer; the pet offers it too
 
 Or without a clone: `omarchy plugin add https://github.com/th3-Rocha/omarchy-pet --enable`.
-Remove with `omarchy plugin remove rocha.pet`.
+Remove with `omarchy plugin remove rocha.pet`. That leaves the voice in `~/.local/share/omarchy-pet`, the settings in
+`~/.config/omarchy-pet` and what it remembers in `~/.local/state/omarchy-pet`; delete those folders too to leave nothing behind.
 
 What it uses: Superwhisper (or your own program, see `hear`) to understand speech, one of the assistants below,
 and Tesseract only for remarks about the screen. Without one of them the rest keeps working and the pet says

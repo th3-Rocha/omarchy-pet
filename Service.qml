@@ -29,6 +29,7 @@ Item {
   property var agents: []
   signal seen(var event)           // the pointer moved, or the screen was scanned
   readonly property var stage: windowLoader.item // the PetStage, while the pet is out
+  property string heard: ""         // what it understood, over the answer for as long as the balloon is up
   property var question: null       // { tool, detail } while the assistant waits for a yes
   property bool bare: false         // its mask is off, and then it says nothing at all
   onBareChanged: if (bare) { hush(); fade.stop(); bubble = ""; action = "" }
@@ -141,6 +142,7 @@ Item {
     fade.stop()
     if (ms) { fade.interval = ms; fade.restart() }
   }
+  onBubbleChanged: if (!bubble) heard = ""
   Timer { id: fade; onTriggered: { root.bubble = ""; root.action = "" } }
 
   // The click on the pet: talk, send what was said, or cut it off.
@@ -164,6 +166,7 @@ Item {
     if (turn.running) { again.restart(); return }
     if (args[0] !== "turn") lastAsk = Date.now()
     turn.glancing = args[0] === "glance"
+    heard = ""
     turn.command = ["/usr/bin/python3", "-I", talk].concat(args)
     turn.failed = false
     turn.answer = ""
@@ -200,7 +203,7 @@ Item {
       root.question = null
       glances.plan()
       if (turn.hint) root.say(turn.answer || root.t("error.unknown"), turn.hint, 20000)
-      else if (!turn.failed && turn.answer) root.say(turn.answer, "", 6000)
+      else if (!turn.failed && turn.answer) root.say(turn.answer, "", Math.min(25000, 5000 + 50 * (turn.answer.length + root.heard.length)))
     }
   }
 
@@ -209,7 +212,7 @@ Item {
     case "listen": mood = "listen"; say(t("bubble.listening")); break
     case "level": level = Math.max(0, Math.min(1, Number(event.v) || 0)); break
     case "think": mood = "think"; level = 0; say(t("bubble.thinking")); break
-    case "heard": say("“" + String(event.text).slice(0, 400) + "”"); break
+    case "heard": heard = String(event.text).slice(0, 400); say(t("bubble.thinking")); break
     case "text": lastWord = Date.now(); turn.answer = String(event.text).slice(0, 4000); say(turn.answer); break
     case "speak": mood = "talk"; break
     case "quiet": mood = "idle"; level = 0; break

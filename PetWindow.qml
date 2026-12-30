@@ -156,16 +156,19 @@ PanelWindow {
     readonly property bool wanted: window.mine && window.pet.out && window.pet.bubble !== ""
     // Kept while it fades out.
     property string shown: ""
+    property string kept: ""
     Connections {
       target: window.pet
-      function onBubbleChanged() { if (window.pet.bubble) card.shown = window.pet.bubble }
+      function onBubbleChanged() { if (window.pet.bubble) { card.shown = window.pet.bubble; card.kept = window.pet.heard } }
+      function onHeardChanged() { if (window.pet.bubble) card.kept = window.pet.heard }
     }
-    Component.onCompleted: shown = window.pet.bubble
+    Component.onCompleted: { shown = window.pet.bubble; kept = window.pet.heard }
 
     readonly property real fx: window.flight.faceX - window.left
     readonly property real fy: window.flight.faceY - window.above + body.bob
     readonly property bool over: fy - window.petHeight * 0.24 - height > 34
     words: shown
+    heard: asking ? "" : kept
     size: Style.font.body * 1.45
     widest: Style.space(asking ? 440 : 340)
     narrowest: asking || window.pet.action !== "" ? Style.space(230) : 0
