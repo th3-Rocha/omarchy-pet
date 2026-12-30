@@ -5,7 +5,7 @@ import Quickshell.Io
 import qs.Commons as Commons
 
 // One pet for the whole desktop, whichever bar called it. Holds the settings and
-// runs bin/talk.py for each turn of the conversation; PetWindow draws the result.
+// runs bin/talk.py for each turn of the conversation; PetStage shows the result.
 Item {
   id: root
 
@@ -16,8 +16,11 @@ Item {
   readonly property string voiceInstaller: Qt.resolvedUrl("bin/install-voice.sh").toString().replace("file://", "")
 
   property bool out: false          // called, and not sent home
-  property var screen: null
-  property point door: Qt.point(0, 0) // the smiley it comes from, on that screen
+  property var screen: null         // the monitor it is over
+  property point door: Qt.point(0, 0) // the smiley it comes from, in global pixels
+  readonly property bool travel: config.travel
+  readonly property string lookingAt: mood === "look" ? glancedAt : ""
+  property string glancedAt: ""
 
   property string mood: "idle"      // idle, listen, think, talk
   property real level: 0
@@ -25,6 +28,7 @@ Item {
   property string action: ""        // login-claude, login-codex or voice: the bubble's button
   property var agents: []
   signal seen(var event)           // the pointer moved, or the screen was scanned
+  readonly property var stage: windowLoader.item // the PetStage, while the pet is out
   property var question: null       // { tool, detail } while the assistant waits for a yes
   property bool locked: false       // the bar says when the session is locked
 
@@ -74,6 +78,7 @@ Item {
       // Off until someone turns it on. It covers everything that takes a picture of the screen,
       // and works only while the pet is out: the eyes' search, and the remarks, whose topic
       // (never the picture) goes to the assistant.
+      property bool travel: true         // flies to the other monitors by itself
       property bool look: false
       property bool eyes: true
       property int eyesSeconds: 60
@@ -82,6 +87,7 @@ Item {
       property string agent: "auto"
       property string model: ""
       property var command: []
+      property var hear: []
       property string folder: ""
       property string voice: ""
       property real speed: 1.0
@@ -100,12 +106,16 @@ Item {
 
   function call(onScreen, from) {
     screen = onScreen
-    door = from
+    door = Qt.point(onScreen.x + from.x, onScreen.y + from.y)
     out = true
     glances.failed = false
     glances.plan()
     say(t("bubble.hello"), "", 4000)
     findAgents.running = true
+  }
+  function moveTo(name) {
+    var on = Quickshell.screens.filter(function(s) { return s.name === name })[0]
+    if (on) screen = on
   }
   function leave() {
     hush()
@@ -138,6 +148,7 @@ Item {
 
   function start() { run(["turn"]) }
   function run(args) {
+    if (args[0] === "glance") glancedAt = args[1]
     if (turn.running) { again.restart(); return }
     turn.glancing = args[0] === "glance"
     turn.command = ["/usr/bin/python3", "-I", talk].concat(args)
@@ -234,10 +245,14 @@ Item {
     say("", "")
   }
 
+  onScreenChanged: if (screen && eyes.running) eyes.write(screen.name + "\n")
   Process {
+    id: eyes
+    stdinEnabled: true
+    onStarted: if (root.screen) write(root.screen.name + "\n")
     running: root.out && !root.locked && !!root.screen && root.animation === "fluid"
     command: ["/usr/bin/python3", "-I", Qt.resolvedUrl("bin/eyes.py").toString().replace("file://", ""),
-              root.screen ? root.screen.name : "", config.eyes && root.look ? String(config.eyesSeconds) : "never"]
+              config.eyes && root.look ? String(config.eyesSeconds) : "never"]
     stdout: SplitParser {
       onRead: function(line) { try { root.seen(JSON.parse(line)) } catch (e) {} }
     }
@@ -272,7 +287,7 @@ Item {
     active: root.out || lingering
     property bool lingering: false
     id: windowLoader
-    component: PetWindow {
+    component: PetStage {
       pet: root
       onReady: windowLoader.lingering = true
       onGone: windowLoader.lingering = false

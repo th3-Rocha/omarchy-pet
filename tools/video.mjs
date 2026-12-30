@@ -5,7 +5,7 @@ import { tmpdir } from "node:os"
 import { join } from "node:path"
 import { load, svg, root } from "./lib.mjs"
 const rig = load("PetRig.js", ["paint", "pose"]), { PET } = load("PetData.js", ["PET"])
-const dir = mkdtempSync(join(tmpdir(), "pet-video-")), N = 168, FPS = 24, frames = join(root, "plugin/art/frames")
+const dir = mkdtempSync(join(tmpdir(), "pet-video-")), N = 168, FPS = 24, frames = join(root, "art/frames")
 const run = (...a) => execFileSync(a[0], a.slice(1), { stdio: ["ignore", "ignore", "inherit"] })
 for (let i = 0; i < N; i++) {
   const t = i / FPS, talk = t > 3.5, voice = talk ? Math.abs(Math.sin(t * 9) * Math.sin(t * 2.3)) : 0, n = String(i).padStart(3, "0")

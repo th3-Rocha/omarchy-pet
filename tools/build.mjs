@@ -1,4 +1,4 @@
-// tools/shapes.json (from trace.py) -> plugin/art/PetData.js: points plus their ties to the rig.
+// tools/shapes.json (from trace.py) -> art/PetData.js: points plus their ties to the rig.
 import { readFileSync, writeFileSync } from "node:fs"
 import { join } from "node:path"
 import { load, root } from "./lib.mjs"
@@ -19,10 +19,10 @@ const data = {
   spots: shapes.spots.map(s => ({ ring: rigid(s.ring, s.center), light: s.light.map(l => rigid(l, s.center)) })),
   eyes: shapes.eyes.map((e, i) => ({ ...eyes[i], x: e.center[0], y: e.center[1], b: rig.bind(e.center), ring: rigid(e.ring, e.center) }))
 }
-writeFileSync(join(root, "plugin/art/PetData.js"),
-  ".pragma library\n// Made by tools/build.mjs from art/original.png. Do not edit by hand.\nvar PET = " + JSON.stringify(data) + "\n")
+writeFileSync(join(root, "art/PetData.js"),
+  ".pragma library\n// Made by tools/build.mjs from drawing/original.png. Do not edit by hand.\nvar PET = " + JSON.stringify(data) + "\n")
 // The smiley on the bar is the pet's own face.
 const d = p => `M${p[0].join(" ")}` + p.slice(1).reduce((s, q, i) => s + (i % 3 ? " " : "C") + q.join(" "), "") + "Z"
-writeFileSync(join(root, "plugin/art/face.svg"),
+writeFileSync(join(root, "art/face.svg"),
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="92 590 164 176"><path d="${shapes.face.map(d).join("")}" fill="${data.yellow}" stroke="${data.ink}" stroke-width="13" stroke-linejoin="round"/>` +
   `<path d="${shapes.faceInk.map(d).join("")}" fill="${data.ink}" stroke="${data.ink}" stroke-width="5" stroke-linejoin="round"/></svg>\n`)

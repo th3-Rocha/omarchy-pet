@@ -1,9 +1,10 @@
 import QtQuick
 
-// The frame-by-frame version: flips through drawings made ahead by tools/frames.mjs.
+// Which drawing the frame-by-frame pet shows now, the same in every window.
 Item {
   id: root
 
+  property bool active: true
   property string mood: "idle"
   property real level: 0
   property real speed: 0
@@ -16,32 +17,16 @@ Item {
   property int blinking: 0
   property int untilBlink: 20
 
-  clip: true
   onMoodChanged: frame = 0
 
   Timer {
     interval: root.calm ? 260 : root.mood === "idle" ? 105 - 25 * root.speed : root.mood === "listen" ? 120 : 92
-    running: root.visible
+    running: root.active
     repeat: true
     onTriggered: {
       root.frame++
       if (root.blinking > 0) root.blinking--
       else if (--root.untilBlink <= 0) { root.blinking = 2; root.untilBlink = 18 + Math.floor(Math.random() * 30) }
-    }
-  }
-
-  // Every sheet stays decoded, so a change of mood never flashes empty.
-  Repeater {
-    model: Object.keys(root.counts)
-    Image {
-      required property string modelData
-      visible: root.sheet === modelData
-      width: root.width * root.counts[modelData]
-      height: root.height
-      x: -root.width * (root.frame % root.counts[modelData])
-      source: Qt.resolvedUrl("art/frames/" + modelData + ".png")
-      smooth: true
-      mipmap: true
     }
   }
 }

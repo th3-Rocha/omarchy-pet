@@ -14,7 +14,7 @@
   "bubble.thinking": "Ik denk na…",
   "action.login": "Inloggen",
   "action.voice": "Stem installeren",
-  "error.mic-busy": "De Copilot-toets gebruikt de microfoon. Probeer het opnieuw als die klaar is.",
+  "error.mic-busy": "Een ander programma gebruikt de microfoon. Probeer het opnieuw als het klaar is.",
   "error.mic-missing": "Ik kan de microfoon niet gebruiken.",
   "error.silence": "Ik hoorde niets.",
   "error.no-dictation": "Ik heb Superwhisper nodig om spraak te verstaan.",

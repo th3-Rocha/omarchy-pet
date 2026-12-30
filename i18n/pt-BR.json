@@ -14,7 +14,7 @@
   "bubble.thinking": "Pensando…",
   "action.login": "Entrar na conta",
   "action.voice": "Instalar a voz",
-  "error.mic-busy": "O botão do Copilot está usando o microfone. Tenta de novo quando ele terminar.",
+  "error.mic-busy": "Outro programa está usando o microfone. Tente de novo quando ele terminar.",
   "error.mic-missing": "Não consegui usar o microfone.",
   "error.silence": "Não ouvi nada.",
   "error.no-dictation": "Preciso do Superwhisper instalado para entender a fala.",

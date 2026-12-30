@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Trace art/original.png into flat vector shapes: art/pet.svg and tools/shapes.json.
+"""Trace drawing/original.png into flat vector shapes: drawing/pet.svg and tools/shapes.json.
 
 Colors are flat, so each one becomes a stack of closed Bezier paths: the black
 silhouette at the bottom, then the greens, the face, the eyes and the spots.
@@ -14,7 +14,7 @@ GREEN, YELLOW, INK = "#91b48a", "#ede852", "#0c0f0c"
 MAX_SEGMENT = 70  # px: short segments bend well when the rig moves their points
 ERROR = 0.9
 
-im = np.asarray(Image.open(f"{ROOT}/art/original.png").convert("RGB")).astype(float)
+im = np.asarray(Image.open(f"{ROOT}/drawing/original.png").convert("RGB")).astype(float)
 H, W, _ = im.shape
 R, G, B = im[..., 0], im[..., 1], im[..., 2]
 
@@ -239,6 +239,6 @@ for kind, items in (("eye", eyes), ("spot", spots)):
     for i, e in enumerate(items):
         svg.append(f'<g id="{kind}{i}">' + group(f"{kind}{i}-ring", INK, [e["ring"]]) +
                    (group(f"{kind}{i}-light", "#f4f4f4" if kind == "eye" else "#cfcfcf", e["light"]) if e["light"] else "") + "</g>")
-open(f"{ROOT}/art/pet.svg", "w").write("\n".join(svg) + "\n</svg>\n")
+open(f"{ROOT}/drawing/pet.svg", "w").write("\n".join(svg) + "\n</svg>\n")
 print({k: len(v) for k, v in shapes.items()}, "points", sum(len(p) for k in ("silhouette", "green", "face", "faceInk") for p in shapes[k]))
 print([(e["center"], len(e["light"])) for e in eyes], [s["center"] for s in spots])

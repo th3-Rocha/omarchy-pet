@@ -14,7 +14,7 @@
   "bubble.thinking": "Myślę…",
   "action.login": "Zaloguj się",
   "action.voice": "Zainstaluj głos",
-  "error.mic-busy": "Klawisz Copilot używa mikrofonu. Spróbuj ponownie, gdy skończy.",
+  "error.mic-busy": "Inny program używa mikrofonu. Spróbuj ponownie, gdy skończy.",
   "error.mic-missing": "Nie mogę użyć mikrofonu.",
   "error.silence": "Nic nie słyszę.",
   "error.no-dictation": "Potrzebuję Superwhispera, żeby rozumieć mowę.",

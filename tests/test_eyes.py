@@ -1,7 +1,7 @@
 """The screen detector, on drawn screens."""
 import importlib.util, os, sys, unittest
 sys.dont_write_bytecode = True
-spec = importlib.util.spec_from_file_location("eyes", os.path.join(os.path.dirname(os.path.abspath(__file__)), "../plugin/bin/eyes.py"))
+spec = importlib.util.spec_from_file_location("eyes", os.path.join(os.path.dirname(os.path.abspath(__file__)), "../bin/eyes.py"))
 eyes = importlib.util.module_from_spec(spec); spec.loader.exec_module(eyes)
 
 

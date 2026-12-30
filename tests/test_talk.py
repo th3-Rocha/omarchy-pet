@@ -2,7 +2,7 @@
 transcriber, the assistant and the voice, so nothing is recorded, sent or played."""
 import array, fcntl, importlib.util, json, os, pathlib, subprocess, sys, tempfile, unittest
 HERE = os.path.dirname(os.path.abspath(__file__))
-TALK = os.path.join(HERE, "../plugin/bin/talk.py")
+TALK = os.path.join(HERE, "../bin/talk.py")
 spec = importlib.util.spec_from_file_location("talk", TALK)
 sys.dont_write_bytecode = True
 talk = importlib.util.module_from_spec(spec); spec.loader.exec_module(talk)
@@ -32,6 +32,14 @@ class Turn(unittest.TestCase):
 
     def codes(self, events):
         return [e["code"] for e in events if e["e"] == "error"]
+
+    def test_other_speech_to_text(self):
+        ear = pathlib.Path(self.tmp.name, "ear")
+        ear.write_text('#!/bin/sh\n[ -s "$1" ] && echo oi bicho')
+        ear.chmod(0o755)
+        self.assertEqual(talk.transcribe(str(ear), [str(ear)]), "oi bicho")
+        with self.assertRaises(talk.Problem):
+            talk.transcribe("x.wav", ["/nonexistent"])
 
     def test_silence(self): self.assertEqual(self.codes(self.run_turn(FAKE_ROOM="silent")), ["silence"])
     def test_login(self): self.assertEqual(self.codes(self.run_turn(FAKE_CLAUDE="login")), ["login-claude"])
@@ -119,7 +127,7 @@ class Text(unittest.TestCase):
         self.assertEqual([talk.known_language(c) for c in ("pt_BR.UTF-8", "es-MX", "ja", None)], ["pt-BR", "es", "", ""])
 
     def test_catalogs_match(self):
-        folder = pathlib.Path(HERE, "../plugin/i18n")
+        folder = pathlib.Path(HERE, "../i18n")
         english = json.loads((folder / "en.json").read_text())
         self.assertEqual({p.stem for p in folder.glob("*.json")}, set(talk.LANGUAGES))
         for path in folder.glob("*.json"):
@@ -134,7 +142,7 @@ class Text(unittest.TestCase):
                          [("Oi!", False), ("O tempo é raso.", True), ("Tá bom?", False)])
 
     def test_strange_voice(self):
-        spec = importlib.util.spec_from_file_location("voice", os.path.join(HERE, "../plugin/bin/voice.py"))
+        spec = importlib.util.spec_from_file_location("voice", os.path.join(HERE, "../bin/voice.py"))
         source = pathlib.Path(spec.origin).read_text().split("speed = min(")[0]
         voice = {}; exec(source, voice)
         tone = array.array("h", [int(30000 * ((i // 40) % 2 * 2 - 1)) for i in range(22050)]).tobytes()

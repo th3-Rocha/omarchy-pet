@@ -1,8 +1,10 @@
 #!/usr/bin/python3 -I
-"""Tells the pet's eyes what is worth looking at: eyes.py OUTPUT SECONDS|never
+"""Tells the pet's eyes what is worth looking at: eyes.py SECONDS|never
 
   {"e":"mouse","x":…,"y":…}              where the pointer is, in Hyprland's global pixels
-  {"e":"things","boxes":[[x,y,w,h,s]]}   what stands out on that monitor, as fractions of it
+  {"e":"things","output":…,"boxes":[[x,y,w,h,s]]}   what stands out there, as fractions of it
+
+Standard input names the monitor the pet is over, one line each time it changes.
 
 The things come from saliency detection: center-surround contrast, after Itti, Koch and
 Niebur (1998), which marks the patches that differ most from what is around them. It works
@@ -13,6 +15,7 @@ the monitor is off or a fullscreen window hides the pet.
 """
 import json
 import os
+import select
 import signal
 import socket
 import subprocess
@@ -155,8 +158,8 @@ def leave(*_):
 
 def main():
     signal.signal(signal.SIGTERM, leave)
-    output, look = sys.argv[1], sys.argv[2] != "never"
-    every = max(10.0, float(sys.argv[2])) if look else 0
+    output, look = "", sys.argv[1] != "never"
+    every = max(10.0, float(sys.argv[1])) if look else 0
     path = os.path.join(os.environ["XDG_RUNTIME_DIR"], "hypr", os.environ["HYPRLAND_INSTANCE_SIGNATURE"], ".socket.sock")
     last, next_look, parent = None, time.monotonic() + 1.5, os.getppid()
     while os.getppid() == parent:
@@ -165,17 +168,21 @@ def main():
             if now != last:
                 last = now
                 print(json.dumps({"e": "mouse", "x": now[0], "y": now[1]}), flush=True)
-            if look and time.monotonic() >= next_look:
+            if look and output and time.monotonic() >= next_look:
                 next_look = time.monotonic() + every
                 if not pet_shows(json.loads(ask(path, "j/monitors")), json.loads(ask(path, "j/workspaces")), output):
                     continue
                 if shot := picture(output):
-                    print(json.dumps({"e": "things", "boxes": things(*parse_ppm(shot))}), flush=True)
+                    print(json.dumps({"e": "things", "output": output, "boxes": things(*parse_ppm(shot))}), flush=True)
         except BrokenPipeError:
             return
         except (OSError, ValueError, KeyError, subprocess.TimeoutExpired):
             time.sleep(1)
-        time.sleep(0.07)
+        if select.select([0], [], [], 0.07)[0]:
+            told = os.read(0, 4096)
+            if not told:
+                return
+            output = told.decode().split("\n")[-2]
 
 
 if __name__ == "__main__":

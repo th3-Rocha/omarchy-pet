@@ -1,6 +1,6 @@
 // Draws the frame-by-frame version: a few held poses per mood, each one redrawn
 // with its own wobbly ink and paint that never quite meets the line.
-// node tools/frames.mjs -> plugin/art/frames/<mood>.png, one row of cells each.
+// node tools/frames.mjs -> art/frames/<mood>.png, one row of cells each.
 import { writeFileSync, mkdtempSync, mkdirSync, rmSync } from "node:fs"
 import { execFileSync } from "node:child_process"
 import { tmpdir } from "node:os"
@@ -37,7 +37,7 @@ const moods = {
     phase: i * 1.047, energy: 1.0 + mouth * 0.35, mouth, joy: 0.6, squash: [.03, 0, -.03, -.02, .01, .04][i] * (0.6 + mouth), nod: [-.05, .02, .06, .03, -.03, -.07][i] }))]))
 }
 
-const dir = mkdtempSync(join(tmpdir(), "pet-frames-")), out = join(root, "plugin/art/frames")
+const dir = mkdtempSync(join(tmpdir(), "pet-frames-")), out = join(root, "art/frames")
 mkdirSync(out, { recursive: true })
 let seed = 7
 for (const [mood, poses] of Object.entries(moods)) {

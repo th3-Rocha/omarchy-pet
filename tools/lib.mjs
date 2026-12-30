@@ -4,7 +4,7 @@ import { fileURLToPath } from "node:url"
 import { dirname, join } from "node:path"
 export const root = join(dirname(fileURLToPath(import.meta.url)), "..")
 export function load(name, exports) {
-  const source = readFileSync(join(root, "plugin/art", name), "utf8").replace(/^\.pragma library/m, "")
+  const source = readFileSync(join(root, "art", name), "utf8").replace(/^\.pragma library/m, "")
   return new Function(source + "\nreturn {" + exports.join(",") + "}")()
 }
 export const VIEW = [-70, -120, 1420, 1270] // room for the tentacles to swing

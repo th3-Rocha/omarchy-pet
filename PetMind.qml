@@ -2,15 +2,18 @@ import QtQuick
 import "art/PetRig.js" as Rig
 import "art/PetData.js" as Data
 
-// The fluid version: the traced drawing, bent and repainted on every frame.
-Canvas {
+// The fluid pet's nerves: one pose for every window that draws it, so its two halves
+// agree while it crosses from one monitor to the next.
+Item {
   id: root
 
   property string mood: "idle"  // idle, listen, think, talk
   property real level: 0        // loudness, 0 to 1
   property real speed: 0        // how fast it is flying, 0 to 1
   property bool calm: false
-  property var world: null      // the PetWindow, for where things are; without it the eyes just wander
+  property bool active: true
+  required property var world   // the PetFlight, for where things are
+  signal moved()
 
   // Three eyes with a mind each, and the face as the fourth.
   property var gazes: [0, 1, 2, 3].map(function(i) {
@@ -32,9 +35,6 @@ Canvas {
   property real pending: 0
   property var blinkAt: [2, 2.1, 2.05]
   property real winkAt: 3
-  property real glanceAt: 1
-  property real glanceX: 0
-  property real glanceY: 0
   property real voice: 0
 
   function near(now, goal, rate, dt) { return now + (goal - now) * (1 - Math.exp(-rate * dt)) }
@@ -45,11 +45,11 @@ Canvas {
 
   // Picks what one eye looks at next. They choose alone, so they rarely agree.
   function choose(gaze) {
-    var w = world, dice = Math.random(), things = w ? w.things : []
+    var w = world, dice = Math.random(), things = w.things
     gaze.until = clock + 0.5 + Math.random() * 2.4
     gaze.kind = "drift"
     if (mood === "listen" || mood === "look") { gaze.kind = "ahead"; return }
-    if (w && w.mouseFresh && dice < 0.55) gaze.kind = "mouse"
+    if (w.mouseFresh && dice < 0.55) gaze.kind = "mouse"
     else if (things.length && dice < 0.88) {
       // What stands out more is looked at more often.
       var total = 0, i
@@ -70,15 +70,15 @@ Canvas {
       var gaze = gazes[i], w = world, x = gaze.x, y = gaze.y
       if (clock > gaze.until) choose(gaze)
       // A pointer that rushes by catches the eyes one after the other.
-      else if (w && w.mouseRush && gaze.kind !== "mouse" && gaze.kind !== "ahead" && Math.random() < dt * 7) {
+      else if (w.mouseRush && gaze.kind !== "mouse" && gaze.kind !== "ahead" && Math.random() < dt * 7) {
         gaze.kind = "mouse"
         gaze.until = clock + 1 + Math.random() * 1.5
       }
       if (gaze.kind === "ahead") { x = 0; y = 0 }
-      else if (w && (gaze.kind === "mouse" || gaze.kind === "thing")) {
+      else if (gaze.kind === "mouse" || gaze.kind === "thing") {
         var eye = i < 3 ? Data.PET.eyes[i] : { x: 174, y: 679 }
-        var scale = width / 1420
-        var ex = w.px + w.facing * ((eye.x + 70) * scale - width / 2), ey = w.py + (eye.y + 120) * scale - height / 2
+        var scale = w.petWidth / 1420
+        var ex = w.px + w.facing * ((eye.x + 70) * scale - w.petWidth / 2), ey = w.py + (eye.y + 120) * scale - w.petHeight / 2
         var dx = (gaze.kind === "mouse" ? w.mouse.x : gaze.spot.x) - ex, dy = (gaze.kind === "mouse" ? w.mouse.y : gaze.spot.y) - ey
         var d = Math.sqrt(dx * dx + dy * dy) + 1, reach = Math.min(1, d / 90)
         x = dx / d * reach * (w.facing < 0 ? -1 : 1)
@@ -114,56 +114,28 @@ Canvas {
     }
     p.wink = lid(winkAt)
     if (clock > winkAt + 0.3) winkAt = clock + 2.5 + Math.random() * 4
-    if (world) {
-      // The body speeds up one way and everything loose is thrown the other way.
-      var mirror = world.facing < 0 ? -1 : 1
-      pushX = Math.max(-2.5, Math.min(2.5, (-world.ax / 2600 - world.vx / 1500) * mirror))
-      pushY = Math.max(-2.5, Math.min(2.5, -world.ay / 2600 - world.vy / 1500))
-      if (!calm) Rig.sway(body, pushX, pushY, dt)
-      p.bend = body
-      p.squash += world.squash
-      watch(dt)
-      p.eyes = [0, 1, 2].map(function(i) { return [gazes[i].lookX, gazes[i].lookY] })
-      p.lookX = gazes[3].lookX
-      p.lookY = gazes[3].lookY
-      return
-    }
-    if (clock > glanceAt) {
-      glanceAt = clock + (mood === "think" ? 0.5 : 1.2) + Math.random() * 1.6
-      var still = mood === "listen" || mood === "look" || (mood === "talk" && Math.random() < 0.6)
-      glanceX = still ? -0.4 : Math.random() * 2 - 1
-      glanceY = still ? 0 : mood === "think" ? -Math.random() : Math.random() * 1.4 - 0.7
-    }
-    p.lookX = near(p.lookX, glanceX, 16, dt)
-    p.lookY = near(p.lookY, glanceY, 16, dt)
-  }
-
-  renderTarget: Canvas.FramebufferObject
-  renderStrategy: Canvas.Cooperative
-
-  onPaint: {
-    var ctx = getContext("2d")
-    ctx.reset()
-    ctx.scale(width / 1420, height / 1270)
-    ctx.translate(70, 120)
-    ctx.fillRule = Qt.OddEvenFill
-    Rig.paint(Data.PET, pose, function(color, name, draw) {
-      ctx.fillStyle = color
-      ctx.beginPath()
-      draw(ctx)
-      ctx.fill()
-    }, null)
+    // The body speeds up one way and everything loose is thrown the other way.
+    var mirror = world.facing < 0 ? -1 : 1
+    pushX = Math.max(-2.5, Math.min(2.5, (-world.ax / 2600 - world.vx / 1500) * mirror))
+    pushY = Math.max(-2.5, Math.min(2.5, -world.ay / 2600 - world.vy / 1500))
+    if (!calm) Rig.sway(body, pushX, pushY, dt)
+    p.bend = body
+    p.squash += world.squash
+    watch(dt)
+    p.eyes = [0, 1, 2].map(function(i) { return [gazes[i].lookX, gazes[i].lookY] })
+    p.lookX = gazes[3].lookX
+    p.lookY = gazes[3].lookY
   }
 
   FrameAnimation {
-    running: root.visible
+    running: root.active
     onTriggered: {
       // A fast monitor would repaint three times as often for no visible gain.
       root.pending += Math.min(frameTime, 0.05)
       if (root.pending < 0.0145) return
       root.advance(root.pending)
       root.pending = 0
-      root.requestPaint()
+      root.moved()
     }
   }
 }

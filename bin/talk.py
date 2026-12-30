@@ -43,7 +43,7 @@ CONFIG = os.path.join(os.environ.get("XDG_CONFIG_HOME") or f"{HOME}/.config", "o
 STATE = os.path.join(os.environ.get("XDG_STATE_HOME") or f"{HOME}/.local/state", "omarchy-pet")
 VOICE = os.path.join(os.environ.get("XDG_DATA_HOME") or f"{HOME}/.local/share", "omarchy-pet/voice")
 SESSIONS = os.path.join(STATE, "sessions.json")
-# The Copilot key's push-to-talk holds this lock while it records.
+# An optional push-to-talk key (copilot-ptt) holds this lock while it records; without one it is never there.
 PTT_LOCK = os.path.join(os.environ.get("XDG_RUNTIME_DIR", "/tmp"), "copilot-ptt/lock")
 HERE = os.path.dirname(os.path.abspath(__file__))
 OLLAMA = "http://127.0.0.1:11434"
@@ -56,7 +56,7 @@ CONFIRM_SECONDS = 60
 LANGUAGES = {"en": "English", "pt-BR": "Brazilian Portuguese", "es": "Spanish", "fr": "French", "de": "German",
              "it": "Italian", "nl": "Dutch", "pl": "Polish", "ru": "Russian", "tr": "Turkish"}
 
-DEFAULTS = {"name": "Shoggy", "language": "auto", "agent": "auto", "model": "", "command": [], "folder": HOME,
+DEFAULTS = {"name": "Shoggy", "language": "auto", "agent": "auto", "model": "", "command": [], "hear": [], "folder": HOME,
             "voice": "", "speed": 1.0, "effect": "strange", "mic": "", "instructions": "",
             # Never looked at: windows whose class or title matches one of these.
             "lookSkip": ["1password", "bitwarden", "keepass", "proton.?pass", "password", "senha", "incognito", "an[oô]nima",
@@ -227,7 +227,18 @@ def superwhisper(*args):
         return {}
 
 
-def transcribe(path):
+def transcribe(path, command=()):
+    """Speech to text by Superwhisper, or by any program that takes a WAV file and prints the words."""
+    if command:
+        try:
+            result = subprocess.run([*command, path], capture_output=True, text=True, timeout=120)
+        except FileNotFoundError:
+            raise Problem("no-dictation")
+        except subprocess.TimeoutExpired:
+            raise Problem("dictation-failed")
+        if result.returncode:
+            raise Problem("dictation-failed", result.stderr[-200:])
+        return result.stdout.strip()
     session = superwhisper("transcribe", path).get("session_id")
     if session is None:
         raise Problem("dictation-failed")
@@ -789,7 +800,7 @@ def main():
                     mouth, path = Mouth(config), os.path.join(folder, "voice.wav")
                     listen(config, path)
                     emit("think")
-                    text = transcribe(path)
+                    text = transcribe(path, config["hear"])
                 if not text:
                     raise Problem("silence")
                 answer(config, text, mouth)

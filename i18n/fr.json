@@ -14,7 +14,7 @@
   "bubble.thinking": "Je réfléchis…",
   "action.login": "Se connecter",
   "action.voice": "Installer la voix",
-  "error.mic-busy": "La touche Copilot utilise le micro. Réessaie quand elle aura fini.",
+  "error.mic-busy": "Un autre programme utilise le micro. Réessaie quand il aura fini.",
   "error.mic-missing": "Je n'arrive pas à utiliser le micro.",
   "error.silence": "Je n'ai rien entendu.",
   "error.no-dictation": "Il me faut Superwhisper pour comprendre la parole.",

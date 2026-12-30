@@ -14,7 +14,7 @@
   "bubble.thinking": "Thinking…",
   "action.login": "Sign in",
   "action.voice": "Install the voice",
-  "error.mic-busy": "The Copilot key is using the microphone. Try again when it's done.",
+  "error.mic-busy": "Something else is using the microphone. Try again when it's done.",
   "error.mic-missing": "I can't reach the microphone.",
   "error.silence": "I didn't hear anything.",
   "error.no-dictation": "I need Superwhisper installed to understand speech.",

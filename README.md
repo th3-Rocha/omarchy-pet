@@ -8,21 +8,34 @@ creature and talk, and it answers out loud through the assistant you already hav
   while it talks to interrupt, drag to park it, right click to send it home.
 - **Keys**: `omarchy-shell rocha.pet talk` and `omarchy-shell rocha.pet toggle` can be bound.
 
+## Status
+
+Early. The only assistant it has been tried with is **Claude Code**, and so far not yet in a full spoken
+conversation on a real microphone. Codex, Ollama and `command` are written from their documentation and have
+not been run against the real programs. If you use one, an issue saying whether it worked helps a lot.
+
 ## Install
 
-    ./install.sh                      # plugin and smiley, no sudo
-    plugin/bin/install-voice.sh en    # the voice, about 140 MB, runs on this computer
+Needs Omarchy with its shell (made on 4.6). From a clone:
 
+    ./install.sh                # plugin and smiley, no sudo
+    bin/install-voice.sh en     # the voice, about 140 MB, runs on this computer; the pet offers it too
+
+Or, straight from its git address, `omarchy plugin add <address> --enable`.
 Remove with `omarchy plugin remove rocha.pet`.
+
+What it uses: Superwhisper (or your own program, see `hear`) to understand speech, one of the assistants below,
+and Tesseract only for remarks about the screen. Without one of them the rest keeps working and the pet says
+what is missing.
 
 ## Who it talks to
 
 | Assistant | Needs |
 |---|---|
 | Claude Code | `claude`, or the copy inside the Claude desktop app, signed in once |
-| ChatGPT | the Codex CLI signed in with a ChatGPT account (the ChatGPT website has no way in) |
-| Ollama | a running Ollama with a model |
-| Anything else | `"command": ["program", "arg"]`: gets the prompt on stdin, prints the answer |
+| ChatGPT (untested) | the Codex CLI signed in with a ChatGPT account (the ChatGPT website has no way in) |
+| Ollama (untested) | a running Ollama with a model |
+| Anything else (untested) | `"command": ["program", "arg"]`: gets the prompt on stdin, prints the answer |
 
 **Fixing things on the computer** works through Claude Code. Whatever it would need permission for
 appears in the pet's bubble, in full, with Allow and Deny buttons. Only a click allows it: a voice can be
@@ -42,21 +55,28 @@ the computer and never touches the disk. It does two things:
 
 Speech becomes text with
 [Superwhisper](https://superwhisper.com), in whichever mode it is set to (its cloud mode sends the audio
-to them). What you say then goes to the assistant you chose. The voice is Piper, offline.
+to them), or with any program you name: `"hear": ["program", "arg"]` gets the path of a WAV file as its last
+argument and prints the words. What you say then goes to the assistant you chose. The voice is Piper, offline.
 
 ## Settings
 
 `~/.config/omarchy-pet/config.json`, all optional: `name`, `language`, `animation` (`fluid` or `frames`), `roam`,
 `size`, `agent`, `model`, `folder` (where the assistant runs), `voice` (a Piper `.onnx`), `speed`, `effect` (`strange` or `none`), `eyes`, `eyesSeconds`,
-`mic`, `instructions`, `command`, `look`, `lookMinutes`, `lookSkip` (regular expressions).
+`mic`, `instructions`, `command`, `hear`, `travel`, `look`, `lookMinutes`, `lookSkip` (regular expressions).
 
 ## Body and eyes
 
 In the fluid animation the tentacles hang on springs: drag the pet, throw it, bounce it off the edges. Each of
 the eyes chooses for itself where to look: around, at the pointer, or at something on the screen. With
-"Look at my screen" on, `plugin/bin/eyes.py` finds those things once a minute by saliency detection (center-surround
+"Look at my screen" on, `bin/eyes.py` finds those things once a minute by saliency detection (center-surround
 contrast) on a picture a tenth of the size, in memory only, with no AI. `"eyes": false` leaves that out, `eyesSeconds`
 changes how often.
+
+## Monitors
+
+The pet flies from one monitor to the next by itself, and you can drag or throw it across. Halfway through, each
+monitor shows its half. It bounces only off the outer edge of the desktop, never rests over a seam, and doesn't go to a
+monitor covered by a fullscreen window. `"travel": false` keeps it from changing monitors on its own.
 
 ## Languages
 
@@ -64,21 +84,21 @@ English, Português (Brasil), Español, Français, Deutsch, Italiano, Nederlands
 The pet follows Omarchy's language when it is one of these and speaks English otherwise; `language` or the
 settings pick another. It answers in the language it was spoken to, with that language's voice:
 
-    plugin/bin/install-voice.sh en pt-BR     # one or more of: en pt-BR es fr de it nl pl ru tr
+    bin/install-voice.sh en pt-BR     # one or more of: en pt-BR es fr de it nl pl ru tr
 
 Speech is understood in the language Superwhisper is set to; for several, set it to Automatic.
-Tests cover the ten catalogs and telling the languages apart.
+The translations were not checked by native speakers. Tests cover the ten catalogs and telling the languages apart.
 
 ## The two animations
 
-Both come from `art/original.png`.
+Both come from `drawing/original.png`.
 
-    python3 tools/trace.py     # drawing -> art/pet.svg and tools/shapes.json (numpy, Pillow)
+    python3 tools/trace.py     # drawing -> drawing/pet.svg and tools/shapes.json (numpy, Pillow)
     node tools/build.mjs       # shapes -> points tied to the skeleton, and the bar's face
     node tools/frames.mjs      # the frame-by-frame sheets (rsvg-convert, ImageMagick)
 
 **Fluid** bends the traced outline along twelve tentacle chains and repaints it 60 times a second
-(`plugin/art/PetRig.js`). **Frame by frame** flips through drawings with held poses and wobbly
+(`art/PetRig.js`). **Frame by frame** flips through drawings with held poses and wobbly
 ink, and uses about a quarter of the processor time.
 
 Tests: `python3 -m unittest discover tests` and `node --test tests/*.mjs`.

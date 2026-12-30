@@ -14,7 +14,7 @@
   "bubble.thinking": "Düşünüyorum…",
   "action.login": "Oturum aç",
   "action.voice": "Sesi yükle",
-  "error.mic-busy": "Copilot tuşu mikrofonu kullanıyor. Bitince tekrar dene.",
+  "error.mic-busy": "Mikrofonu başka bir program kullanıyor. İşi bitince tekrar dene.",
   "error.mic-missing": "Mikrofonu kullanamıyorum.",
   "error.silence": "Hiçbir şey duymadım.",
   "error.no-dictation": "Konuşmayı anlamak için Superwhisper gerekiyor.",
