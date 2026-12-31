@@ -1,0 +1,23 @@
+# The voices, as they were at one commit of huggingface.co/rhasspy/piper-voices (the first line below).
+# Each file: language, path, SHA-256, bytes. install-voice.sh accepts nothing else.
+commit b35e8d70c72a6e090b48d2886a80bce91d8a9593
+en en/en_US/norman/medium/en_US-norman-medium.onnx b9739443232a80a59c7d18810dd856899bf16a7964725f5ab81ea49b1351cb71 63531379
+en en/en_US/norman/medium/en_US-norman-medium.onnx.json 6c2db7f558a4a8deb9fe822583c1c5105f6c4e834dd0f9de8ad17a888ee9fe1d 4968
+pt-BR pt/pt_BR/faber/medium/pt_BR-faber-medium.onnx 75e913eb463db0b6ac7ddf68d3e4c9ac19ace36dc3b710a81039b448352b8ffc 63221984
+pt-BR pt/pt_BR/faber/medium/pt_BR-faber-medium.onnx.json 6b6801319e5a70aa4d75c63343515f55d1cd671ecd1ac511586bc16216812261 6257
+es es/es_ES/davefx/medium/es_ES-davefx-medium.onnx d2c9224e122321aac3c33343957fff4d0f465226cb74c66b0f520ca3f8c0dd07 63221984
+es es/es_ES/davefx/medium/es_ES-davefx-medium.onnx.json 7d82d069eccca0f87963bd23c33166fe1ef6d24a6b231543931bfe692397f256 6175
+fr fr/fr_FR/tom/medium/fr_FR-tom-medium.onnx bf65074ccdeeeeaa832e75edb1c0a513c01c9a972bdf085ff8a6e71ea234fd41 63511038
+fr fr/fr_FR/tom/medium/fr_FR-tom-medium.onnx.json 2f7f885ad5a0aad802e3cc24e4f57239febdcb142b4876de5d238094674361cc 4959
+de de/de_DE/thorsten/medium/de_DE-thorsten-medium.onnx fd270eb3d1ebf91d763f8a0f949b1b1bebdfefaea18c3aaf8577dd34536e064f 63221984
+de de/de_DE/thorsten/medium/de_DE-thorsten-medium.onnx.json e5bb7410dcbbcc0be6f4544f6bc66612b315ab5cb3099ec44bb46d860bc7cca9 6455
+it it/it_IT/paola/medium/it_IT-paola-medium.onnx f9b8658aa8c01f8280aa88488f6e7643a639b6225a81514c40440a01f6364a20 63221984
+it it/it_IT/paola/medium/it_IT-paola-medium.onnx.json 10e46e8534dd2d4051f1534ba6542f189f854454acea44a6d45ff464a83260fa 6114
+nl nl/nl_NL/ronnie/medium/nl_NL-ronnie-medium.onnx c6b69203247c9ff9aaadf59ec51147fffb16bb2c2892eb92d5b75d2f9d096622 63221984
+nl nl/nl_NL/ronnie/medium/nl_NL-ronnie-medium.onnx.json bc75a8810d25fe8e12f44b70f5964913ab7ffbc253cf342d82ed8f112cc527b8 6291
+pl pl/pl_PL/darkman/medium/pl_PL-darkman-medium.onnx cf757ee307e3a7c23d5d8f69934deab51683d01c1c6be376d3e13146020f1530 63221984
+pl pl/pl_PL/darkman/medium/pl_PL-darkman-medium.onnx.json 1208a7d257daba8d0a421e9f55ec8210db009d785cd4f7e0b0c9936b3168f1a0 6133
+ru ru/ru_RU/dmitri/medium/ru_RU-dmitri-medium.onnx 9ed9941bac7373f2ec1be36627e0e71a349a59ca5522d4363fd50701db05193a 63221984
+ru ru/ru_RU/dmitri/medium/ru_RU-dmitri-medium.onnx.json c3741c9c1558fc38e902fd80d39155c32a7d019d7d17e3a43eac66b7bd3fbe09 6197
+tr tr/tr_TR/dfki/medium/tr_TR-dfki-medium.onnx 2a1eeca0c95bbd0b941544c78f2e70403c12498f6f19a6b61c3f95aa2fed8e25 63221984
+tr tr/tr_TR/dfki/medium/tr_TR-dfki-medium.onnx.json 78a1d043af1f005527a76cccdde27bd628264db66069f179631288cfc7c92094 6240

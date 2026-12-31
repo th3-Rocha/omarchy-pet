@@ -132,6 +132,9 @@ one it needs is missing, the answer stays in the balloon with a button to instal
 
     bin/install-voice.sh en pt-BR     # one or more of: en pt-BR es fr de it nl pl ru tr
 
+The installer accepts only the files this version of the pet knows: Piper's packages by hash (`bin/piper.lock`), and each voice by
+commit, hash and size (`bin/voices.lock`). Downloads have size and time limits, and what doesn't match is deleted.
+
 Speech is understood in the language Superwhisper is set to; for several, set it to Automatic.
 The translations were not checked by native speakers. Tests cover the ten catalogs and telling the languages apart.
 
