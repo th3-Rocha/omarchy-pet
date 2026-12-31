@@ -14,6 +14,7 @@
   "bubble.thinking": "Pensando…",
   "action.login": "Entrar na conta",
   "action.voice": "Instalar a voz",
+  "action.voice-again": "Reinstalar a voz",
   "error.mic-busy": "Outro programa está usando o microfone. Tente de novo quando ele terminar.",
   "error.mic-missing": "Não consegui usar o microfone.",
   "error.silence": "Não ouvi nada.",

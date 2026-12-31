@@ -20,6 +20,7 @@ Settings: ~/.config/omarchy-pet/config.json. Nothing said is written to a log.
 import array
 import fcntl
 import glob
+import hashlib
 import json
 import math
 import os
@@ -806,6 +807,26 @@ def sentences(pieces):
         yield held
 
 
+def pinned_voices():
+    """The installed voices, by language: only the names in voices.lock. voice.py checks what is in them."""
+    with open(f"{HERE}/voices.lock") as f:
+        rows = [line.split() for line in f if not line.startswith("#")]
+    files = {row[0]: f"{VOICE}/{os.path.basename(row[1])}" for row in rows if len(row) == 4 and row[1].endswith(".onnx")}
+    return {language: file for language, file in files.items() if os.path.isfile(file)}
+
+
+def stale_piper():
+    """Whether there is a venv that install-voice.sh didn't finish from the current piper.lock: an older installer's, say.
+    Its mark tells where the venv came from, not whether someone who can write to the folder changed it since."""
+    if not os.path.lexists(f"{VOICE}/venv"):
+        return False
+    try:
+        with open(f"{HERE}/piper.lock", "rb") as lock, open(f"{VOICE}/venv/piper.lock.sha256") as mark:
+            return mark.read().strip() != hashlib.sha256(lock.read()).hexdigest()
+    except (OSError, ValueError):
+        return True
+
+
 class Mouth:
     """Speaks queued sentences, telling the plugin how wide the mouth is."""
 
@@ -813,15 +834,19 @@ class Mouth:
         self.queue, self.process, self.rate = queue.Queue(), None, 22050
         self.missing, self.strange = "", config["effect"] != "none"
         python = f"{VOICE}/venv/bin/python"
-        # A file name starts with its language: pt_BR-faber-medium.onnx.
-        self.voices = {known_language(os.path.basename(f)): f for f in sorted(glob.glob(f"{VOICE}/*.onnx"), reverse=True)}
-        self.voices.pop("", None)
+        self.voices, self.own, self.refused = pinned_voices(), False, False
         if os.path.isfile(config["voice"]):
             self.voices = dict.fromkeys(LANGUAGES, config["voice"])
+            # The user's own model, unless it is in the installer's folder: what is there has to be the pinned file.
+            self.own = not os.path.realpath(config["voice"]).startswith(os.path.realpath(VOICE) + "/")
         speed = str(config["speed"])
+        self.stale = bool(self.voices) and stale_piper()
+        if self.stale:  # nothing in that venv runs, not even its Python
+            return
         if os.access(python, os.X_OK) and self.voices:
             likely = known_language(load_sessions().get("language")) or config["language"]
-            command = [python, "-I", f"{HERE}/voice.py", "piper" if self.strange else "piper-plain", speed, self.voices.get(likely, "")]
+            command = [python, "-I", f"{HERE}/voice.py", "piper" if self.strange else "piper-plain", speed, self.voices.get(likely, ""),
+                       *(["own"] if self.own else [])]
         elif shutil.which("espeak-ng"):
             self.voices = {l: l.lower() for l in LANGUAGES}
             command = ["/usr/bin/python3", "-I", f"{HERE}/voice.py", "espeak", speed]
@@ -840,6 +865,8 @@ class Mouth:
             self.missing = language
 
     def finish(self):
+        if self.stale and self.missing:
+            emit("error", code="no-voice", lang=self.missing, again=True)
         if self.process:
             self.queue.put(None)
             self.thread.join()
@@ -851,6 +878,10 @@ class Mouth:
                 self.process.stdin.write((text + "\n").encode())
                 self.process.stdin.flush()
                 head = json.loads(self.process.stdout.readline() or b"{}")
+                if head.get("refused") and not self.refused:
+                    self.refused = True  # said once; the installer replaces the file
+                    file = os.path.basename(json.loads(text)["voice"])
+                    emit("error", code="no-voice", lang=known_language(file), again=True)
                 if not head.get("bytes"):
                     continue
                 sound = self.process.stdout.read(head["bytes"])
@@ -901,7 +932,7 @@ def answer(config, text, mouth):
             mouth.say(plain, language, ECHO in sentence)
     if not said:
         raise Problem("agent-failed")
-    if mouth.missing:
+    if mouth.missing and not mouth.stale:  # finish() tells about a stale one
         emit("error", code="no-voice", lang=mouth.missing)
     mouth.finish()
 

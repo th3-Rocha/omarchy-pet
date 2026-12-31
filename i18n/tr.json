@@ -14,6 +14,7 @@
   "bubble.thinking": "Düşünüyorum…",
   "action.login": "Oturum aç",
   "action.voice": "Sesi yükle",
+  "action.voice-again": "Sesi yeniden yükle",
   "error.mic-busy": "Mikrofonu başka bir program kullanıyor. İşi bitince tekrar dene.",
   "error.mic-missing": "Mikrofonu kullanamıyorum.",
   "error.silence": "Hiçbir şey duymadım.",

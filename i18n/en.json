@@ -14,6 +14,7 @@
   "bubble.thinking": "Thinking…",
   "action.login": "Sign in",
   "action.voice": "Install the voice",
+  "action.voice-again": "Reinstall the voice",
   "error.mic-busy": "Something else is using the microphone. Try again when it's done.",
   "error.mic-missing": "I can't reach the microphone.",
   "error.silence": "I didn't hear anything.",

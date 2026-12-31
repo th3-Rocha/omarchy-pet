@@ -53,6 +53,7 @@ Item {
   // Omarchy's own language unless one was picked, and English when it isn't among the ten.
   readonly property string language: known(config.language) || known(Commons.I18n.language) || "en"
   property string voiceLanguage: "en"
+  property bool voiceAgain: false  // the voice is there, but isn't the pinned file
   function known(code) {
     var base = String(code).split("-")[0]
     for (var i = 0; i < languages.length; i++)
@@ -224,6 +225,7 @@ Item {
       if (event.code === "no-voice") {
         turn.hint = "voice"
         voiceLanguage = known(event.lang) || language
+        voiceAgain = event.again === true
         break
       }
       turn.failed = true

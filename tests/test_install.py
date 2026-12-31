@@ -12,12 +12,40 @@ class Install(unittest.TestCase):
             os.makedirs(f"{self.tmp.name}/{d}")
         self.voice = self.tmp.name + "/data/omarchy-pet/voice"
         shutil.copy(BIN + "/install-voice.sh", self.tmp.name + "/bin")
-        self.program(self.voice + "/venv/bin/piper", "")  # Piper is there already
+        with open(self.tmp.name + "/bin/piper.lock", "w") as lock:
+            lock.write("piper-tts==1\n")
+        self.lock = hashlib.sha256(b"piper-tts==1\n").hexdigest()
+        self.mark = self.voice + "/venv/piper.lock.sha256"
+        self.program(self.voice + "/venv/bin/python", "")  # Piper is there already
+        self.put_mark(self.lock)
+        # Stands in for uv: makes a venv, and fails or is killed halfway through the packages when told to.
+        self.program(self.tmp.name + "/fake/uv", '''echo "$*" >>"$0.log"
+if [[ $1 == venv ]]; then
+  to=${@: -1}; [[ -e $to ]] && exit 9
+  mkdir -p "$to/bin"; printf '#!/bin/bash\\n' >"$to/bin/python"; chmod +x "$to/bin/python"
+else
+  touch "$XDG_DATA_HOME/omarchy-pet/voice/venv/half"
+  [[ -f ${0%/*}/broken ]] && exit 1
+  [[ -f ${0%/*}/killed ]] && { kill -9 $(ps -o ppid= $PPID) $PPID; exit 1; }
+  exit 0
+fi
+''')
         self.files = {"xx-a.onnx.json": b"{}", "xx-a.onnx": b"voice" * 1000}
         with open(self.tmp.name + "/bin/voices.lock", "w") as lock:
             lock.write("commit " + "a" * 40 + "\n")
             for name, data in self.files.items():
                 lock.write(f"en x/{name} {hashlib.sha256(data).hexdigest()} {len(data)}\n")
+
+    def put_mark(self, text):
+        with open(self.mark, "w") as f:
+            f.write(text + "\n")
+
+    def uv(self):
+        try:
+            with open(self.tmp.name + "/fake/uv.log") as log:
+                return log.read().splitlines()
+        except FileNotFoundError:
+            return []
 
     def program(self, path, body):
         with open(path, "w") as f:
@@ -62,6 +90,43 @@ class Install(unittest.TestCase):
         self.assertEqual(self.install(self.files).returncode, 0)
         with open(self.voice + "/xx-a.onnx", "rb") as f:
             self.assertEqual(f.read(), self.files["xx-a.onnx"])
+
+    def test_marked_piper_is_kept(self):
+        run = self.install(self.files)
+        self.assertEqual((run.returncode, self.uv()), (0, []))
+        self.assertNotIn("pypi.org", run.stdout)
+
+    def test_other_piper_is_built_again(self):
+        for mark in None, "", "0" * 64:
+            with self.subTest(mark):
+                open(self.voice + "/venv/old", "w").close()
+                os.remove(self.mark) if mark is None else self.put_mark(mark)
+                before = len(self.uv())
+                run = self.install(self.files)
+                self.assertEqual(run.returncode, 0, run.stderr)
+                self.assertIn("pypi.org", run.stdout)
+                self.assertFalse(os.path.exists(self.voice + "/venv/old"))
+                made, filled = self.uv()[before:]
+                self.assertTrue(made.startswith("venv "))
+                self.assertIn("--require-hashes", filled)
+                self.assertIn("--no-cache", filled)
+                with open(self.mark) as f:
+                    self.assertEqual(f.read().strip(), self.lock)
+
+    def test_piper_cut_short_has_no_mark(self):
+        self.assertEqual(self.install(self.files).returncode, 0)
+        for how in "broken", "killed":
+            with self.subTest(how):
+                self.put_mark("0" * 64)
+                self.assertEqual(self.install({how: b""}).returncode, {"broken": 1, "killed": -9}[how])
+                self.assertFalse(os.path.exists(self.mark))
+                self.assertTrue(os.path.exists(self.voice + "/venv/half"))
+                self.assertEqual(self.there(), sorted(self.files))  # the voices stay
+                os.remove(f"{self.tmp.name}/fake/{how}")
+                self.assertEqual(self.install(self.files).returncode, 0)  # and the next run starts over
+                self.assertFalse(len(self.uv()) % 2)
+                with open(self.mark) as f:
+                    self.assertEqual(f.read().strip(), self.lock)
 
     def test_unknown_language(self):
         for language in "zz", ".*", "commit":

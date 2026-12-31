@@ -190,7 +190,7 @@ PanelWindow {
       anchors.horizontalCenter: parent.horizontalCenter
       lettering: card.lettering
       size: card.size
-      text: window.pet.action === "voice" ? window.pet.t("action.voice") + ": " + window.pet.languageName(window.pet.voiceLanguage) : window.pet.t("action.login")
+      text: window.pet.action === "voice" ? window.pet.t(window.pet.voiceAgain ? "action.voice-again" : "action.voice") + ": " + window.pet.languageName(window.pet.voiceLanguage) : window.pet.t("action.login")
       onClicked: window.pet.act()
     }
     Text {

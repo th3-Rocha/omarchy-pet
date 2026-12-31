@@ -87,7 +87,7 @@ argument and prints the words. What you say then goes to the assistant you chose
 ## Settings
 
 `~/.config/omarchy-pet/config.json`, all optional: `name`, `language`, `animation` (`fluid` or `frames`), `roam`,
-`size`, `agent`, `model`, `folder` (where the assistant runs), `voice` (a Piper `.onnx`), `speed`, `effect` (`strange` or `none`), `eyes`, `eyesSeconds`,
+`size`, `agent`, `model`, `folder` (where the assistant runs), `voice` (a Piper `.onnx` of your own, not checked), `speed`, `effect` (`strange` or `none`), `eyes`, `eyesSeconds`,
 `mic`, `instructions`, `command`, `hear`, `travel`, `remarks`, `remarksBy`, `remarkMinutes`, `look`, `lookMinutes`, `lookSkip` (regular expressions).
 
 ## Body and eyes
@@ -134,6 +134,14 @@ one it needs is missing, the answer stays in the balloon with a button to instal
 
 The installer accepts only the files this version of the pet knows: Piper's packages by hash (`bin/piper.lock`), and each voice by
 commit, hash and size (`bin/voices.lock`). Downloads have size and time limits, and what doesn't match is deleted.
+The pet checks the voice against the same list each time it loads one. A file that is missing or doesn't match, such as one
+from an older installer, is not loaded: the pet offers to install it again, which replaces it. Only a model you name in
+`voice`, kept outside `~/.local/share/omarchy-pet/voice`, is loaded unchecked.
+
+Piper itself is checked by where it came from. When the installer finishes, it writes the hash of `bin/piper.lock` into Piper's
+folder. Without that mark, or with another lock's, the pet doesn't run Piper and offers to install it again, and the installer
+builds it again from nothing, keeping the voices that match. The mark shows that this installer put those packages there with their
+hashes checked. It does not detect changes made later by something that can already write to your files.
 
 Speech is understood in the language Superwhisper is set to; for several, set it to Automatic.
 The translations were not checked by native speakers. Tests cover the ten catalogs and telling the languages apart.

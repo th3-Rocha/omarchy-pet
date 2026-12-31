@@ -14,6 +14,7 @@
   "bubble.thinking": "Ik denk na…",
   "action.login": "Inloggen",
   "action.voice": "Stem installeren",
+  "action.voice-again": "Stem opnieuw installeren",
   "error.mic-busy": "Een ander programma gebruikt de microfoon. Probeer het opnieuw als het klaar is.",
   "error.mic-missing": "Ik kan de microfoon niet gebruiken.",
   "error.silence": "Ik hoorde niets.",

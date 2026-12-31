@@ -1,6 +1,6 @@
 """python3 -m unittest discover tests — a whole turn, with fakes for the microphone, the
 transcriber, the assistant and the voice, so nothing is recorded, sent or played."""
-import array, fcntl, importlib.util, json, os, pathlib, subprocess, sys, tempfile, unittest
+import array, fcntl, hashlib, importlib.util, json, os, pathlib, shutil, subprocess, sys, tempfile, unittest
 HERE = os.path.dirname(os.path.abspath(__file__))
 TALK = os.path.join(HERE, "../bin/talk.py")
 spec = importlib.util.spec_from_file_location("talk", TALK)
@@ -11,7 +11,11 @@ talk = importlib.util.module_from_spec(spec); spec.loader.exec_module(talk)
 class Turn(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory(); self.addCleanup(self.tmp.cleanup)
-        self.env = dict(os.environ, PATH=HERE + "/fakes/bin:/usr/bin", XDG_DATA_HOME=HERE + "/fakes/data", HOME=self.tmp.name,
+        shutil.copytree(HERE + "/fakes/data", self.tmp.name + "/data")
+        self.venv = pathlib.Path(self.tmp.name, "data/omarchy-pet/voice/venv")
+        self.mark = hashlib.sha256(pathlib.Path(HERE, "../bin/piper.lock").read_bytes()).hexdigest()
+        (self.venv / "piper.lock.sha256").write_text(self.mark + "\n")
+        self.env = dict(os.environ, PATH=HERE + "/fakes/bin:/usr/bin", XDG_DATA_HOME=self.tmp.name + "/data", HOME=self.tmp.name,
                         XDG_CONFIG_HOME=self.tmp.name, XDG_STATE_HOME=self.tmp.name, XDG_RUNTIME_DIR=self.tmp.name)
 
     def run_turn(self, *args, **env):
@@ -122,6 +126,50 @@ class Turn(unittest.TestCase):
         events = self.run_turn("say", "hello, how are you?", FAKE_CLAUDE="act", FAKE_LONG="1", PET_LANGUAGE="de")
         self.assertEqual([e.get("lang") for e in events if e["e"] == "error"], ["en"])
 
+    def test_refused_voice_is_offered_again_once(self):
+        events = self.run_turn("say", "oi", FAKE_VOICE="refused")
+        self.assertEqual([e for e in events if e["e"] == "error"], [{"e": "error", "code": "no-voice", "lang": "pt-BR", "again": True}])
+        self.assertNotIn("speak", [e["e"] for e in events])
+
+    def test_stale_piper_never_runs(self):
+        ran = pathlib.Path(self.tmp.name, "ran")
+        (self.venv / "bin/python").write_text(f"#!/bin/sh\ntouch {ran}\n")
+        mark = self.venv / "piper.lock.sha256"
+        own = pathlib.Path(self.tmp.name, "mine.onnx"); own.write_bytes(b"")
+        config = pathlib.Path(self.tmp.name, "omarchy-pet/config.json"); config.parent.mkdir(exist_ok=True)
+        for voice in "", str(own):
+            config.write_text(json.dumps({"voice": voice}))
+            for text in None, "", "0" * 64:
+                with self.subTest(mark=text, voice=voice):
+                    mark.unlink(missing_ok=True)
+                    if text is not None: mark.write_text(text)
+                    events = self.run_turn("say", "oi")
+                    self.assertEqual([e for e in events if e["e"] == "error"],
+                                     [{"e": "error", "code": "no-voice", "lang": "pt-BR", "again": True}])
+                    self.assertTrue([e for e in events if e["e"] == "text"])
+                    self.assertFalse(ran.exists())
+        mark.write_text(self.mark)
+        self.run_turn("say", "oi")
+        self.assertTrue(ran.exists())  # and with the right mark it does
+
+    def test_only_an_own_model_elsewhere_goes_unchecked(self):
+        data = pathlib.Path(self.tmp.name, "omarchy-pet/voice"); data.mkdir(parents=True)
+        python = data / "venv/bin/python"; python.parent.mkdir(parents=True)
+        python.write_text("#!/bin/sh\ncat >/dev/null"); python.chmod(0o755)
+        (data / "venv/piper.lock.sha256").write_text(self.mark)
+        names = ["en_US-norman-medium.onnx", "en_US-another-medium.onnx"]
+        for path in [data / n for n in names] + [pathlib.Path(self.tmp.name, "mine.onnx")]:
+            path.write_bytes(b"")
+        os.symlink(data / names[0], self.tmp.name + "/link.onnx")
+        before, talk.VOICE = talk.VOICE, str(data)
+        self.addCleanup(setattr, talk, "VOICE", before)
+        for voice, own in ("", False), (str(data / names[0]), False), (self.tmp.name + "/link.onnx", False), (self.tmp.name + "/mine.onnx", True):
+            mouth = talk.Mouth({**talk.DEFAULTS, "language": "en", "voice": voice})
+            mouth.finish(); mouth.process.stdin.close(); mouth.process.wait(); mouth.process.stdout.close()
+            self.assertEqual(mouth.own, own, voice)
+            if not voice:  # a name that isn't in voices.lock is never picked
+                self.assertEqual(mouth.voices, {"en": str(data / names[0])})
+
     def test_copilot_key_has_priority(self):
         os.makedirs(self.tmp.name + "/copilot-ptt")
         with open(self.tmp.name + "/copilot-ptt/lock", "w") as lock:
@@ -172,11 +220,10 @@ class Text(unittest.TestCase):
 
     def test_strange_voice(self):
         spec = importlib.util.spec_from_file_location("voice", os.path.join(HERE, "../bin/voice.py"))
-        source = pathlib.Path(spec.origin).read_text().split("speed = min(")[0]
-        voice = {}; exec(source, voice)
+        voice = importlib.util.module_from_spec(spec); spec.loader.exec_module(voice)
         tone = array.array("h", [int(30000 * ((i // 40) % 2 * 2 - 1)) for i in range(22050)]).tobytes()
-        self.assertEqual(len(voice["strange"](tone, 22050, False)), len(tone))
-        self.assertGreater(len(voice["strange"](tone, 22050, True)), len(tone) * 1.8)
+        self.assertEqual(len(voice.strange(tone, 22050, False)), len(tone))
+        self.assertGreater(len(voice.strange(tone, 22050, True)), len(tone) * 1.8)
 
     def test_sentences(self):
         self.assertEqual([s.strip() for s in talk.sentences(["Oi. Tu", "do bem? S", "im"])], ["Oi.", "Tudo bem?", "Sim"])

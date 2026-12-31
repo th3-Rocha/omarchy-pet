@@ -1,7 +1,9 @@
 #!/usr/bin/python3
 # Stands in for Piper: a wavering tone as long as the sentence would take.
-import json, math, struct, sys
+import json, math, os, struct, sys
 for line in sys.stdin.buffer:
+    if os.environ.get("FAKE_VOICE") == "refused":
+        print('{"bytes": 0, "rate": 22050, "refused": true}', flush=True); continue
     n = 22050 * max(6, len(json.loads(line)["text"])) // 60
     sound = b"".join(struct.pack("<h", int(9000 * abs(math.sin(i / 2200)) * math.sin(i / 20))) for i in range(n))
     sys.stdout.buffer.write(json.dumps({"bytes": len(sound), "rate": 22050}).encode() + b"\n" + sound); sys.stdout.buffer.flush()
